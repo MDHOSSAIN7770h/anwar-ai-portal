@@ -51,6 +51,60 @@
             background: linear-gradient(90deg, #b45309 0%, #dc2626 50%, #b45309 100%);
             box-shadow: 0 4px 20px rgba(220, 38, 38, 0.35);
         }
+
+        /* 1-Click Background Theme Switcher: Dark Navy <-> Off-White */
+        body.theme-dark #mainContentArea {
+            background-color: #070b14 !important;
+        }
+        body.theme-offwhite #mainContentArea {
+            background-color: #f8fafc !important;
+        }
+        body.theme-offwhite #homeHeroCard,
+        body.theme-offwhite #homeSpecCard,
+        body.theme-offwhite .home-module-card {
+            background: #f8fafc !important;
+            background-image: none !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08) !important;
+        }
+        body.theme-offwhite #homeHeroCard h1,
+        body.theme-offwhite #homeSpecCard h3,
+        body.theme-offwhite .home-module-card h3 {
+            color: #0f172a !important;
+        }
+        body.theme-offwhite #homeHeroCard p,
+        body.theme-offwhite .home-module-card p {
+            color: #334155 !important;
+        }
+        body.theme-offwhite #homeHeroCard .home-hero-sub {
+            color: #b45309 !important;
+        }
+        body.theme-offwhite #homeHeroCard .home-brand-pill {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        body.theme-offwhite #homeHeroCard .home-roadmap-pill {
+            background-color: #e0f2fe !important;
+            border-color: #38bdf8 !important;
+            color: #0369a1 !important;
+        }
+        body.theme-offwhite .home-pill-btn {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.theme-offwhite .home-pill-btn:hover {
+            background-color: #f1f5f9 !important;
+            border-color: #0284c7 !important;
+        }
+        body.theme-offwhite #homeSpecCard .home-spec-title {
+            color: #b45309 !important;
+        }
+        body.theme-offwhite #homeSpecCard .home-spec-sub {
+            color: #0369a1 !important;
+        }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
@@ -69,6 +123,12 @@
             </marquee>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+            <!-- Background Color Toggle: Dark Navy <-> Off-White -->
+            <button id="bgThemeToggleBtn" onclick="togglePortalBgTheme()" title="Switch Background: Off-White / Dark Navy" class="inline-flex items-center gap-1.5 bg-[#f8fafc] hover:bg-white text-slate-900 border border-slate-300 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
+                <i id="bgThemeIcon" class="fa-solid fa-sun text-amber-600"></i>
+                <span id="bgThemeLabel">Off-White</span>
+            </button>
+
             <!-- Smart AI Reminder Bell -->
             <button id="headerReminderBtn" onclick="openReminderCenter()" title="AI রিমাইন্ডার ও মেমোরি" class="relative inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-rose-300 border border-rose-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
                 <i class="fa-solid fa-bell"></i>
@@ -284,20 +344,20 @@
             <div id="tab-home" class="space-y-6 max-w-6xl mx-auto">
                 
                 <!-- Hero Section with Enlarged Body Text -->
-                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div id="homeHeroCard" class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
                     <div class="text-center max-w-3xl mx-auto">
-                        <div class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/60 text-amber-300 px-4 py-1 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest mb-2.5 shadow">
+                        <div class="home-brand-pill inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/60 text-amber-300 px-4 py-1 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest mb-2.5 shadow">
                             <i class="fa-solid fa-robot"></i>
                             <span>ANWAR AI PORTAL</span>
                         </div>
                         <br>
-                        <span class="inline-block bg-sky-500/10 border border-sky-400/30 text-sky-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-3">
+                        <span class="home-roadmap-pill inline-block bg-sky-500/10 border border-sky-400/30 text-sky-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-3">
                             90-DAY COMPLETE ROADMAP • BASIC TO ADVANCED (BANGLA)
                         </span>
                         <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight mb-3">
                             AI &amp; Work Automation Mastery Program
                         </h1>
-                        <p class="text-xl sm:text-2xl font-bold text-amber-400 mb-4 font-bangla">
+                        <p class="home-hero-sub text-xl sm:text-2xl font-bold text-amber-400 mb-4 font-bangla">
                             প্রফেশনাল ও শিক্ষার্থীদের জন্য ৯০ দিনের সম্পূর্ণ এআই এবং ওয়ার্ক অটোমেশন ট্রেনিং
                         </p>
                         <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6 font-bangla">
@@ -305,16 +365,16 @@
                         </p>
                         
                         <div class="flex flex-wrap justify-center gap-3">
-                            <button onclick="openProgramPage('corporate')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                            <button onclick="openProgramPage('corporate')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
                                 <i class="fa-solid fa-briefcase text-sky-400"></i> Corporate Professionals
                             </button>
-                            <button onclick="openProgramPage('students')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                            <button onclick="openProgramPage('students')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
                                 <i class="fa-solid fa-graduation-cap text-purple-400"></i> University &amp; College Students
                             </button>
-                            <button onclick="openProgramPage('educators')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                            <button onclick="openProgramPage('educators')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
                                 <i class="fa-solid fa-microscope text-emerald-400"></i> Educators &amp; Researchers
                             </button>
-                            <button onclick="openProgramPage('entrepreneurs')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                            <button onclick="openProgramPage('entrepreneurs')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
                                 <i class="fa-solid fa-rocket text-amber-400"></i> Entrepreneurs &amp; Freelancers
                             </button>
                         </div>
@@ -329,51 +389,51 @@
                 </div>
 
                 <!-- SPECIALIZED COURSES HEADER & PILLS -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md text-white">
-                    <div class="flex items-center gap-2 text-amber-400 text-lg sm:text-xl font-black mb-1">
+                <div id="homeSpecCard" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md text-white">
+                    <div class="home-spec-title flex items-center gap-2 text-amber-400 text-lg sm:text-xl font-black mb-1">
                         <i class="fa-solid fa-certificate"></i>
                         <span>স্পেশালাইজড প্রফেশনাল ও অ্যাকাডেমিক প্রোগ্রাম</span>
                     </div>
-                    <div class="text-xs sm:text-sm font-black text-sky-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <div class="home-spec-sub text-xs sm:text-sm font-black text-sky-400 uppercase tracking-wider mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-microchip"></i>
                         <span>AI APPLICATION AND AUTOMATION TRAINING AND ONLINE SIMULATION LAB FOR (SEE BELOW):</span>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5">
-                        <button onclick="openProgramPage('cams')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-sky-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('cams')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-sky-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-shield-halved text-sky-400"></i> CAMS
                         </button>
-                        <button onclick="openProgramPage('cdcs')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('cdcs')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-receipt text-emerald-400"></i> CDCS
                         </button>
-                        <button onclick="openProgramPage('ielts')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-purple-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('ielts')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-purple-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-language text-purple-400"></i> IELTS
                         </button>
-                        <button onclick="openProgramPage('pte')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-rose-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('pte')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-rose-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-certificate text-rose-400"></i> PTE
                         </button>
-                        <button onclick="openProgramPage('forex')" class="bg-amber-950/40 hover:bg-amber-900/60 border border-amber-500/60 hover:border-amber-300 text-amber-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer transition shadow">
+                        <button onclick="openProgramPage('forex')" class="home-pill-btn bg-amber-950/40 hover:bg-amber-900/60 border border-amber-500/60 hover:border-amber-300 text-amber-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer transition shadow">
                             <i class="fa-solid fa-chart-line text-amber-400"></i> FOREX TRADING (গোল্ড, রূপা, অয়েল, কপার)
                         </button>
-                        <button onclick="openProgramPage('job-prep')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-teal-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('job-prep')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-teal-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-briefcase text-teal-400"></i> JOB PREPARATION (জব প্রিপারেশন)
                         </button>
-                        <button onclick="openProgramPage('trade-finance')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('trade-finance')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-money-bill-transfer text-emerald-400"></i> TRADE FINANCE (ট্রেড ফাইন্যান্স)
                         </button>
-                        <button onclick="openProgramPage('digital-banking')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-purple-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('digital-banking')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-purple-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-mobile-screen-button text-purple-400"></i> DIGITAL BANKING (ডিজিটাল ব্যাংকিং)
                         </button>
-                        <button onclick="openProgramPage('e-banking')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-sky-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('e-banking')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-sky-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-landmark text-sky-400"></i> E BANKING &amp; VIRTUAL BANKING (ই-ব্যাংকিং ও ভার্চুয়াল ব্যাংকিং)
                         </button>
-                        <button onclick="openProgramPage('e-business')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('e-business')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-shop text-emerald-400"></i> E BUSINESS (ই-বিজনেস)
                         </button>
-                        <button onclick="openProgramPage('hsc-ssc')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-amber-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('hsc-ssc')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-amber-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-graduation-cap text-amber-400"></i> HSC &amp; SSC ACADEMIC
                         </button>
-                        <button onclick="openProgramPage('content-writing')" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-fuchsia-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                        <button onclick="openProgramPage('content-writing')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-fuchsia-400 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
                             <i class="fa-solid fa-pen-nib text-fuchsia-400"></i> CONTENT WRITING &amp; OTHERS (কনটেন্ট রাইটিং এবং অন্যান্য)
                         </button>
                     </div>
@@ -381,17 +441,17 @@
 
                 <!-- 90 Days Modules Overview Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <button onclick="openProgramPage('phase1')" class="text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-sky-500 transition text-white cursor-pointer">
+                    <button onclick="openProgramPage('phase1')" class="home-module-card text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-sky-500 transition text-white cursor-pointer">
                         <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 mb-3 text-lg font-bold">০১</div>
                         <h3 class="text-base font-bold text-white mb-1.5 font-bangla">ফাউন্ডেশন ও প্রম্পট ইঞ্জিনিয়ারিং</h3>
                         <p class="text-xs text-slate-400 leading-relaxed font-bangla">ChatGPT, Claude, Gemini ও DeepSeek-এর অ্যাডভান্সড প্রম্পটিং ফ্রেমওয়ার্ক মাস্টারি।</p>
                     </button>
-                    <button onclick="openProgramPage('phase2')" class="text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-amber-500 transition text-white cursor-pointer">
+                    <button onclick="openProgramPage('phase2')" class="home-module-card text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-amber-500 transition text-white cursor-pointer">
                         <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 mb-3 text-lg font-bold">০২</div>
                         <h3 class="text-base font-bold text-white mb-1.5 font-bangla">ওয়ার্কপ্লেস ও ডেটা অটোমেশন</h3>
                         <p class="text-xs text-slate-400 leading-relaxed font-bangla">Excel, PowerBI, Google Sheets এবং কাস্টম পাইথন স্ক্রিপ্ট দিয়ে ফুল অফিস অটোমেশন।</p>
                     </button>
-                    <button onclick="openProgramPage('phase3')" class="text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-emerald-500 transition text-white cursor-pointer">
+                    <button onclick="openProgramPage('phase3')" class="home-module-card text-left bg-slate-900/90 border border-slate-800 rounded-xl p-5 hover:border-emerald-500 transition text-white cursor-pointer">
                         <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-3 text-lg font-bold">০৩</div>
                         <h3 class="text-base font-bold text-white mb-1.5 font-bangla">নো-কোড এআই এজেন্টস ও বট</h3>
                         <p class="text-xs text-slate-400 leading-relaxed font-bangla">Make.com, n8n ও Zapier দিয়ে স্বয়ংক্রিয় এআই ওয়ার্কফ্লো এবং বিজনেস এজেন্ট বিল্ড।</p>
@@ -4050,6 +4110,36 @@
                 </div>
             `).join('');
         }
+
+        // Background Theme Switcher (Dark Navy <-> Off-White)
+        function applyPortalBgTheme(mode) {
+            const btn = document.getElementById('bgThemeToggleBtn');
+            const icon = document.getElementById('bgThemeIcon');
+            const lbl = document.getElementById('bgThemeLabel');
+            document.body.classList.remove('theme-offwhite', 'theme-dark');
+            if (mode === 'offwhite') {
+                document.body.classList.add('theme-offwhite');
+                if (icon) icon.className = 'fa-solid fa-moon text-sky-400';
+                if (lbl) lbl.textContent = 'Dark BG';
+                if (btn) btn.className = 'inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-white border border-slate-700 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition';
+            } else {
+                document.body.classList.add('theme-dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-amber-600';
+                if (lbl) lbl.textContent = 'Off-White';
+                if (btn) btn.className = 'inline-flex items-center gap-1.5 bg-[#f8fafc] hover:bg-white text-slate-900 border border-slate-300 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition';
+            }
+            try { localStorage.setItem('anwar_portal_bg_mode_v1', mode); } catch (e) {}
+        }
+
+        function togglePortalBgTheme() {
+            const isOffWhite = document.body.classList.contains('theme-offwhite');
+            applyPortalBgTheme(isOffWhite ? 'dark' : 'offwhite');
+        }
+
+        try {
+            const savedTheme = localStorage.getItem('anwar_portal_bg_mode_v1');
+            if (savedTheme === 'offwhite' || savedTheme === 'dark') applyPortalBgTheme(savedTheme);
+        } catch (e) {}
 
         // Initialize storage on load
         window.addEventListener('DOMContentLoaded', initPortalStorage);
