@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/active_port.txt
+index.zip
+.DS_Store
+Thumbs.db

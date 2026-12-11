@@ -1,0 +1,78 @@
+name: Daily AI Google Doc Knowledge Scan
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-google-doc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan Google Doc into knowledge_cache.json
+        run: |
+          python3 - << 'EOF'
+          import datetime, html as htmllib, json, os, re, urllib.request
+
+          DOC_ID = "1qyy9kzXapsypAjUpXzkA6nQ3ItUX40P60c9Y5hBB2Ts"
+          EDIT_URL = f"https://docs.google.com/document/d/{DOC_ID}/edit?tab=t.0"
+          MOBILE_URL = f"https://docs.google.com/document/d/{DOC_ID}/mobilebasic"
+          OUT_FILE = "data/knowledge_cache.json"
+
+          req = urllib.request.Request(MOBILE_URL, headers={"User-Agent": "Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=25) as r:
+              mb_html = r.read().decode("utf-8", errors="ignore")
+
+          idx = mb_html.find('class="doc-content"')
+          body = mb_html[idx:] if idx != -1 else mb_html
+          body = re.sub(r"<style[^>]*>.*?</style>", "", body, flags=re.S | re.I)
+          body = re.sub(r"<script[^>]*>.*?</script>", "", body, flags=re.S | re.I)
+          body = re.sub(r"^[^>]*>", "", body)
+          text = htmllib.unescape(re.sub(r"<[^>]+>", "\n", body))
+          lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines() if ln.strip()]
+
+          chunks = []
+          grp = []
+          for ln in lines:
+              grp.append(ln)
+              if len(grp) >= 4 or sum(len(x) for x in grp) >= 260:
+                  chunks.append({"title": grp[0][:100], "text": " — ".join(grp), "source": "Google Doc (AI Book)"})
+                  grp = []
+          if grp:
+              chunks.append({"title": grp[0][:100], "text": " — ".join(grp), "source": "Google Doc (AI Book)"})
+
+          assert len(chunks) > 0, "No chunks parsed"
+          now = datetime.datetime.utcnow() + datetime.timedelta(hours=6)
+          payload = {
+              "docUrl": EDIT_URL,
+              "lastScannedDate": now.strftime("%Y-%m-%d"),
+              "lastScannedIso": now.strftime("%Y-%m-%d %H:%M:%S"),
+              "status": "synced_online",
+              "docTitle": "AI BOOK FOR PROFESSIONALS: BANKER",
+              "lineCount": len(lines),
+              "chunkCount": len(chunks),
+              "chunks": chunks,
+          }
+          os.makedirs("data", exist_ok=True)
+          with open(OUT_FILE, "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          print(f"Updated knowledge_cache.json with {len(chunks)} chunks")
+          EOF
+
+      - name: Commit and push updated knowledge cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/knowledge_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily Google Doc AI knowledge scan"
+            git push
+          else
+            echo "No changes in knowledge cache."
+          fi

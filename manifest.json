@@ -1,0 +1,19 @@
+{
+  "name": "ANWAR AI PORTAL — AI & Work Automation Mastery",
+  "short_name": "ANWAR AI PORTAL",
+  "description": "ANWAR AI PORTAL — 90-Day AI & Work Automation Training, Bankers Simulation Lab & Portable Portal (Online & Offline)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050913",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "students": [
+    {
+      "id": "STU-1001",
+      "name": "Demo Student",
+      "email": "student@massbd.com",
+      "mobile": "01700000001",
+      "pin": "123456",
+      "course": "AI Automation Mastery (90 Days)",
+      "fee": 12500,
+      "paid": 12500,
+      "remuneration": "Active (Eligible)",
+      "ebook": "Unlocked",
+      "approved": true,
+      "approvalStatus": "Approved",
+      "date": "2026-11-30"
+    }
+  ],
+  "payments": [
+    {
+      "id": "PAY-1001",
+      "mobile": "01700000001",
+      "amount": 12500,
+      "method": "bKash",
+      "note": "Full Admission Payment",
+      "date": "2026-11-30"
+    }
+  ],
+  "materials": [],
+  "customFaqs": [],
+  "reminders": [],
+  "aiMemory": {},
+  "notice": "ALL TRAINEES WILL GET MONTHLY REMUNARATION DURING TRAINING PERIOD AND AI EBOOK FREE FOR ALL *** CONDITIONS FULL PAYMENT TO BE MADE DURING ADMISSION ***",
+  "lastUpdated": "2026-12-11"
+}
