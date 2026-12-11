@@ -861,15 +861,59 @@
                         <span><i class="fa-solid fa-user-check text-sky-600 mr-1.5"></i> AI মেমোরি সক্রিয় হচ্ছে...</span>
                     </div>
 
-                    <!-- Interactive Ask AI Form -->
+                    <!-- Free Multi-AI Selector & Voice Controls Bar -->
+                    <div class="mb-3 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="portalAiEngine" class="text-xs font-extrabold text-slate-700 font-bangla">🤖 ফ্রি AI ইঞ্জিন:</label>
+                                <select id="portalAiEngine" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 font-bangla">
+                                    <option value="auto">⚡ Auto-Unlimited (একটি শেষ হলে পরের ফ্রি AI নেবে)</option>
+                                    <option value="ollama">🐳 Ollama Local (১০০% ফ্রি আনলিমিটেড)</option>
+                                    <option value="deepseek">🧠 DeepSeek R1 / V3 Free</option>
+                                    <option value="gemini">💎 Google Gemini Free (2.5 / 2.0)</option>
+                                    <option value="kimi3">🌙 Kimi 3 / Kimi K2 Free (Moonshot/OpenRouter/Groq)</option>
+                                    <option value="qwen-llama">🦙 Qwen 3 / Llama 4 / Mistral Free</option>
+                                    <option value="pollinations">☁️ Pollinations Zero-Key Free Cloud</option>
+                                </select>
+                                <select id="portalVoiceLang" class="px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800">
+                                    <option value="bn-BD">🇧🇩 বাংলা ভয়েস</option>
+                                    <option value="en-US">🇺🇸 English Voice</option>
+                                </select>
+                                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer font-bangla">
+                                    <input type="checkbox" id="portalAutoSpeakToggle" class="rounded border-slate-300">
+                                    <span>🔊 Auto-Speak</span>
+                                </label>
+                            </div>
+                            <button type="button" onclick="togglePortalKeysBox()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-2.5 py-1.5 rounded-lg font-bangla">
+                                <i class="fa-solid fa-key mr-1 text-amber-600"></i> ফ্রি API কী (Optional)
+                            </button>
+                        </div>
+
+                        <div id="portalFreeKeysBox" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 border-t border-slate-200">
+                            <input type="password" id="pkOpenRouter" oninput="savePortalFreeKeys()" placeholder="OpenRouter Key (DeepSeek/Kimi3/Qwen3/Llama4)" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                            <input type="password" id="pkGemini" oninput="savePortalFreeKeys()" placeholder="Gemini Free API Key (aistudio.google.com)" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                            <input type="password" id="pkGroq" oninput="savePortalFreeKeys()" placeholder="Groq Free Key (Kimi3 / DeepSeek / Llama 70B)" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                            <input type="password" id="pkDeepSeek" oninput="savePortalFreeKeys()" placeholder="DeepSeek Direct Key (Optional)" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                            <input type="password" id="pkMoonshot" oninput="savePortalFreeKeys()" placeholder="Moonshot Kimi 3 Direct Key (Optional)" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                            <span class="text-[11px] text-emerald-700 font-bold flex items-center font-bangla">✅ কী ছাড়াও Ollama ও Pollinations সবসময় ফ্রি চলবে!</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Ask AI Form (with Voice Input + Unlimited Cloud AI) -->
                     <form onsubmit="askAiQuestion(event)" class="space-y-3">
                         <label for="faqAiQueryInput" class="block text-sm font-extrabold text-slate-800 font-bangla">
-                            আপনার যেকোনো প্রশ্ন লিখুন বা রিমাইন্ডার দিন (যেমন: "মনে করিয়ে দাও কাল রাত ৯টায় ক্লাস"):
+                            আপনার যেকোনো প্রশ্ন লিখুন বা মাইকে বলুন (রিমাইন্ডার বা AI প্রশ্ন):
                         </label>
-                        <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="flex flex-col sm:flex-row gap-2">
                             <input type="text" id="faqAiQueryInput" required placeholder="যেমন: এই কোর্সের ফি কত? / আমার তথ্য দেখাও / মনে করিয়ে দাও কাল..." class="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white font-bangla">
-                            <button type="submit" id="askAiBtn" class="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow flex items-center justify-center gap-2 transition shrink-0">
-                                <i class="fa-solid fa-paper-plane"></i> উত্তর খুঁজুন / সেট করুন
+                            <button type="button" id="portalMicBtn" onclick="togglePortalVoiceInput('faqAiQueryInput', true)" title="Voice Input (Audio-to-Text)" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shrink-0">
+                                <i class="fa-solid fa-microphone"></i> <span>বলুন</span>
+                            </button>
+                            <button type="submit" id="askAiBtn" class="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-extrabold px-5 py-3 rounded-xl text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i> উত্তর খুঁজুন
+                            </button>
+                            <button type="button" onclick="askUnlimitedCloudAi()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-3 rounded-xl text-xs sm:text-sm shadow flex items-center justify-center gap-1.5 transition shrink-0 font-bangla">
+                                <i class="fa-solid fa-robot"></i> ফ্রি AI-কে জিজ্ঞাসা
                             </button>
                         </div>
                     </form>
@@ -920,6 +964,83 @@
                         <div class="space-y-2">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 font-bangla">আপনার সাম্প্রতিক AI প্রশ্ন মেমোরি:</h4>
                             <div id="userAiHistoryList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUDIO (TEXT-TO-AUDIO & AUDIO-TO-TEXT) + TEXT-TO-PICTURE MULTI-AI STUDIO -->
+                <div id="portalMultimodalStudio" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Text-to-Audio & Audio-to-Text Card -->
+                    <div class="bg-white border border-indigo-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base font-black text-slate-900 flex items-center gap-2 font-bangla">
+                                <i class="fa-solid fa-volume-high text-indigo-600"></i>
+                                <span>Text-to-Audio ও Audio-to-Text স্টুডিও</span>
+                            </h3>
+                            <span class="text-[10px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-full font-bold">Bangla &amp; EN</span>
+                        </div>
+                        <textarea id="portalTtsText" rows="3" placeholder="এখানে বাংলা বা ইংরেজি লেখা লিখুন অথবা মাইকে কথা বলে টেক্সট তৈরি করুন..." class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bangla"></textarea>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="playPortalTtsStudio()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 font-bangla">
+                                <i class="fa-solid fa-volume-high"></i> লেখা থেকে অডিও শুনুন
+                            </button>
+                            <button type="button" onclick="stopPortalSpeech()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 font-bangla">
+                                <i class="fa-solid fa-stop"></i> থামান
+                            </button>
+                            <button type="button" onclick="togglePortalVoiceInput('portalTtsText', false)" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 font-bangla">
+                                <i class="fa-solid fa-microphone"></i> কথা থেকে লেখা (Mic)
+                            </button>
+                            <label class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer font-bangla">
+                                <i class="fa-solid fa-upload"></i> অডিও ফাইল -> লেখা
+                                <input type="file" accept="audio/*" onchange="transcribePortalAudioFile(event)" class="hidden">
+                            </label>
+                        </div>
+                        <p id="portalAudioStudioStatus" class="text-xs text-slate-500 font-bangla"></p>
+                    </div>
+
+                    <!-- Combined All-AI Text-to-Picture Studio -->
+                    <div class="bg-white border border-amber-300 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base font-black text-slate-900 flex items-center gap-2 font-bangla">
+                                <i class="fa-solid fa-image text-amber-600"></i>
+                                <span>Text-to-Picture (All-AI Failover)</span>
+                            </h3>
+                            <span class="text-[10px] bg-amber-50 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-full font-bold">FLUX • Turbo • Fallback</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="portalImgPrompt" placeholder="ছবির বর্ণনা লিখুন (বাংলা বা ইংরেজিতে)..." class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bangla">
+                            <button type="button" onclick="togglePortalVoiceInput('portalImgPrompt', false)" title="Voice Prompt" class="bg-rose-600 hover:bg-rose-700 text-white px-3 rounded-xl text-xs font-bold shrink-0">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <select id="portalImgStyle" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
+                                <option value="Photorealistic HD Studio Photography">Photorealistic HD</option>
+                                <option value="Commercial Promotional Poster Design">Promotional Poster</option>
+                                <option value="3D Vibrant Digital Art">3D Digital Art</option>
+                                <option value="Nature &amp; Wildlife Photography">Nature / Wildlife</option>
+                            </select>
+                            <select id="portalImgRatio" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
+                                <option value="1:1">1:1 Square</option>
+                                <option value="16:9">16:9 Banner</option>
+                                <option value="3:4">3:4 Portrait</option>
+                            </select>
+                            <button type="button" id="portalImgBtn" onclick="generatePortalAiImage()" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black px-4 py-1.5 rounded-lg text-xs shadow font-bangla">
+                                🎨 ছবি তৈরি করুন
+                            </button>
+                        </div>
+                        <div id="portalImgResultBox" class="hidden space-y-2 pt-2 border-t border-slate-200">
+                            <img id="portalGeneratedImg" src="" alt="AI Generated Picture" class="w-full max-h-64 object-contain rounded-xl border border-slate-200 bg-slate-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span id="portalImgSourceBadge" class="font-bold text-emerald-700 font-bangla"></span>
+                                <a id="portalDownloadImgBtn" href="#" download="ANWAR_AI_Picture.png" class="bg-slate-900 text-white px-3 py-1 rounded-lg font-bold">Download PNG</a>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                            <button type="button" onclick="openExternalPictureAi('gemini')" class="bg-blue-700 text-white px-2.5 py-1 rounded font-bold">Gemini Image</button>
+                            <button type="button" onclick="openExternalPictureAi('piclumen')" class="bg-violet-700 text-white px-2.5 py-1 rounded font-bold">PicLumen FLUX</button>
+                            <button type="button" onclick="openExternalPictureAi('bing')" class="bg-teal-700 text-white px-2.5 py-1 rounded font-bold">Bing Creator</button>
+                            <button type="button" onclick="openExternalPictureAi('ideogram')" class="bg-amber-700 text-white px-2.5 py-1 rounded font-bold">Ideogram AI</button>
                         </div>
                     </div>
                 </div>
@@ -3390,14 +3511,25 @@
                                     <i class="fa-solid fa-comment-dots"></i> WhatsApp-এ জিজ্ঞাসা করুন (${SUPPORT_WHATSAPP_DISPLAY})
                                 </a>
                             </div>
+                            <div class="pt-1 flex flex-wrap gap-2">
+                                <button type="button" onclick="askUnlimitedCloudAi()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs">
+                                    <i class="fa-solid fa-robot mr-1"></i> অথবা সব ফ্রি AI (DeepSeek/Gemini/Kimi3/Ollama) থেকে উত্তর নিন
+                                </button>
+                                <button type="button" onclick="speakLastPortalAnswer()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs">
+                                    <i class="fa-solid fa-volume-high mr-1"></i> শুনুন
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
+                lastPortalAnswerText = `দুঃখিত, এই প্রশ্নের সরাসরি উত্তর আমাদের ড্যাশবোর্ড বা প্রশ্নোত্তর ব্যাংকে পাওয়া যায়নি। হোয়াটসঅ্যাপ নম্বরে যোগাযোগ করুন।`;
+                if (document.getElementById('portalAutoSpeakToggle')?.checked) speakPortalText(lastPortalAnswerText);
                 return;
             }
 
             const top = scored[0].doc;
             recordAiMemory(rawQuery, top.sourceLabel);
+            lastPortalAnswerText = `${top.title}। ${top.body}`;
             const relatedHtml = scored.slice(1).map(item => `
                 <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
                     <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded border ${item.doc.badgeClass}">${escapeHtml(item.doc.sourceLabel)}</span>
@@ -3412,7 +3544,11 @@
                 <div class="space-y-2 font-bangla">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-full border ${top.badgeClass}">${escapeHtml(top.sourceLabel)}</span>
-                        <span class="text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-check-double mr-1"></i>সঠিক উত্তর পাওয়া গেছে</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="speakLastPortalAnswer()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg"><i class="fa-solid fa-volume-high mr-1"></i>শুনুন</button>
+                            <button type="button" onclick="stopPortalSpeech()" class="bg-slate-200 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg"><i class="fa-solid fa-stop"></i></button>
+                            <button type="button" onclick="askUnlimitedCloudAi()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">✨ ফ্রি AI বিস্তারিত</button>
+                        </div>
                     </div>
                     <h4 class="text-base sm:text-lg font-black text-slate-900">${escapeHtml(top.title)}</h4>
                     <div class="bg-white border border-sky-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-sm">
@@ -3425,6 +3561,396 @@
                     <a href="https://wa.me/${SUPPORT_WHATSAPP_WA}?text=${followWaText}" target="_blank" class="text-emerald-700 font-bold underline">WhatsApp-এ প্রশ্ন পাঠান</a>
                 </div>
             `;
+            if (document.getElementById('portalAutoSpeakToggle')?.checked) {
+                speakPortalText(lastPortalAnswerText);
+            }
+        }
+
+        // ============================================================
+        // UNLIMITED FREE AI FAILOVER + VOICE I/O + TEXT-TO-PICTURE
+        // ============================================================
+        let lastPortalAnswerText = '';
+        let portalRecognition = null;
+
+        function togglePortalKeysBox() {
+            const box = document.getElementById('portalFreeKeysBox');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            loadPortalFreeKeysIntoInputs();
+        }
+
+        function getPortalFreeKeys() {
+            try {
+                return JSON.parse(localStorage.getItem('anwar_portal_free_ai_keys_v1') || '{}') || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function loadPortalFreeKeysIntoInputs() {
+            const k = getPortalFreeKeys();
+            if (document.getElementById('pkOpenRouter')) document.getElementById('pkOpenRouter').value = k.openrouter || '';
+            if (document.getElementById('pkGemini')) document.getElementById('pkGemini').value = k.gemini || '';
+            if (document.getElementById('pkGroq')) document.getElementById('pkGroq').value = k.groq || '';
+            if (document.getElementById('pkDeepSeek')) document.getElementById('pkDeepSeek').value = k.deepseek || '';
+            if (document.getElementById('pkMoonshot')) document.getElementById('pkMoonshot').value = k.moonshot || '';
+        }
+
+        function savePortalFreeKeys() {
+            const keys = {
+                openrouter: (document.getElementById('pkOpenRouter')?.value || '').trim(),
+                gemini: (document.getElementById('pkGemini')?.value || '').trim(),
+                groq: (document.getElementById('pkGroq')?.value || '').trim(),
+                deepseek: (document.getElementById('pkDeepSeek')?.value || '').trim(),
+                moonshot: (document.getElementById('pkMoonshot')?.value || '').trim()
+            };
+            try { localStorage.setItem('anwar_portal_free_ai_keys_v1', JSON.stringify(keys)); } catch (e) {}
+        }
+
+        function speakPortalText(txt) {
+            const clean = String(txt || '').replace(/[*#`_]/g, '').replace(/\s+/g, ' ').trim();
+            if (!clean || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean);
+            const hasBn = /[\u0980-\u09FF]/.test(clean);
+            const selLang = document.getElementById('portalVoiceLang')?.value || 'bn-BD';
+            u.lang = hasBn ? 'bn-BD' : selLang;
+            u.rate = 1.0;
+            window.speechSynthesis.speak(u);
+        }
+
+        function speakLastPortalAnswer() {
+            if (lastPortalAnswerText) speakPortalText(lastPortalAnswerText);
+        }
+
+        function stopPortalSpeech() {
+            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function playPortalTtsStudio() {
+            const txt = (document.getElementById('portalTtsText')?.value || '').trim();
+            const st = document.getElementById('portalAudioStudioStatus');
+            if (!txt) {
+                if (st) st.textContent = '⚠️ আগে বাংলা বা ইংরেজি টেক্সট লিখুন।';
+                return;
+            }
+            speakPortalText(txt);
+            if (st) st.textContent = '🔊 অডিও প্লে হচ্ছে...';
+        }
+
+        function togglePortalVoiceInput(targetInputId, autoSubmitFaq) {
+            const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const st = document.getElementById('portalAudioStudioStatus');
+            if (!Rec) {
+                alert('আপনার ব্রাউজারে লাইভ ভয়েস ইনপুট সমর্থিত নয়। অনুগ্রহ করে Chrome বা Edge ব্রাউজার ব্যবহার করুন।');
+                return;
+            }
+            if (portalRecognition) {
+                try { portalRecognition.stop(); } catch (e) {}
+                portalRecognition = null;
+                return;
+            }
+            const rec = new Rec();
+            rec.lang = document.getElementById('portalVoiceLang')?.value || 'bn-BD';
+            rec.continuous = false;
+            rec.interimResults = true;
+            portalRecognition = rec;
+            if (st) st.textContent = '🎤 শুনছি... কথা বলুন';
+            let finalStr = '';
+            rec.onresult = (ev) => {
+                let interim = '';
+                for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                    if (ev.results[i].isFinal) finalStr += ev.results[i][0].transcript + ' ';
+                    else interim += ev.results[i][0].transcript;
+                }
+                const el = document.getElementById(targetInputId);
+                if (el) el.value = (finalStr + interim).trim();
+            };
+            rec.onend = () => {
+                portalRecognition = null;
+                if (st && finalStr.trim()) st.textContent = '✅ কথা থেকে লেখা সম্পন্ন হয়েছে!';
+                if (autoSubmitFaq && finalStr.trim()) askAiQuestion();
+            };
+            rec.onerror = (ev) => {
+                portalRecognition = null;
+                if (st) st.textContent = '⚠️ মাইক ত্রুটি: ' + ev.error;
+            };
+            rec.start();
+        }
+
+        async function transcribePortalAudioFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const st = document.getElementById('portalAudioStudioStatus');
+            const outEl = document.getElementById('portalTtsText');
+            const keys = getPortalFreeKeys();
+            if (!keys.gemini) {
+                if (st) st.innerHTML = 'ℹ️ অডিও ফাইল থেকে টেক্সট করতে ফ্রি Gemini API কী দিন, অথবা <strong>কথা থেকে লেখা (Mic)</strong> বাটনে ক্লিক করে সরাসরি বলুন।';
+                return;
+            }
+            if (st) st.textContent = '⏳ অডিও ফাইল ট্রান্সক্রাইব হচ্ছে...';
+            try {
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const fr = new FileReader();
+                    fr.onload = () => resolve(fr.result);
+                    fr.onerror = reject;
+                    fr.readAsDataURL(file);
+                });
+                const b64 = String(dataUrl).replace(/^data:[^;]+;base64,/, '');
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keys.gemini)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [
+                                { text: 'Transcribe this audio accurately word-for-word in its original language (Bangla or English).' },
+                                { inlineData: { mimeType: file.type || 'audio/mp3', data: b64 } }
+                            ]
+                        }]
+                    })
+                });
+                const d = await res.json();
+                const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (txt && outEl) {
+                    outEl.value = txt;
+                    if (st) st.textContent = '✅ অডিও ফাইল থেকে টেক্সট সম্পন্ন হয়েছে!';
+                } else {
+                    if (st) st.textContent = '⚠️ ট্রান্সক্রিপশন পাওয়া যায়নি।';
+                }
+            } catch (e) {
+                if (st) st.textContent = '⚠️ অডিও ফাইল প্রসেসিং ব্যর্থ হয়েছে।';
+            }
+        }
+
+        async function callPortalOpenAi(endpoint, apiKey, model, prompt, sys) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
+            const r = await fetch(endpoint, {
+                method: 'POST',
+                headers,
+                signal: AbortSignal.timeout(22000),
+                body: JSON.stringify({
+                    model,
+                    messages: [{ role: 'system', content: sys }, { role: 'user', content: prompt }],
+                    temperature: 0.4
+                })
+            });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const j = await r.json();
+            const txt = j?.choices?.[0]?.message?.content;
+            if (!txt) throw new Error('Empty response');
+            return txt;
+        }
+
+        async function askUnlimitedCloudAi() {
+            const input = document.getElementById('faqAiQueryInput');
+            const outBox = document.getElementById('aiAnswerBox');
+            if (!input || !outBox) return;
+            const rawQuery = input.value.trim();
+            if (!rawQuery) { alert('আগে আপনার প্রশ্ন লিখুন বা মাইকে বলুন।'); return; }
+
+            const selectedEngine = document.getElementById('portalAiEngine')?.value || 'auto';
+            const keys = getPortalFreeKeys();
+            const sys = 'You are ANWAR AI PORTAL Assistant. Answer clearly and accurately in Bangla (or match user language), helping with AI training, automation, and banking.';
+
+            outBox.classList.remove('hidden');
+            outBox.className = 'mt-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-5 font-bangla';
+            outBox.innerHTML = '<p class="text-sm font-bold text-emerald-800"><i class="fa-solid fa-spinner fa-spin mr-2"></i>ফ্রি AI এজেন্ট চেইন থেকে উত্তর আনা হচ্ছে (কোনো লিমিট শেষ হলে পরের AI স্বয়ংক্রিয়ভাবে দায়িত্ব নেবে)...</p>';
+
+            const chain = [];
+            const addGemini = (m, lbl) => {
+                if (!keys.gemini) return;
+                chain.push(async () => {
+                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(keys.gemini)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        signal: AbortSignal.timeout(22000),
+                        body: JSON.stringify({ contents: [{ parts: [{ text: `${sys}\n\nQuestion: ${rawQuery}` }] }] })
+                    });
+                    if (!r.ok) throw new Error('Gemini ' + r.status);
+                    const d = await r.json();
+                    const t = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!t) throw new Error('Empty');
+                    return { text: t, model: lbl };
+                });
+            };
+            const addOR = (m, lbl) => {
+                if (!keys.openrouter) return;
+                chain.push(async () => ({ text: await callPortalOpenAi('https://openrouter.ai/api/v1/chat/completions', keys.openrouter, m, rawQuery, sys), model: lbl }));
+            };
+            const addGroq = (m, lbl) => {
+                if (!keys.groq) return;
+                chain.push(async () => ({ text: await callPortalOpenAi('https://api.groq.com/openai/v1/chat/completions', keys.groq, m, rawQuery, sys), model: lbl }));
+            };
+            const addOllama = () => chain.push(async () => {
+                const tr = await fetch('http://127.0.0.1:11434/api/tags', { signal: AbortSignal.timeout(1800) });
+                if (!tr.ok) throw new Error('Ollama offline');
+                const td = await tr.json();
+                const mName = td?.models?.[0]?.name;
+                if (!mName) throw new Error('No Ollama model');
+                const cr = await fetch('http://127.0.0.1:11434/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: AbortSignal.timeout(25000),
+                    body: JSON.stringify({ model: mName, stream: false, messages: [{ role: 'system', content: sys }, { role: 'user', content: rawQuery }] })
+                });
+                const cd = await cr.json();
+                if (!cd?.message?.content) throw new Error('Empty Ollama');
+                return { text: cd.message.content, model: `Ollama Local (${mName})` };
+            });
+
+            if (selectedEngine === 'ollama') addOllama();
+            if (selectedEngine === 'gemini') { addGemini('gemini-2.5-flash', 'Gemini 2.5 Flash (Free)'); addGemini('gemini-2.0-flash', 'Gemini 2.0 Flash'); }
+            if (selectedEngine === 'deepseek') {
+                if (keys.deepseek) chain.push(async () => ({ text: await callPortalOpenAi('https://api.deepseek.com/chat/completions', keys.deepseek, 'deepseek-chat', rawQuery, sys), model: 'DeepSeek Direct' }));
+                addOR('deepseek/deepseek-r1:free', 'DeepSeek R1 (OpenRouter Free)');
+                addOR('deepseek/deepseek-chat-v3-0324:free', 'DeepSeek V3 (OpenRouter Free)');
+                addGroq('deepseek-r1-distill-llama-70b', 'DeepSeek R1 70B (Groq Free)');
+            }
+            if (selectedEngine === 'kimi3') {
+                if (keys.moonshot) chain.push(async () => ({ text: await callPortalOpenAi('https://api.moonshot.ai/v1/chat/completions', keys.moonshot, 'kimi-k2-0711-preview', rawQuery, sys), model: 'Kimi 3 / Moonshot Direct' }));
+                addOR('moonshotai/kimi-k2:free', 'Kimi K2 / Kimi 3 (OpenRouter Free)');
+                addGroq('moonshotai/kimi-k2-instruct', 'Kimi K2 / Kimi 3 (Groq Free)');
+            }
+            if (selectedEngine === 'qwen-llama') {
+                addOR('qwen/qwen3-235b-a22b:free', 'Qwen 3 235B (OpenRouter Free)');
+                addOR('meta-llama/llama-4-maverick:free', 'Llama 4 Maverick (OpenRouter Free)');
+                addGroq('llama-3.3-70b-versatile', 'Llama 3.3 70B (Groq Free)');
+            }
+
+            // Full No-Limit Auto-Takeover Chain across ALL free providers
+            addGemini('gemini-2.5-flash', 'Gemini 2.5 Flash (Free)');
+            addGemini('gemini-2.0-flash', 'Gemini 2.0 Flash (Free)');
+            addOR('deepseek/deepseek-r1:free', 'DeepSeek R1 (OpenRouter Free)');
+            addOR('deepseek/deepseek-chat-v3-0324:free', 'DeepSeek V3 (OpenRouter Free)');
+            addOR('moonshotai/kimi-k2:free', 'Kimi K2 / Kimi 3 (OpenRouter Free)');
+            addOR('qwen/qwen3-235b-a22b:free', 'Qwen 3 235B (OpenRouter Free)');
+            addOR('meta-llama/llama-4-maverick:free', 'Llama 4 Maverick (OpenRouter Free)');
+            addGroq('moonshotai/kimi-k2-instruct', 'Kimi K2 / Kimi 3 (Groq Free)');
+            addGroq('deepseek-r1-distill-llama-70b', 'DeepSeek R1 70B (Groq Free)');
+            addGroq('llama-3.3-70b-versatile', 'Llama 3.3 70B (Groq Free)');
+            addOllama();
+            for (const pm of ['openai-fast', 'openai', 'deepseek-reasoning', 'mistral', 'searchgpt']) {
+                chain.push(async () => ({ text: await callPortalOpenAi('https://text.pollinations.ai/openai', '', pm, rawQuery, sys), model: `Pollinations Zero-Key (${pm})` }));
+            }
+
+            let tried = 0;
+            for (const fn of chain) {
+                tried++;
+                try {
+                    const res = await fn();
+                    lastPortalAnswerText = res.text;
+                    recordAiMemory(rawQuery, res.model);
+                    outBox.className = 'mt-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-5 space-y-3 font-bangla';
+                    outBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full">${escapeHtml(res.model)} ${tried > 1 ? '(অটো-টেকওভার)' : ''}</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="speakLastPortalAnswer()" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-lg"><i class="fa-solid fa-volume-high mr-1"></i>শুনুন</button>
+                                <button type="button" onclick="stopPortalSpeech()" class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg"><i class="fa-solid fa-stop"></i></button>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-sm">${escapeHtml(res.text)}</div>
+                    `;
+                    if (document.getElementById('portalAutoSpeakToggle')?.checked) speakPortalText(res.text);
+                    return;
+                } catch (e) {}
+            }
+
+            outBox.className = 'mt-5 rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 font-bangla text-sm text-slate-800 space-y-2';
+            outBox.innerHTML = `<p class="font-bold">সব ক্লাউড ফ্রি AI এই মুহূর্তে অফলাইন বা ব্যস্ত। পিসি থেকে Ollama চালু করুন অথবা WhatsApp-এ জিজ্ঞাসা করুন: <strong class="text-emerald-700">${SUPPORT_WHATSAPP_DISPLAY}</strong></p>`;
+        }
+
+        async function generatePortalAiImage() {
+            const promptEl = document.getElementById('portalImgPrompt');
+            const btn = document.getElementById('portalImgBtn');
+            const resBox = document.getElementById('portalImgResultBox');
+            const imgEl = document.getElementById('portalGeneratedImg');
+            const badge = document.getElementById('portalImgSourceBadge');
+            const dlBtn = document.getElementById('portalDownloadImgBtn');
+            const raw = (promptEl?.value || '').trim();
+            if (!raw) { alert('ছবির বর্ণনা লিখুন (বাংলা বা ইংরেজিতে)।'); return; }
+
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ ছবি তৈরি হচ্ছে...'; }
+            let enPrompt = raw;
+            if (/[\u0980-\u09FF]/.test(raw)) {
+                try {
+                    const tr = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw.slice(0, 400))}&langpair=bn|en`, { signal: AbortSignal.timeout(7000) });
+                    if (tr.ok) {
+                        const td = await tr.json();
+                        const tt = td?.responseData?.translatedText || '';
+                        if (tt && !/[\u0980-\u09FF]/.test(tt)) enPrompt = tt;
+                    }
+                } catch (e) {}
+            }
+
+            const style = document.getElementById('portalImgStyle')?.value || 'Photorealistic HD';
+            const ratio = document.getElementById('portalImgRatio')?.value || '1:1';
+            const w = ratio === '16:9' ? 1280 : ratio === '3:4' ? 768 : 1024;
+            const h = ratio === '16:9' ? 720 : ratio === '3:4' ? 1024 : 1024;
+            const fullPrompt = `${enPrompt}, ${style}, ultra detailed, crisp lighting`;
+
+            const tryLoadImg = (url) => new Promise((resolve, reject) => {
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                const t = setTimeout(() => reject(new Error('timeout')), 14000);
+                im.onload = () => { clearTimeout(t); resolve(url); };
+                im.onerror = () => { clearTimeout(t); reject(new Error('error')); };
+                im.src = url;
+            });
+
+            let finalImg = '';
+            let usedSrc = '';
+            for (const m of ['flux', 'turbo', 'flux-realism']) {
+                try {
+                    const u = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?model=${m}&width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random()*999999)}`;
+                    finalImg = await tryLoadImg(u);
+                    usedSrc = `Pollinations AI (${m.toUpperCase()})`;
+                    break;
+                } catch (e) {}
+            }
+
+            if (!finalImg) {
+                const cv = document.createElement('canvas');
+                cv.width = w; cv.height = h;
+                const ctx = cv.getContext('2d');
+                if (ctx) {
+                    const gr = ctx.createLinearGradient(0, 0, w, h);
+                    gr.addColorStop(0, '#0f172a'); gr.addColorStop(1, '#c2410c');
+                    ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#ffffff'; ctx.font = `800 ${Math.round(w * 0.04)}px sans-serif`;
+                    ctx.fillText('ANWAR AI PORTAL • VISUAL POSTER', Math.round(w * 0.06), Math.round(h * 0.18));
+                    ctx.fillStyle = '#fde68a'; ctx.font = `700 ${Math.round(w * 0.032)}px sans-serif`;
+                    ctx.fillText(raw.slice(0, 58), Math.round(w * 0.06), Math.round(h * 0.5), Math.round(w * 0.88));
+                    finalImg = cv.toDataURL('image/png');
+                    usedSrc = 'Visual Poster Card Fallback (বা নিচের ফ্রি AI লিংকে খুলুন)';
+                }
+            }
+
+            if (resBox && imgEl && badge && dlBtn && finalImg) {
+                imgEl.src = finalImg;
+                dlBtn.href = finalImg;
+                badge.textContent = '✅ তৈরি হয়েছে: ' + usedSrc;
+                resBox.classList.remove('hidden');
+            }
+            if (btn) { btn.disabled = false; btn.textContent = '🎨 ছবি তৈরি করুন'; }
+        }
+
+        async function openExternalPictureAi(site) {
+            const raw = (document.getElementById('portalImgPrompt')?.value || '').trim();
+            if (raw && navigator.clipboard) {
+                try { await navigator.clipboard.writeText(raw); } catch (e) {}
+            }
+            const urls = {
+                gemini: 'https://gemini.google.com/app',
+                piclumen: 'https://www.piclumen.com/app/image-generator/create',
+                bing: 'https://www.bing.com/images/create',
+                ideogram: 'https://ideogram.ai/'
+            };
+            window.open(urls[site] || urls.piclumen, '_blank', 'noopener,noreferrer');
+            if (raw) showLiveSyncToast('✅ প্রম্পট কপি হয়েছে — Ctrl+V দিয়ে ছবি তৈরি করুন!');
         }
 
         function renderFaq100List() {
