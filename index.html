@@ -60,6 +60,7 @@
             background-color: #f8fafc !important;
         }
         body.theme-offwhite #homeHeroCard,
+        body.theme-offwhite #homeWelcomeVideoCard,
         body.theme-offwhite #homeSpecCard,
         body.theme-offwhite .home-module-card {
             background: #f8fafc !important;
@@ -69,11 +70,13 @@
             box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08) !important;
         }
         body.theme-offwhite #homeHeroCard h1,
+        body.theme-offwhite #homeWelcomeVideoCard h2,
         body.theme-offwhite #homeSpecCard h3,
         body.theme-offwhite .home-module-card h3 {
             color: #0f172a !important;
         }
         body.theme-offwhite #homeHeroCard p,
+        body.theme-offwhite #homeWelcomeVideoCard p,
         body.theme-offwhite .home-module-card p {
             color: #334155 !important;
         }
@@ -384,6 +387,39 @@
                                 <i class="fa-solid fa-up-right-from-square"></i>
                                 <span>BANKERS TOOLS — FULL PORTAL</span>
                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WELCOME VIDEO SECTION AT HOME PAGE -->
+                <div id="homeWelcomeVideoCard" class="bg-slate-900/95 border border-amber-500/40 rounded-2xl p-5 sm:p-6 shadow-xl text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-red-500/20 text-red-300 border border-red-400/40 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">
+                                <i class="fa-brands fa-youtube text-red-400"></i> WELCOME VIDEO
+                            </span>
+                            <h2 class="text-lg sm:text-xl font-black text-white font-bangla">
+                                স্বাগতম ভিডিও — ANWAR AI PORTAL ও আমাদের প্রশিক্ষণ পরিচিতি
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 font-bangla mt-0.5">
+                                শুরু করার আগে এই পরিচিতিমূলক ভিডিওটি দেখুন।
+                            </p>
+                        </div>
+                        <a href="https://youtu.be/JYaCotlBsYw" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl inline-flex items-center gap-2 shrink-0 shadow transition">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>YouTube-এ দেখুন</span>
+                        </a>
+                    </div>
+                    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
+                        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                            <iframe
+                                src="https://www.youtube.com/embed/JYaCotlBsYw?rel=0"
+                                title="Welcome Video - ANWAR AI PORTAL"
+                                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
                         </div>
                     </div>
                 </div>
