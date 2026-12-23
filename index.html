@@ -112,8 +112,8 @@
 </head>
 <body class="bg-[#f8fafc] text-slate-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
 
-    <!-- Top Alert Notification Bar -->
-    <header class="bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-slate-950 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold flex justify-between items-center shadow-md z-40 sticky top-0 gap-2">
+    <!-- Top Alert Notification Bar (Hidden until user logs in) -->
+    <header id="portalTopHeader" class="hidden bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-slate-950 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold flex justify-between items-center shadow-md z-40 sticky top-0 gap-2">
         <div class="flex items-center gap-2 overflow-hidden flex-1">
             <!-- Mobile Sidebar Toggle Button -->
             <button onclick="toggleMobileMenu()" class="lg:hidden bg-slate-950 text-white px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1 shrink-0 shadow">
@@ -172,8 +172,8 @@
     <!-- Mobile Drawer Backdrop -->
     <div id="mobileBackdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
 
-    <!-- Main Container -->
-    <div class="flex-1 flex flex-col lg:flex-row w-full overflow-hidden">
+    <!-- Main Container (Hidden until user logs in) -->
+    <div id="portalMainShell" class="hidden flex-1 flex flex-col lg:flex-row w-full overflow-hidden">
         
         <!-- LEFT SIDEBAR (Responsive Mobile Drawer + Desktop Fixed Sidebar) -->
         <aside id="sidebarNav" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-[#050913] border-r border-slate-800 flex flex-col shrink-0 custom-scroll overflow-y-auto max-h-screen lg:min-h-screen transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
@@ -1643,12 +1643,12 @@
         </main>
     </div>
 
-    <!-- 2-COLUMN CLEAN LOGIN & REGISTER MODAL (PICTURE DESIGN + ANWAR AI PORTAL) -->
-    <div id="loginModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-6 overflow-y-auto">
+    <!-- 2-COLUMN CLEAN LOGIN & REGISTER GATE PAGE (REDIRECTS HERE WHEN NOT LOGGED IN) -->
+    <div id="loginModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl w-full max-w-4xl p-5 sm:p-8 shadow-2xl relative text-slate-900 my-auto">
             
             <!-- Modal Top Brand Bar -->
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <div class="flex items-center gap-2.5">
                     <span class="w-9 h-9 rounded-lg bg-[#050913] text-sky-400 flex items-center justify-center text-base shadow">
                         <i class="fa-solid fa-robot"></i>
@@ -1658,9 +1658,14 @@
                         <span class="hidden sm:inline-block text-xs text-slate-500 ml-2 font-medium">Account Login &amp; Registration</span>
                     </div>
                 </div>
-                <button onclick="closeLoginModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-base transition">
+                <button id="loginModalCloseBtn" onclick="closeLoginModal()" aria-label="Close" class="hidden w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-base transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+            </div>
+
+            <div id="loginRequiredGateBanner" class="mb-5 bg-sky-50 border border-sky-200 text-sky-950 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 font-bangla">
+                <i class="fa-solid fa-lock text-sky-600 shrink-0"></i>
+                <span>এই ওয়েবসাইটে প্রবেশ করতে হলে আপনাকে অবশ্যই লগইন করতে হবে। অনুমোদিত অ্যাকাউন্ট দিয়ে নিচে লগইন করুন অথবা ডান পাশে রেজিস্টার করুন।</span>
             </div>
 
             <!-- Side-by-Side Login & Register Grid (Matching Picture Design) -->
@@ -1768,8 +1773,8 @@
         </div>
     </div>
 
-    <!-- FLOATING BANGLA AI QUESTION-ANSWER ASSISTANT BUTTON -->
-    <button onclick="openAiFaqAssistant()" title="AI প্রশিক্ষণ প্রশ্নোত্তর (বাংলা)" class="fixed bottom-4 left-4 z-40 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white px-4 py-2.5 rounded-full shadow-2xl border border-white/20 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+    <!-- FLOATING BANGLA AI QUESTION-ANSWER ASSISTANT BUTTON (Hidden until user logs in) -->
+    <button id="aiFaqFabBtn" onclick="openAiFaqAssistant()" title="AI প্রশিক্ষণ প্রশ্নোত্তর (বাংলা)" class="hidden fixed bottom-4 left-4 z-40 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white px-4 py-2.5 rounded-full shadow-2xl border border-white/20 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
         <i class="fa-solid fa-robot"></i>
         <span class="font-bangla">AI প্রশ্নোত্তর (১০০+)</span>
     </button>
@@ -1986,15 +1991,18 @@
             const statusText = document.getElementById('syncStatusText');
             const dashBadge = document.getElementById('dashStorageBadge');
 
-            // 0. Restore persistent login session IMMEDIATELY (stays logged in until explicit Logout)
+            // 0. Restore persistent login session IMMEDIATELY & enforce strict Login Gate (Redirect unlogged visitors to Login Page)
             const restoredUser = loadAuthSession();
             if (restoredUser) {
                 currentUser = restoredUser;
+                enforceSiteLoginGate();
                 updateUIForAuth();
                 try {
                     const savedTab = localStorage.getItem(ACTIVE_TAB_KEY) || sessionStorage.getItem(ACTIVE_TAB_KEY);
                     if (savedTab && savedTab !== 'home') switchTab(savedTab);
                 } catch (e) {}
+            } else {
+                enforceSiteLoginGate();
             }
 
             // 1. Load local cache immediately so UI never flashes empty
@@ -3032,6 +3040,7 @@
         };
 
         function openProgramPage(key) {
+            if (!enforceSiteLoginGate()) return;
             const data = programPages[key] || {
                 title: key.toUpperCase(),
                 subtitle: 'AI Training & Online Simulation Lab',
@@ -3145,8 +3154,9 @@
             openStandaloneTab('Desk Automation | AI For Bankers', deskContent.innerHTML);
         }
 
-        // Tab Switching
+        // Tab Switching (Protected by Site Login Gate)
         function switchTab(tabId) {
+            if (!enforceSiteLoginGate()) return;
             const tabs = ['home', 'bankers-course', 'desk-automation', 'dynamic-page', 'fees', 'faq', 'video', 'others-video', 'pdf', 'dashboard'];
             tabs.forEach(id => {
                 const el = document.getElementById('tab-' + id);
@@ -3223,6 +3233,33 @@
             }
         }
 
+        function enforceSiteLoginGate() {
+            const isLoggedIn = Boolean(currentUser && currentUser.role);
+            const headerEl = document.getElementById('portalTopHeader');
+            const shellEl = document.getElementById('portalMainShell');
+            const fabEl = document.getElementById('aiFaqFabBtn');
+            const modalEl = document.getElementById('loginModal');
+            const closeBtn = document.getElementById('loginModalCloseBtn');
+            const gateBanner = document.getElementById('loginRequiredGateBanner');
+
+            if (!isLoggedIn) {
+                if (headerEl) headerEl.classList.add('hidden');
+                if (shellEl) shellEl.classList.add('hidden');
+                if (fabEl) fabEl.classList.add('hidden');
+                if (closeBtn) closeBtn.classList.add('hidden');
+                if (gateBanner) gateBanner.classList.remove('hidden');
+                if (modalEl) modalEl.classList.remove('hidden');
+                return false;
+            }
+            if (headerEl) headerEl.classList.remove('hidden');
+            if (shellEl) shellEl.classList.remove('hidden');
+            if (fabEl) fabEl.classList.remove('hidden');
+            if (closeBtn) closeBtn.classList.remove('hidden');
+            if (gateBanner) gateBanner.classList.add('hidden');
+            if (modalEl) modalEl.classList.add('hidden');
+            return true;
+        }
+
         function openLoginModal() {
             const pinInput = document.getElementById('loginPin');
             const eyeIcon = document.getElementById('loginPinEyeIcon');
@@ -3235,6 +3272,11 @@
         }
 
         function closeLoginModal() {
+            // Cannot close Login Page while user is not logged in
+            if (!currentUser || !currentUser.role) {
+                enforceSiteLoginGate();
+                return;
+            }
             document.getElementById('loginModal').classList.add('hidden');
         }
 
@@ -3444,13 +3486,14 @@
                 if (studentCard) studentCard.classList.add('hidden');
             }
             renderVideoLecturesUI();
+            enforceSiteLoginGate();
         }
 
         function handleLogout() {
             currentUser = null;
             clearAuthSession();
             updateUIForAuth();
-            switchTab('home');
+            enforceSiteLoginGate();
         }
 
         function shareMobileUrl() {
