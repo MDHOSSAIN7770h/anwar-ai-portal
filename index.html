@@ -1190,8 +1190,21 @@
                     </div>
                 </div>
 
-                <!-- Video Lecture 01 & 02 One-by-One Vertical List (No Video Screen, Hidden URL) -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                <!-- Video Lecture 01 & 02 Container (Strictly Gated: Hidden Until Admin-Verified Login) -->
+                <div id="videoLockedGatePanel" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 text-center space-y-3 font-bangla shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 mx-auto flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">ভিডিও দেখার জন্য লগইন ও অ্যাডমিন ভেরিফিকেশন বাধ্যতামূলক</h3>
+                    <p id="videoLockedGateDesc" class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto">অ্যাডমিন অনুমোদন (Admin Approval) না পাওয়া পর্যন্ত কোনো ইউজার ভিডিও লেকচার বা OTHERS VIDEO দেখতে ও চালাতে পারবেন না।</p>
+                    <div class="flex flex-wrap justify-center gap-2 pt-1">
+                        <button type="button" onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-right-to-bracket"></i> লগইন / রেজিস্টার করুন
+                        </button>
+                    </div>
+                </div>
+
+                <div id="videoAuthorizedPanel" class="hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
                             <i class="fa-solid fa-list-check text-rose-600"></i> Video Lecture 01 &amp; 02
@@ -1243,8 +1256,16 @@
                     </div>
                 </div>
 
-                <!-- Vertical One-by-One Stack: Video Lecture No + Title + Hidden-Link Action Button -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                <!-- Vertical One-by-One Stack: Strictly Locked Until Admin-Verified Login -->
+                <div id="othersVideoLockedGatePanel" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 text-center space-y-3 font-bangla shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 mx-auto flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">OTHERS VIDEO দেখতে অ্যাডমিন ভেরিফিকেশন প্রয়োজন</h3>
+                    <p id="othersVideoLockedGateDesc" class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto">কেবল অ্যাডমিন অনুমোদিত (Verified) ইউজাররাই এই পেজের ভিডিও দেখতে ও চালাতে পারবেন।</p>
+                </div>
+
+                <div id="othersVideoAuthorizedPanel" class="hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
                     <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
                         <i class="fa-solid fa-layer-group text-sky-600"></i> Uploaded Video Lectures (One by One)
                     </h3>
@@ -1619,8 +1640,8 @@
                                 Log in
                             </button>
                             <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer select-none">
-                                <input type="checkbox" id="rememberMeCheck" checked class="rounded border-slate-300 text-[#52b8df] focus:ring-[#52b8df]">
-                                <span>Remember me</span>
+                                <input type="checkbox" id="rememberMeCheck" checked disabled class="rounded border-slate-300 text-[#52b8df] focus:ring-[#52b8df]">
+                                <span>Stay logged in until Logout</span>
                             </label>
                         </div>
 
@@ -1726,7 +1747,52 @@
 
         const STORAGE_CACHE_KEY = "massbd_portable_portal_db_v1";
         const STATIC_REMOTE_SIG_KEY = "anwar_ai_static_remote_sig_v1";
+        const AUTH_SESSION_KEY = "anwar_ai_remember_user_v1";
+        const ACTIVE_TAB_KEY = "anwar_ai_active_tab_v1";
         let lastStaticRemoteSig = "";
+
+        function saveAuthSession(userObj) {
+            if (!userObj || typeof userObj !== 'object') return;
+            const raw = JSON.stringify(userObj);
+            try { localStorage.setItem(AUTH_SESSION_KEY, raw); } catch (e) {}
+            try { sessionStorage.setItem(AUTH_SESSION_KEY, raw); } catch (e) {}
+            try {
+                document.cookie = `${AUTH_SESSION_KEY}=${encodeURIComponent(raw)}; max-age=31536000; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
+
+        function loadAuthSession() {
+            let raw = null;
+            try { raw = localStorage.getItem(AUTH_SESSION_KEY); } catch (e) {}
+            if (!raw) {
+                try { raw = sessionStorage.getItem(AUTH_SESSION_KEY); } catch (e) {}
+            }
+            if (!raw) {
+                try {
+                    const match = document.cookie.match(new RegExp('(?:^|; )' + AUTH_SESSION_KEY + '=([^;]*)'));
+                    if (match) raw = decodeURIComponent(match[1]);
+                } catch (e) {}
+            }
+            if (!raw) return null;
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.role) {
+                    saveAuthSession(parsed);
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function clearAuthSession() {
+            try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+            try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+            try { localStorage.removeItem(ACTIVE_TAB_KEY); } catch (e) {}
+            try { sessionStorage.removeItem(ACTIVE_TAB_KEY); } catch (e) {}
+            try {
+                document.cookie = `${AUTH_SESSION_KEY}=; max-age=0; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
 
         function normalizeBdMobile(val) {
             let digits = String(val || "").replace(/[^\d]/g, "");
@@ -1748,13 +1814,32 @@
             return out;
         }
 
+        function mergeStudentsAuthoritative(localArr, remoteArr) {
+            const keyOf = s => String(s.email || normalizeBdMobile(s.mobile || '') || s.id || '').trim().toLowerCase();
+            const out = Array.isArray(localArr) ? localArr.map(s => ({ ...s })) : [];
+            const idxMap = new Map();
+            out.forEach((s, i) => idxMap.set(keyOf(s), i));
+            (Array.isArray(remoteArr) ? remoteArr : []).forEach(rem => {
+                const k = keyOf(rem);
+                if (!k) return;
+                if (idxMap.has(k)) {
+                    const i = idxMap.get(k);
+                    out[i] = { ...out[i], ...rem };
+                } else {
+                    idxMap.set(k, out.length);
+                    out.push({ ...rem });
+                }
+            });
+            return out;
+        }
+
         function mergeStaticRemoteData(remoteData, forceOverwrite) {
             if (!remoteData || typeof remoteData !== 'object') return;
             if (forceOverwrite) {
                 portalDB = { ...portalDB, ...remoteData };
                 return;
             }
-            portalDB.students = mergeUniqueByKey(portalDB.students, remoteData.students, s => (s.email || s.mobile || s.id || '').toLowerCase());
+            portalDB.students = mergeStudentsAuthoritative(portalDB.students, remoteData.students);
             portalDB.materials = mergeUniqueByKey(portalDB.materials, remoteData.materials, m => (m.url || m.title || '').toLowerCase());
             portalDB.videoLectures = mergeUniqueByKey(portalDB.videoLectures, remoteData.videoLectures, v => (v.link || v.no || '').toLowerCase());
             portalDB.customFaqs = mergeUniqueByKey(portalDB.customFaqs, remoteData.customFaqs, f => (f.q || '').toLowerCase());
@@ -1810,6 +1895,17 @@
             const pill = document.getElementById('syncStatusPill');
             const statusText = document.getElementById('syncStatusText');
             const dashBadge = document.getElementById('dashStorageBadge');
+
+            // 0. Restore persistent login session IMMEDIATELY (stays logged in until explicit Logout)
+            const restoredUser = loadAuthSession();
+            if (restoredUser) {
+                currentUser = restoredUser;
+                updateUIForAuth();
+                try {
+                    const savedTab = localStorage.getItem(ACTIVE_TAB_KEY) || sessionStorage.getItem(ACTIVE_TAB_KEY);
+                    if (savedTab && savedTab !== 'home') switchTab(savedTab);
+                } catch (e) {}
+            }
 
             // 1. Load local cache immediately so UI never flashes empty
             try {
@@ -1897,16 +1993,12 @@
                 }
             }
 
-            try {
-                const rem = localStorage.getItem('anwar_ai_remember_user_v1');
-                if (rem) {
-                    const parsedUser = JSON.parse(rem);
-                    if (parsedUser && parsedUser.role) {
-                        currentUser = parsedUser;
-                        updateUIForAuth();
-                    }
-                }
-            } catch (e) {}
+            // Re-verify persisted session against synced database & apply UI
+            const persistentUser = loadAuthSession();
+            if (persistentUser) {
+                currentUser = persistentUser;
+                updateUIForAuth();
+            }
 
             applyPortalDataToUI();
             await loadKnowledgeCache();
@@ -2148,10 +2240,11 @@
         }
 
         function isStudentApproved(s) {
-            if (!s) return false;
-            if (s.approved === true) return true;
-            if (s.approved === false || s.approvalStatus === 'Pending') return false;
-            return s.id === 'STU-1001';
+            if (!s || typeof s !== 'object') return false;
+            if (s.approved === false) return false;
+            const st = String(s.approvalStatus || '').trim().toLowerCase();
+            if (st === 'pending' || st === 'suspended' || st === 'rejected' || st === 'blocked') return false;
+            return s.approved === true && (st === '' || st === 'approved');
         }
 
         function renderPendingApprovals() {
@@ -2188,6 +2281,8 @@
             if (!s) return;
             s.approved = true;
             s.approvalStatus = 'Approved';
+            s.approvedBy = 'SUPER ADMIN';
+            s.approvedAt = new Date().toISOString();
             savePortalDB();
             showLiveSyncToast(`✅ ${s.email || s.name} অনুমোদিত হয়েছেন!`);
         }
@@ -2198,6 +2293,13 @@
             const nextState = !isStudentApproved(s);
             s.approved = nextState;
             s.approvalStatus = nextState ? 'Approved' : 'Pending';
+            if (nextState) {
+                s.approvedBy = 'SUPER ADMIN';
+                s.approvedAt = new Date().toISOString();
+            } else {
+                s.approvedBy = '';
+                s.approvedAt = '';
+            }
             savePortalDB();
         }
 
@@ -2263,26 +2365,76 @@
         }
 
         function canAccessVideoLectures() {
-            if (!currentUser) return { allowed: false, reason: 'not_logged_in' };
-            if (currentUser.role === 'admin') return { allowed: true, reason: 'admin' };
-            const matched = (portalDB.students || []).find(s =>
-                (currentUser.email && (s.email || '').trim().toLowerCase() === currentUser.email.trim().toLowerCase()) ||
-                (currentUser.mobile && normalizeBdMobile(s.mobile || '') === normalizeBdMobile(currentUser.mobile || ''))
-            );
-            if (matched && isStudentApproved(matched)) {
-                return { allowed: true, reason: 'approved_student' };
+            if (!currentUser || !currentUser.role) {
+                return { allowed: false, reason: 'not_logged_in' };
             }
-            return { allowed: false, reason: 'pending_approval' };
+            if (currentUser.role === 'admin') {
+                const normAdm = normalizeBdMobile(currentUser.mobile || '');
+                const emailAdm = String(currentUser.email || '').trim().toLowerCase();
+                if (currentUser.adminPinVerified === true || normAdm === ADMIN_MOBILE || ADMIN_EMAILS.includes(emailAdm)) {
+                    return { allowed: true, reason: 'admin' };
+                }
+                return { allowed: false, reason: 'not_verified_admin' };
+            }
+            const userEmail = String(currentUser.email || '').trim().toLowerCase();
+            const userMob = normalizeBdMobile(currentUser.mobile || '');
+            const matched = (portalDB.students || []).find(s => {
+                const sEmail = String(s.email || '').trim().toLowerCase();
+                const sMob = normalizeBdMobile(s.mobile || '');
+                return (userEmail && sEmail && sEmail === userEmail) ||
+                       (userMob.length >= 10 && sMob && sMob === userMob);
+            });
+            if (!matched) {
+                return { allowed: false, reason: 'not_registered' };
+            }
+            if (!isStudentApproved(matched)) {
+                return { allowed: false, reason: 'pending_approval' };
+            }
+            return { allowed: true, reason: 'approved_student', student: matched };
         }
 
-        function openProtectedVideoLink(idx) {
-            const access = canAccessVideoLectures();
+        async function verifyVideoAccessLive() {
+            // Re-sync live approval list from server / GitHub JSON before opening any video
+            if (window.location.protocol.startsWith('http')) {
+                try {
+                    if (isServerConnected) {
+                        const r = await fetch('/get-data?t=' + Date.now(), { cache: 'no-store' });
+                        if (r.ok) {
+                            const d = await r.json();
+                            if (d && typeof d === 'object') {
+                                portalDB = { ...portalDB, ...d };
+                                localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(portalDB));
+                                applyPortalDataToUI();
+                            }
+                        }
+                    } else if (isStaticRemoteMode) {
+                        const r = await fetch('./data/database.json?t=' + Date.now(), { cache: 'no-store' });
+                        if (r.ok) {
+                            const txt = await r.text();
+                            if (lastStaticRemoteSig && txt !== lastStaticRemoteSig) {
+                                const d = JSON.parse(txt);
+                                lastStaticRemoteSig = txt;
+                                localStorage.setItem(STATIC_REMOTE_SIG_KEY, txt);
+                                mergeStaticRemoteData(d, false);
+                                localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(portalDB));
+                                applyPortalDataToUI();
+                            }
+                        }
+                    }
+                } catch (e) {}
+            }
+            return canAccessVideoLectures();
+        }
+
+        async function openProtectedVideoLink(idx) {
+            const access = await verifyVideoAccessLive();
             if (!access.allowed) {
+                renderVideoLecturesUI();
                 if (access.reason === 'not_logged_in') {
                     openLoginModal();
                     alert('ভিডিও লেকচার দেখার জন্য প্রথমে লগইন করুন (অ্যাডমিন অনুমোদিত অ্যাকাউন্ট প্রয়োজন)।');
                 } else {
-                    alert('আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন অনুমোদন (Admin Approval) পায়নি। অনুমোদনের পরই ভিডিও লিংক খুলতে পারবেন। যোগাযোগ: +8801955375501');
+                    alert('অ্যাডমিন আপনার অ্যাকাউন্টটি অনুমোদন (Verify/Approve) করেননি! অ্যাডমিন অনুমোদন ছাড়া কোনো ভিডিও দেখা বা চালানো যাবে না। যোগাযোগ: +8801955375501');
                 }
                 return;
             }
@@ -2292,14 +2444,15 @@
             }
         }
 
-        function openProtectedOthersVideoLink(idx) {
-            const access = canAccessVideoLectures();
+        async function openProtectedOthersVideoLink(idx) {
+            const access = await verifyVideoAccessLive();
             if (!access.allowed) {
+                renderVideoLecturesUI();
                 if (access.reason === 'not_logged_in') {
                     openLoginModal();
                     alert('OTHERS VIDEO দেখার জন্য প্রথমে লগইন করুন (অ্যাডমিন অনুমোদিত অ্যাকাউন্ট প্রয়োজন)।');
                 } else {
-                    alert('আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন অনুমোদন (Admin Approval) পায়নি। অনুমোদনের পরই ভিডিও খুলতে পারবেন। যোগাযোগ: +8801955375501');
+                    alert('অ্যাডমিন আপনার অ্যাকাউন্টটি অনুমোদন (Verify/Approve) করেননি! অ্যাডমিন অনুমোদন ছাড়া কোনো ভিডিও দেখা বা চালানো যাবে না। যোগাযোগ: +8801955375501');
                 }
                 return;
             }
@@ -2314,15 +2467,15 @@
             if (!noticeEl) return;
             if (access.allowed) {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
-                noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অনুমোদিত অ্যাক্সেস চালু আছে — বাটনে ক্লিক করলে ভিডিও ওপেন হবে (লিংক গোপন রাখা হয়েছে)।';
+                noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অ্যাডমিন ভেরিফাইড ও অনুমোদিত অ্যাক্সেস চালু আছে — বাটনে ক্লিক করলে ভিডিও ওপেন হবে (লিংক গোপন রাখা হয়েছে)।';
                 if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
-            } else if (access.reason === 'pending_approval') {
+            } else if (access.reason === 'pending_approval' || access.reason === 'not_registered') {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
-                noticeEl.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে (WhatsApp: +8801955375501)।';
+                noticeEl.innerHTML = '<i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদন (Verify/Approve) পায়নি। অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত কোনো ভিডিও দেখা যাবে না (WhatsApp: +8801955375501)।';
                 if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
             } else {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/70 border-rose-400/60 text-rose-200 font-bangla';
-                noticeEl.innerHTML = '<i class="fa-solid fa-lock text-rose-400 mr-1"></i> লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) ছাড়া কোনো ভিডিও খোলা যাবে না।';
+                noticeEl.innerHTML = '<i class="fa-solid fa-lock text-rose-400 mr-1"></i> লগইন এবং অ্যাডমিন অনুমোদন (Admin Verification) ছাড়া কোনো ভিডিও দেখা বা খোলা যাবে না।';
                 if (loginCtaBtn) loginCtaBtn.classList.remove('hidden');
             }
         }
@@ -2331,6 +2484,14 @@
             const coreVideos = DEFAULT_VIDEO_LECTURES;
             const customVideos = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
             const access = canAccessVideoLectures();
+
+            const lockedPanel = document.getElementById('videoLockedGatePanel');
+            const authPanel = document.getElementById('videoAuthorizedPanel');
+            const lockedDesc = document.getElementById('videoLockedGateDesc');
+
+            const othersLockedPanel = document.getElementById('othersVideoLockedGatePanel');
+            const othersAuthPanel = document.getElementById('othersVideoAuthorizedPanel');
+            const othersLockedDesc = document.getElementById('othersVideoLockedGateDesc');
 
             const tbody = document.getElementById('videoLecturesTableBody');
             const badgeEl = document.getElementById('videoCountBadge');
@@ -2344,62 +2505,74 @@
             const othersLoginCtaBtn = document.getElementById('othersVideoLoginCtaBtn');
             const adminList = document.getElementById('adminVideoLecturesList');
 
-            if (badgeEl) badgeEl.textContent = `মোট ${coreVideos.length}টি লেকচার`;
+            if (badgeEl) badgeEl.textContent = access.allowed ? `মোট ${coreVideos.length}টি লেকচার` : 'অ্যাডমিন অনুমোদন প্রয়োজন';
             if (othersBadgeInline) othersBadgeInline.textContent = `${customVideos.length} টি ভিডিও`;
-            if (othersBadge) othersBadge.textContent = `মোট ${customVideos.length}টি ভিডিও`;
+            if (othersBadge) othersBadge.textContent = access.allowed ? `মোট ${customVideos.length}টি ভিডিও` : 'অ্যাডমিন অনুমোদন প্রয়োজন';
 
             updateVideoAccessBanner(noticeEl, loginCtaBtn, access);
             updateVideoAccessBanner(othersNoticeEl, othersLoginCtaBtn, access);
 
-            if (tbody) {
-                tbody.innerHTML = coreVideos.map((v, idx) => `
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
-                        <div class="min-w-0 space-y-1">
-                            <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                                <i class="fa-brands fa-youtube text-red-600"></i> ${escapeHtml(v.no)}
-                            </span>
-                            <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(v.topic)}</h4>
-                        </div>
-                        <div class="shrink-0">
-                            ${access.allowed
-                                ? `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                        <i class="fa-solid fa-play"></i> Open Video
-                                   </button>`
-                                : `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                        <i class="fa-solid fa-lock"></i> লগইন করে দেখুন
-                                   </button>`
-                            }
-                        </div>
-                    </div>
-                `).join('');
-            }
+            if (!access.allowed) {
+                if (lockedPanel) lockedPanel.classList.remove('hidden');
+                if (authPanel) authPanel.classList.add('hidden');
+                if (tbody) tbody.innerHTML = '';
 
-            if (othersListEl) {
-                othersListEl.innerHTML = customVideos.length === 0
-                    ? `<div class="p-6 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 font-bangla space-y-2">
-                            <p class="text-sm font-bold text-slate-700">এই মুহূর্তে কোনো অতিরিক্ত ভিডিও (OTHERS VIDEO) আপলোড করা হয়নি।</p>
-                            <p class="text-xs text-slate-500">অ্যাডমিন ড্যাশবোর্ড থেকে Lecture 03+ যুক্ত করলে সেগুলো এখানে একের পর এক লম্বালম্বিভাবে (লিংক গোপন রেখে) দেখাবে।</p>
-                       </div>`
-                    : customVideos.map((v, idx) => `
+                if (othersLockedPanel) othersLockedPanel.classList.remove('hidden');
+                if (othersAuthPanel) othersAuthPanel.classList.add('hidden');
+                if (othersListEl) othersListEl.innerHTML = '';
+
+                const msg = access.reason === 'not_logged_in'
+                    ? 'আপনি এখনো লগইন করেননি। ভিডিও লেকচার ও OTHERS VIDEO দেখতে প্রথমে লগইন করুন (অ্যাডমিন কর্তৃক ভেরিফাইড অ্যাকাউন্ট বাধ্যতামূলক)।'
+                    : 'আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি অথবা স্থগিত রয়েছে। অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত আপনি কোনো ভিডিও দেখতে বা চালাতে পারবেন না। যোগাযোগ: +8801955375501';
+                if (lockedDesc) lockedDesc.textContent = msg;
+                if (othersLockedDesc) othersLockedDesc.textContent = msg;
+            } else {
+                if (lockedPanel) lockedPanel.classList.add('hidden');
+                if (authPanel) authPanel.classList.remove('hidden');
+
+                if (othersLockedPanel) othersLockedPanel.classList.add('hidden');
+                if (othersAuthPanel) othersAuthPanel.classList.remove('hidden');
+
+                if (tbody) {
+                    tbody.innerHTML = coreVideos.map((v, idx) => `
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
                             <div class="min-w-0 space-y-1">
-                                <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                                    <i class="fa-solid fa-video text-sky-600"></i> ${escapeHtml(v.no)}
+                                <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-brands fa-youtube text-red-600"></i> ${escapeHtml(v.no)}
                                 </span>
                                 <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(v.topic)}</h4>
                             </div>
                             <div class="shrink-0">
-                                ${access.allowed
-                                    ? `<button type="button" onclick="openProtectedOthersVideoLink(${idx})" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                            <i class="fa-solid fa-play"></i> Open Video
-                                       </button>`
-                                    : `<button type="button" onclick="openProtectedOthersVideoLink(${idx})" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                            <i class="fa-solid fa-lock"></i> লগইন করে দেখুন
-                                       </button>`
-                                }
+                                <button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                    <i class="fa-solid fa-play"></i> Open Video
+                                </button>
                             </div>
                         </div>
                     `).join('');
+                }
+
+                if (othersListEl) {
+                    othersListEl.innerHTML = customVideos.length === 0
+                        ? `<div class="p-6 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 font-bangla space-y-2">
+                                <p class="text-sm font-bold text-slate-700">এই মুহূর্তে কোনো অতিরিক্ত ভিডিও (OTHERS VIDEO) আপলোড করা হয়নি।</p>
+                                <p class="text-xs text-slate-500">অ্যাডমিন ড্যাশবোর্ড থেকে Lecture 03+ যুক্ত করলে সেগুলো এখানে একের পর এক লম্বালম্বিভাবে (লিংক গোপন রেখে) দেখাবে।</p>
+                           </div>`
+                        : customVideos.map((v, idx) => `
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
+                                <div class="min-w-0 space-y-1">
+                                    <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-video text-sky-600"></i> ${escapeHtml(v.no)}
+                                    </span>
+                                    <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(v.topic)}</h4>
+                                </div>
+                                <div class="shrink-0">
+                                    <button type="button" onclick="openProtectedOthersVideoLink(${idx})" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                        <i class="fa-solid fa-play"></i> Open Video
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('');
+                }
             }
 
             if (adminList) {
@@ -2477,6 +2650,8 @@
                 ebook: paid >= 12500 ? 'Unlocked' : 'Locked',
                 approved: true,
                 approvalStatus: 'Approved',
+                approvedBy: 'SUPER ADMIN',
+                approvedAt: new Date().toISOString(),
                 date: new Date().toISOString().slice(0, 10)
             });
 
@@ -2859,6 +3034,11 @@
                 if (el) el.classList.add('hidden');
             });
 
+            if (tabId !== 'dynamic-page') {
+                try { localStorage.setItem(ACTIVE_TAB_KEY, tabId); } catch (e) {}
+                try { sessionStorage.setItem(ACTIVE_TAB_KEY, tabId); } catch (e) {}
+            }
+
             const activeTab = document.getElementById('tab-' + tabId);
             if (activeTab) {
                 activeTab.classList.remove('hidden');
@@ -2971,9 +3151,10 @@
                     mobile: isAdminMobile ? ADMIN_MOBILE : (normMobile.startsWith('01') ? normMobile : ADMIN_MOBILE),
                     email: identity.includes('@') ? emailLower : ADMIN_EMAILS[0],
                     role: 'admin',
+                    adminPinVerified: true,
                     name: 'SUPER ADMIN'
                 };
-                onLoginSuccess(remember);
+                onLoginSuccess(true);
                 return;
             }
 
@@ -3078,11 +3259,8 @@
         }
 
         function onLoginSuccess(remember = true) {
-            if (remember) {
-                try { localStorage.setItem('anwar_ai_remember_user_v1', JSON.stringify(currentUser)); } catch (err) {}
-            } else {
-                try { localStorage.removeItem('anwar_ai_remember_user_v1'); } catch (err) {}
-            }
+            // Always persist login session across refreshes & restarts until explicit Logout
+            saveAuthSession(currentUser);
             recordAiMemory(null, 'লগইন সেশন');
             closeLoginModal();
             updateUIForAuth();
@@ -3111,31 +3289,30 @@
                     if (studentCard) studentCard.classList.add('hidden');
                     userPhoneDisplay.textContent = 'অ্যাডমিন অ্যাকাউন্ট: ' + (currentUser.email ? currentUser.email + ' | ' : '') + (currentUser.mobile || ADMIN_MOBILE);
                 } else {
-                    userBadge.textContent = '🎓 ' + currentUser.name;
-                    roleIndicator.textContent = 'নিবন্ধিত ব্যবহারকারী';
-                    roleIndicator.className = 'bg-sky-500/20 text-sky-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-sky-500/40';
+                    const userEmail = String(currentUser.email || '').trim().toLowerCase();
+                    const userMob = normalizeBdMobile(currentUser.mobile || '');
+                    const stuObj = (portalDB.students || []).find(s =>
+                        (userEmail && String(s.email || '').trim().toLowerCase() === userEmail) ||
+                        (userMob.length >= 10 && normalizeBdMobile(s.mobile || '') === userMob)
+                    );
+                    const verifiedApproved = stuObj && isStudentApproved(stuObj);
+
+                    userBadge.textContent = (verifiedApproved ? '🎓 ' : '⏳ ') + currentUser.name;
+                    roleIndicator.textContent = verifiedApproved ? 'নিবন্ধিত ও অনুমোদিত ব্যবহারকারী' : 'অ্যাডমিন অনুমোদন অপেক্ষমাণ (ভিডিও লক করা)';
+                    roleIndicator.className = verifiedApproved
+                        ? 'bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-emerald-500/40'
+                        : 'bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-amber-500/40';
                     adminPanelArea.classList.add('hidden');
 
-                    const stuObj = (portalDB.students || []).find(s =>
-                        (currentUser.email && (s.email || '').toLowerCase() === currentUser.email.toLowerCase()) ||
-                        (currentUser.mobile && s.mobile === currentUser.mobile)
-                    );
-                    if (stuObj && !isStudentApproved(stuObj)) {
-                        currentUser = null;
-                        try { localStorage.removeItem('anwar_ai_remember_user_v1'); } catch (err) {}
-                        authHeader.classList.add('hidden');
-                        loginBtn.classList.remove('hidden');
-                        adminPanelArea.classList.add('hidden');
-                        if (studentCard) studentCard.classList.add('hidden');
-                        return;
-                    }
                     if (studentCard) {
                         studentCard.classList.remove('hidden');
                         document.getElementById('stuCardName').textContent = stuObj ? stuObj.name : currentUser.name;
                         document.getElementById('stuCardCourse').textContent = stuObj ? stuObj.course : 'AI Automation Mastery';
                         document.getElementById('stuCardPaid').textContent = '৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN');
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
-                        document.getElementById('stuCardEbook').textContent = stuObj ? (stuObj.ebook || 'Available After Payment') : 'Available After Payment';
+                        document.getElementById('stuCardEbook').textContent = verifiedApproved
+                            ? (stuObj.ebook || 'Available After Payment')
+                            : '⛔ অ্যাডমিন অনুমোদন প্রয়োজন';
                     }
                     userPhoneDisplay.textContent = 'ইমেইল: ' + (currentUser.email || '-') + ' | মোবাইল: ' + (currentUser.mobile || '-');
                 }
@@ -3150,7 +3327,7 @@
 
         function handleLogout() {
             currentUser = null;
-            try { localStorage.removeItem('anwar_ai_remember_user_v1'); } catch (err) {}
+            clearAuthSession();
             updateUIForAuth();
             switchTab('home');
         }
@@ -3780,15 +3957,17 @@
                 });
             });
 
-            getAllVideoLectures().forEach(v => {
-                docs.push({
-                    sourceLabel: 'ভিডিও লেকচার লাইব্রেরি',
-                    badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
-                    title: `${v.no}: ${v.topic}`,
-                    body: `${v.no}-এর আলোচ্য বিষয়: ${v.topic}। সরাসরি দেখার লিংক: ${v.link}`,
-                    keywords: `ভিডিও লেকচার video lecture ${v.no} ${v.topic} youtube`
+            if (canAccessVideoLectures().allowed) {
+                getAllVideoLectures().forEach(v => {
+                    docs.push({
+                        sourceLabel: 'ভিডিও লেকচার লাইব্রেরি',
+                        badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
+                        title: `${v.no}: ${v.topic}`,
+                        body: `${v.no}-এর আলোচ্য বিষয়: ${v.topic}। (পোর্টালের VIDEO LECTURE / OTHERS VIDEO পেজের বাটন থেকে দেখুন)।`,
+                        keywords: `ভিডিও লেকচার video lecture ${v.no} ${v.topic} youtube`
+                    });
                 });
-            });
+            }
 
             // 2. Admin Custom Bangla FAQs from Dashboard
             (portalDB.customFaqs || []).forEach((f, idx) => {
