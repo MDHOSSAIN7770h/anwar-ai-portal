@@ -1326,46 +1326,9 @@
                     </div>
                 </div>
 
-                <!-- PORTABLE STORAGE, MOBILE ACCESS & BACKUP BAR -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div class="flex-1">
-                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-hard-drive text-sky-600"></i>
-                                <span>External Hard Disk Auto-Sync, Multi-PC &amp; Mobile/Tablet Access</span>
-                            </h3>
-                            <p id="mobileUrlDisplay" class="text-xs text-slate-600 mt-1 font-bangla">
-                                সার্ভার স্ট্যাটাস চেক করা হচ্ছে...
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-3">
-                                <button onclick="copyMobileUrl()" id="copyMobileBtn" class="hidden bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
-                                    <i class="fa-solid fa-mobile-screen mr-1"></i> Copy Mobile/Tab Link
-                                </button>
-                                <button onclick="shareMobileUrl()" id="shareMobileBtn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
-                                    <i class="fa-solid fa-share-nodes mr-1"></i> Share Link
-                                </button>
-                                <button onclick="openMobileQrModal()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-lg transition">
-                                    <i class="fa-solid fa-qrcode mr-1"></i> Scan Mobile QR
-                                </button>
-                                <button onclick="exportDatabaseJson()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
-                                    <i class="fa-solid fa-download mr-1"></i> Save/Backup (database.json)
-                                </button>
-                                <label class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                                    <i class="fa-solid fa-upload mr-1"></i> Restore Backup
-                                    <input type="file" accept=".json" onchange="importDatabaseJson(event)" class="hidden">
-                                </label>
-                            </div>
-                        </div>
-                        <div id="dashQrWrapper" class="hidden shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
-                            <div id="dashQrCodeBox" class="mx-auto"></div>
-                            <span class="text-[10px] font-bold text-slate-600 block mt-1">Scan from Mobile/Tab</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Personalized Student Status Card -->
-                <div id="studentProfileCard" class="hidden bg-white border border-sky-200 rounded-2xl p-5 shadow-sm">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-3 pb-2 border-b border-slate-100">
+                <!-- Personalized Student Status Card (Shown to Logged-In Users — No Admin Controls) -->
+                <div id="studentProfileCard" class="hidden bg-white border border-sky-200 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3 pb-2 border-b border-slate-100">
                         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-id-badge text-sky-600"></i>
                             <span id="stuCardName">শিক্ষার্থী প্রোফাইল</span>
@@ -1374,22 +1337,92 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-slate-500 block text-xs">জমা কৃত কোর্স ফি</span>
+                            <span class="text-slate-500 block text-xs">কোর্স ফি ও স্ট্যাটাস</span>
                             <strong id="stuCardPaid" class="text-emerald-700 text-base font-black">৳ 0</strong>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-slate-500 block text-xs">মাসিক সম্মানি স্ট্যাটাস</span>
+                            <span class="text-slate-500 block text-xs">মাসিক সম্মানি / অ্যাক্সেস</span>
                             <strong id="stuCardRemun" class="text-amber-700 text-base font-black">Active</strong>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-slate-500 block text-xs">ফ্রি AI ই-বুক অ্যাক্সেস</span>
+                            <span class="text-slate-500 block text-xs">ফ্রি AI ই-বুক ও ভিডিও অ্যাক্সেস</span>
                             <strong id="stuCardEbook" class="text-sky-700 text-base font-black">Unlocked</strong>
+                        </div>
+                    </div>
+
+                    <!-- Student Full Portal Quick-Access Buttons (All Pages & Tools Except Admin) -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <p class="text-xs font-extrabold text-slate-700 font-bangla flex items-center gap-1.5">
+                            <i class="fa-solid fa-compass text-sky-600"></i> আপনার আনলক করা সকল পেজ ও টুলস:
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="switchTab('video')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-circle-play"></i> VIDEO LECTURE (01 &amp; 02)
+                            </button>
+                            <button type="button" onclick="switchTab('others-video')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-folder-open"></i> OTHERS VIDEO (03+)
+                            </button>
+                            <a href="https://mdhossain7770h.github.io/anwar-bankers-tools/" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-rocket"></i> BANKERS TOOLS
+                            </a>
+                            <button type="button" onclick="switchTab('bankers-course')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-building-columns"></i> AI FOR BANKERS
+                            </button>
+                            <button type="button" onclick="switchTab('desk-automation')" class="bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-desktop"></i> DESK AUTOMATION
+                            </button>
+                            <a href="https://www.bb.org.bd/en/index.php/mediaroom/circular" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-landmark"></i> BB CIRCULAR
+                            </a>
+                            <button type="button" onclick="switchTab('pdf')" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-file-pdf"></i> PDF BOOK
+                            </button>
+                            <button type="button" onclick="switchTab('faq')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-robot"></i> AI প্রশ্নোত্তর (১০০+)
+                            </button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Admin Protected Panel (Saves Directly to External Disk data/database.json) -->
                 <div id="adminPanelArea" class="hidden space-y-5">
+
+                    <!-- PORTABLE STORAGE, MOBILE ACCESS & BACKUP BAR (ADMIN ONLY) -->
+                    <div id="dashStorageAdminCard" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-hard-drive text-sky-600"></i>
+                                    <span>External Hard Disk Auto-Sync, Multi-PC &amp; Mobile/Tablet Access (Admin Only)</span>
+                                </h3>
+                                <p id="mobileUrlDisplay" class="text-xs text-slate-600 mt-1 font-bangla">
+                                    সার্ভার স্ট্যাটাস চেক করা হচ্ছে...
+                                </p>
+                                <div class="flex flex-wrap gap-2 mt-3">
+                                    <button onclick="copyMobileUrl()" id="copyMobileBtn" class="hidden bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                        <i class="fa-solid fa-mobile-screen mr-1"></i> Copy Mobile/Tab Link
+                                    </button>
+                                    <button onclick="shareMobileUrl()" id="shareMobileBtn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                        <i class="fa-solid fa-share-nodes mr-1"></i> Share Link
+                                    </button>
+                                    <button onclick="openMobileQrModal()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                        <i class="fa-solid fa-qrcode mr-1"></i> Scan Mobile QR
+                                    </button>
+                                    <button onclick="exportDatabaseJson()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                        <i class="fa-solid fa-download mr-1"></i> Save/Backup (database.json)
+                                    </button>
+                                    <label class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                                        <i class="fa-solid fa-upload mr-1"></i> Restore Backup
+                                        <input type="file" accept=".json" onchange="importDatabaseJson(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="dashQrWrapper" class="hidden shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
+                                <div id="dashQrCodeBox" class="mx-auto"></div>
+                                <span class="text-[10px] font-bold text-slate-600 block mt-1">Scan from Mobile/Tab</span>
+                            </div>
+                        </div>
+                    </div>
                     
                     <!-- Summary Stats -->
                     <div class="bg-slate-900/95 border border-amber-500/40 rounded-2xl p-5 shadow-lg text-white">
@@ -2316,7 +2349,14 @@
             `).join('');
         }
 
+        function requireAdminAccess() {
+            if (currentUser && currentUser.role === 'admin') return true;
+            alert('⛔ দুঃখিত! এই অ্যাডমিন অপশনটি শুধুমাত্র অ্যাডমিন (Admin)-এর জন্য সংরক্ষিত।');
+            return false;
+        }
+
         function approveStudent(idx) {
+            if (!requireAdminAccess()) return;
             const s = portalDB.students[idx];
             if (!s) return;
             s.approved = true;
@@ -2328,6 +2368,7 @@
         }
 
         function toggleApprovalStatus(idx) {
+            if (!requireAdminAccess()) return;
             const s = portalDB.students[idx];
             if (!s) return;
             const nextState = !isStudentApproved(s);
@@ -2642,6 +2683,7 @@
 
         function addVideoLectureRecord(e) {
             e.preventDefault();
+            if (!requireAdminAccess()) return;
             const no = document.getElementById('vidNoInput').value.trim();
             const link = document.getElementById('vidLinkInput').value.trim();
             const topic = document.getElementById('vidTopicInput').value.trim();
@@ -2654,6 +2696,7 @@
         }
 
         function deleteVideoLecture(idx) {
+            if (!requireAdminAccess()) return;
             if (!Array.isArray(portalDB.videoLectures)) return;
             if (confirm('এই ভিডিও লেকচারটি তালিকা থেকে মুছতে চান?')) {
                 portalDB.videoLectures.splice(idx, 1);
@@ -2682,6 +2725,7 @@
 
         function addStudentRecord(e) {
             e.preventDefault();
+            if (!requireAdminAccess()) return;
             const name = document.getElementById('stuName').value.trim();
             const email = document.getElementById('stuEmail').value.trim().toLowerCase();
             const mobile = document.getElementById('stuMobile').value.trim();
@@ -2713,6 +2757,7 @@
         }
 
         function toggleRemuneration(idx) {
+            if (!requireAdminAccess()) return;
             const s = portalDB.students[idx];
             if (!s) return;
             s.remuneration = (s.remuneration || '').includes('Active') ? 'Pending Verification' : 'Active (Eligible)';
@@ -2720,6 +2765,7 @@
         }
 
         function addPaymentAmount(idx) {
+            if (!requireAdminAccess()) return;
             const s = portalDB.students[idx];
             if (!s) return;
             const addStr = prompt(s.name + '-এর নতুন জমা টাকা লিখুন (৳):', '2500');
@@ -2736,6 +2782,7 @@
         }
 
         function deleteStudent(idx) {
+            if (!requireAdminAccess()) return;
             if (confirm('আপনি কি এই শিক্ষার্থীর তথ্য মুছতে চান?')) {
                 portalDB.students.splice(idx, 1);
                 savePortalDB();
@@ -2743,6 +2790,7 @@
         }
 
         function updateNoticeText() {
+            if (!requireAdminAccess()) return;
             const val = document.getElementById('adminNoticeInput').value.trim();
             if (!val) return;
             portalDB.notice = val;
@@ -2752,6 +2800,7 @@
 
         function addMaterialRecord(e) {
             e.preventDefault();
+            if (!requireAdminAccess()) return;
             const title = document.getElementById('matTitle').value.trim();
             const url = document.getElementById('matUrl').value.trim();
             portalDB.materials.unshift({ title, url, date: new Date().toISOString().slice(0, 10) });
@@ -2761,6 +2810,7 @@
         }
 
         function exportDatabaseJson() {
+            if (!requireAdminAccess()) return;
             const blob = new Blob([JSON.stringify(portalDB, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2771,6 +2821,7 @@
         }
 
         function importDatabaseJson(e) {
+            if (!requireAdminAccess()) return;
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -3359,7 +3410,9 @@
                         studentCard.classList.remove('hidden');
                         document.getElementById('stuCardName').textContent = stuObj ? stuObj.name : currentUser.name;
                         document.getElementById('stuCardCourse').textContent = stuObj ? stuObj.course : 'AI Automation Mastery';
-                        document.getElementById('stuCardPaid').textContent = '৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN');
+                        document.getElementById('stuCardPaid').textContent = (stuObj && Number(stuObj.fee) === 0)
+                            ? 'ফ্রি অ্যাক্সেস (Free)'
+                            : ('৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN'));
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
                         document.getElementById('stuCardEbook').textContent = verifiedApproved
                             ? (stuObj.ebook || 'Available After Payment')
@@ -4724,6 +4777,7 @@
 
         function addCustomFaqRecord(e) {
             e.preventDefault();
+            if (!requireAdminAccess()) return;
             const q = document.getElementById('customFaqQ').value.trim();
             const a = document.getElementById('customFaqA').value.trim();
             if (!q || !a) return;
@@ -4740,6 +4794,7 @@
         }
 
         function deleteCustomFaq(idx) {
+            if (!requireAdminAccess()) return;
             if (!Array.isArray(portalDB.customFaqs)) return;
             if (confirm('এই কাস্টম প্রশ্নোত্তরটি মুছে ফেলতে চান?')) {
                 portalDB.customFaqs.splice(idx, 1);
