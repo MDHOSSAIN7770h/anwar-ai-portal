@@ -1567,13 +1567,13 @@
                     <form onsubmit="handleUnifiedLoginSubmit(event)" class="bg-white border border-slate-200/80 rounded-md p-5 sm:p-6 shadow-sm space-y-4">
                         <div>
                             <label for="loginIdentity" class="block text-xs sm:text-sm text-slate-600 mb-1.5">Email address or Admin Mobile <span class="text-rose-500">*</span></label>
-                            <input type="text" id="loginIdentity" required placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 bg-[#f1f5f9] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] focus:bg-white transition">
+                            <input type="text" id="loginIdentity" required placeholder="01955375501 অথবা example@gmail.com" oninput="document.getElementById('loginError').classList.add('hidden')" class="w-full px-3.5 py-2.5 bg-[#f1f5f9] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] focus:bg-white transition">
                         </div>
 
                         <div>
-                            <label for="loginPin" class="block text-xs sm:text-sm text-slate-600 mb-1.5">Password <span class="text-[11px] text-slate-400">(Optional for Email Login / Required for Admin)</span></label>
+                            <label for="loginPin" class="block text-xs sm:text-sm text-slate-600 mb-1.5">Password <span class="text-[11px] text-slate-400">(User-দের জন্য খালি রাখুন / Admin-এর জন্য PIN দিন)</span></label>
                             <div class="relative">
-                                <input type="password" id="loginPin" placeholder="••••••••••••" class="w-full pl-3.5 pr-10 py-2.5 bg-[#e6eefc] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] transition">
+                                <input type="password" id="loginPin" placeholder="••••••••••••" oninput="document.getElementById('loginError').classList.add('hidden')" class="w-full pl-3.5 pr-10 py-2.5 bg-[#e6eefc] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] transition">
                                 <button type="button" onclick="togglePinVisibility()" aria-label="Show or hide password" title="Show / Hide Password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-700 hover:text-slate-950 text-sm transition cursor-pointer">
                                     <i id="loginPinEyeIcon" class="fa-solid fa-eye-slash"></i>
                                 </button>
@@ -1688,12 +1688,52 @@
 
         // Credentials
         const ADMIN_MOBILE = "01955375501";
+        const ADMIN_EMAILS = ["mrahaman27@gmail.com", "mdhossain7770h@gmail.com"];
         const ADMIN_PIN = "Z@rajshahi4512";
 
         const STUDENT_MOBILE = "01700000001";
         const STUDENT_PIN = "123456";
 
         const STORAGE_CACHE_KEY = "massbd_portable_portal_db_v1";
+        const STATIC_REMOTE_SIG_KEY = "anwar_ai_static_remote_sig_v1";
+        let lastStaticRemoteSig = "";
+
+        function normalizeBdMobile(val) {
+            let digits = String(val || "").replace(/[^\d]/g, "");
+            if (digits.startsWith("880") && digits.length >= 13) digits = digits.slice(2);
+            else if (digits.startsWith("88") && digits.length >= 13) digits = digits.slice(2);
+            return digits;
+        }
+
+        function mergeUniqueByKey(localArr, remoteArr, keyFn) {
+            const out = Array.isArray(localArr) ? [...localArr] : [];
+            const seen = new Set(out.map(keyFn));
+            (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
+                const k = keyFn(item);
+                if (!seen.has(k)) {
+                    seen.add(k);
+                    out.push(item);
+                }
+            });
+            return out;
+        }
+
+        function mergeStaticRemoteData(remoteData, forceOverwrite) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            if (forceOverwrite) {
+                portalDB = { ...portalDB, ...remoteData };
+                return;
+            }
+            portalDB.students = mergeUniqueByKey(portalDB.students, remoteData.students, s => (s.email || s.mobile || s.id || '').toLowerCase());
+            portalDB.materials = mergeUniqueByKey(portalDB.materials, remoteData.materials, m => (m.url || m.title || '').toLowerCase());
+            portalDB.videoLectures = mergeUniqueByKey(portalDB.videoLectures, remoteData.videoLectures, v => (v.link || v.no || '').toLowerCase());
+            portalDB.customFaqs = mergeUniqueByKey(portalDB.customFaqs, remoteData.customFaqs, f => (f.q || '').toLowerCase());
+            portalDB.reminders = mergeUniqueByKey(portalDB.reminders, remoteData.reminders, r => r.id || (r.title + r.date));
+            if (remoteData.notice && !portalDB.notice) portalDB.notice = remoteData.notice;
+            if (remoteData.aiMemory && typeof remoteData.aiMemory === 'object') {
+                portalDB.aiMemory = { ...remoteData.aiMemory, ...(portalDB.aiMemory || {}) };
+            }
+        }
 
         let portalDB = {
             students: [
@@ -1775,9 +1815,18 @@
                     try {
                         const staticRes = await fetch('./data/database.json?t=' + Date.now(), { cache: 'no-store' });
                         if (staticRes.ok) {
-                            const staticData = await staticRes.json();
+                            const staticText = await staticRes.text();
+                            const staticData = JSON.parse(staticText);
                             if (staticData && typeof staticData === 'object') {
-                                portalDB = { ...portalDB, ...staticData };
+                                const hadCached = Boolean(localStorage.getItem(STORAGE_CACHE_KEY));
+                                const prevSig = localStorage.getItem(STATIC_REMOTE_SIG_KEY) || '';
+                                lastStaticRemoteSig = staticText;
+                                if (!hadCached) {
+                                    mergeStaticRemoteData(staticData, true);
+                                } else if (prevSig !== staticText) {
+                                    mergeStaticRemoteData(staticData, false);
+                                }
+                                localStorage.setItem(STATIC_REMOTE_SIG_KEY, staticText);
                                 localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(portalDB));
                                 isStaticRemoteMode = true;
                             }
@@ -1978,14 +2027,12 @@
                     try {
                         const sRes = await fetch('./data/database.json?t=' + Date.now(), { cache: 'no-store' });
                         if (sRes.ok) {
-                            const remoteData = await sRes.json();
-                            if (JSON.stringify(remoteData.students) !== JSON.stringify(portalDB.students) ||
-                                remoteData.notice !== portalDB.notice ||
-                                JSON.stringify(remoteData.materials) !== JSON.stringify(portalDB.materials) ||
-                                JSON.stringify(remoteData.customFaqs) !== JSON.stringify(portalDB.customFaqs) ||
-                                JSON.stringify(remoteData.reminders) !== JSON.stringify(portalDB.reminders) ||
-                                JSON.stringify(remoteData.aiMemory) !== JSON.stringify(portalDB.aiMemory)) {
-                                portalDB = { ...portalDB, ...remoteData };
+                            const remoteText = await sRes.text();
+                            if (lastStaticRemoteSig && remoteText !== lastStaticRemoteSig) {
+                                const remoteData = JSON.parse(remoteText);
+                                lastStaticRemoteSig = remoteText;
+                                localStorage.setItem(STATIC_REMOTE_SIG_KEY, remoteText);
+                                mergeStaticRemoteData(remoteData, false);
                                 localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(portalDB));
                                 applyPortalDataToUI();
                                 if (currentUser) updateUIForAuth();
@@ -2795,7 +2842,7 @@
             alert('ANWAR AI PORTAL:\n• সাধারণ ইউজাররা কোনো পাসওয়ার্ড ছাড়াই শুধুমাত্র রেজিস্টার্ড ইমেইল লিখে "Log in" বাটনে ক্লিক করলেই লগইন করতে পারবেন।\n• নতুন ইউজার হলে ডান পাশের "Register" ফর্মে Email ও Mobile No দিয়ে রেজিস্টার করুন।');
         }
 
-        // Unified Login (Email Only for Users, Mobile + PIN for Admin)
+        // Unified Login (Email/Mobile for Approved Users; Admin PIN works with Admin Mobile or Admin Email)
         function handleUnifiedLoginSubmit(e) {
             e.preventDefault();
             const identity = document.getElementById('loginIdentity').value.trim();
@@ -2804,21 +2851,36 @@
             const errorEl = document.getElementById('loginError');
             const errorTxt = document.getElementById('loginErrorText');
 
-            // Admin Login check
-            if (identity === ADMIN_MOBILE) {
-                if (pin === ADMIN_PIN) {
-                    currentUser = { mobile: identity, email: '', role: 'admin', name: 'SUPER ADMIN' };
-                    onLoginSuccess(remember);
-                } else {
-                    errorTxt.textContent = 'অ্যাডমিন পিন সঠিক নয়! অনুগ্রহ করে সঠিক পিন দিন।';
-                    errorEl.classList.remove('hidden');
-                }
+            const normMobile = normalizeBdMobile(identity);
+            const emailLower = identity.toLowerCase();
+            const isAdminMobile = normMobile === ADMIN_MOBILE;
+            const isAdminEmail = ADMIN_EMAILS.includes(emailLower);
+
+            // 1. Admin Login check (accepts 01955375501, +8801955375501, Admin Email, or any Admin identity with exact ADMIN_PIN)
+            if (identity && pin === ADMIN_PIN) {
+                currentUser = {
+                    mobile: isAdminMobile ? ADMIN_MOBILE : (normMobile.startsWith('01') ? normMobile : ADMIN_MOBILE),
+                    email: identity.includes('@') ? emailLower : ADMIN_EMAILS[0],
+                    role: 'admin',
+                    name: 'SUPER ADMIN'
+                };
+                onLoginSuccess(remember);
                 return;
             }
 
-            // Regular User Login (Email Only - Requires Admin Approval)
-            const emailLower = identity.toLowerCase();
-            const matched = (portalDB.students || []).find(s => (s.email || '').trim().toLowerCase() === emailLower);
+            if (isAdminMobile || (isAdminEmail && pin.length > 0)) {
+                errorTxt.textContent = 'অ্যাডমিন পিন সঠিক নয়! অনুগ্রহ করে সঠিক অ্যাডমিন পিন দিন।';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            // 2. Regular User Login (Email or Registered Mobile - Requires Admin Approval)
+            const matched = (portalDB.students || []).find(s => {
+                const sEmail = (s.email || '').trim().toLowerCase();
+                const sMob = normalizeBdMobile(s.mobile || '');
+                return (sEmail && sEmail === emailLower) || (normMobile.length >= 10 && sMob && sMob === normMobile);
+            });
+
             if (matched) {
                 if (!isStudentApproved(matched)) {
                     errorTxt.innerHTML = 'আপনার অ্যাকাউন্টটি এখনো <strong>অ্যাডমিন অনুমোদন (Admin Approval)</strong> পায়নি। অ্যাডমিন অনুমোদন দেওয়ার পর ড্যাশবোর্ডে প্রবেশ করতে পারবেন। সহায়তার জন্য WhatsApp: <strong>+8801955375501</strong>';
@@ -2826,14 +2888,16 @@
                     return;
                 }
                 currentUser = {
-                    email: matched.email,
+                    email: matched.email || '',
                     mobile: matched.mobile || '',
                     role: 'student',
-                    name: matched.name || emailLower.split('@')[0]
+                    name: matched.name || (matched.email ? matched.email.split('@')[0] : matched.mobile)
                 };
                 onLoginSuccess(remember);
             } else {
-                errorTxt.innerHTML = 'এই ইমেইলটি রেজিস্টার করা নেই। ডান পাশের <strong>Register</strong> ফর্মে Email ও Mobile No দিয়ে আবেদন করুন (অ্যাডমিন অনুমোদনের পর লগইন চালু হবে)।';
+                errorTxt.innerHTML = isAdminEmail
+                    ? 'অ্যাডমিন লগইনের জন্য Password ঘরে সঠিক <strong>অ্যাডমিন পিন</strong> দিন, অথবা সাধারণ ইউজার হিসেবে ডান পাশের <strong>Register</strong> ফর্মে আবেদন করুন।'
+                    : 'এই ইমেইলটি রেজিস্টার করা নেই। ডান পাশের <strong>Register</strong> ফর্মে Email ও Mobile No দিয়ে আবেদন করুন (অ্যাডমিন অনুমোদনের পর লগইন চালু হবে)।';
                 const regEmailEl = document.getElementById('regEmail');
                 if (regEmailEl && identity.includes('@')) regEmailEl.value = identity;
                 errorEl.classList.remove('hidden');
@@ -2936,7 +3000,7 @@
                     roleIndicator.className = 'bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-amber-500/40';
                     adminPanelArea.classList.remove('hidden');
                     if (studentCard) studentCard.classList.add('hidden');
-                    userPhoneDisplay.textContent = 'অ্যাডমিন মোবাইল: ' + currentUser.mobile;
+                    userPhoneDisplay.textContent = 'অ্যাডমিন অ্যাকাউন্ট: ' + (currentUser.email ? currentUser.email + ' | ' : '') + (currentUser.mobile || ADMIN_MOBILE);
                 } else {
                     userBadge.textContent = '🎓 ' + currentUser.name;
                     roleIndicator.textContent = 'নিবন্ধিত ব্যবহারকারী';
