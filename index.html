@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>ANWAR AI PORTAL | AI &amp; Work Automation Mastery</title>
     <!-- PWA & App Icons (Works 1-Click Install on PC, Mobile & Tablet) -->
     <link rel="manifest" href="./manifest.json">
@@ -11,10 +11,13 @@
     <meta name="theme-color" content="#d97706">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <!-- Preconnect Font Origins for Faster Mobile Rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Local Offline-First Tailwind CSS, QR Code, Bangla 100 FAQ Bank & FontAwesome (Saved on External Hard Disk) -->
     <script src="./assets/tailwind.js"></script>
-    <script src="./assets/qrcode.min.js"></script>
-    <script src="./assets/ai_faq_100_bn.js"></script>
+    <script src="./assets/qrcode.min.js" defer></script>
+    <script src="./assets/ai_faq_100_bn.js" defer></script>
     <link rel="stylesheet" href="./assets/fontawesome.min.css">
     <!-- Optional Online Fonts (Gracefully falls back to system fonts when offline) -->
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +37,29 @@
         }
     </script>
     <style>
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, a, [role="button"] {
+            touch-action: manipulation;
+        }
+        @media (max-width: 1023px) {
+            input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="url"], select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        #mainContentArea {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+        }
+        .tab-panel-perf {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 800px;
+        }
         .custom-scroll::-webkit-scrollbar {
             width: 6px;
         }
@@ -112,56 +138,56 @@
 </head>
 <body class="bg-[#f8fafc] text-slate-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
 
-    <!-- Top Alert Notification Bar (Hidden until user logs in) -->
-    <header id="portalTopHeader" class="hidden bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-slate-950 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold flex justify-between items-center shadow-md z-40 sticky top-0 gap-2">
-        <div class="flex items-center gap-2 overflow-hidden flex-1">
+    <!-- Top Alert Notification Bar (Hidden until user logs in; Clean 2-Row Wrap on Mobile, Single-Row on Desktop) -->
+    <header id="portalTopHeader" class="hidden bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-slate-950 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold flex flex-col lg:flex-row lg:justify-between lg:items-center shadow-md z-40 sticky top-0 gap-2 w-full">
+        <div class="flex items-center gap-2 overflow-hidden flex-1 min-w-0 w-full">
             <!-- Mobile Sidebar Toggle Button -->
-            <button onclick="toggleMobileMenu()" class="lg:hidden bg-slate-950 text-white px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1 shrink-0 shadow">
+            <button onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden bg-slate-950 text-white px-3 py-2 rounded-lg text-xs font-extrabold flex items-center gap-1.5 shrink-0 shadow min-h-[38px]">
                 <i class="fa-solid fa-bars"></i>
                 <span>MENU</span>
             </button>
             <span class="hidden sm:inline-block bg-slate-950 text-amber-300 text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-extrabold shrink-0 animate-pulse">SPECIAL NOTICE</span>
-            <marquee behavior="scroll" direction="left" scrollamount="5" class="font-extrabold text-white text-xs sm:text-sm tracking-wide">
+            <marquee behavior="scroll" direction="left" scrollamount="5" class="font-extrabold text-white text-xs sm:text-sm tracking-wide flex-1 min-w-0">
                 <span id="topMarqueeText">🔥 ALL TRAINEES WILL GET MONTHLY REMUNARATION DURING TRAINING PERIOD AND AI EBOOK FREE FOR ALL &nbsp;&nbsp;&nbsp;&nbsp; *** CONDITIONS FULL PAYMENT TO BE MADE DURING ADMISSION ***</span>
             </marquee>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 w-full lg:w-auto">
             <!-- Background Color Toggle: Dark Navy <-> Off-White -->
-            <button id="bgThemeToggleBtn" onclick="togglePortalBgTheme()" title="Switch Background: Off-White / Dark Navy" class="inline-flex items-center gap-1.5 bg-[#f8fafc] hover:bg-white text-slate-900 border border-slate-300 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
+            <button id="bgThemeToggleBtn" onclick="togglePortalBgTheme()" title="Switch Background: Off-White / Dark Navy" class="inline-flex items-center gap-1.5 bg-[#f8fafc] hover:bg-white text-slate-900 border border-slate-300 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition min-h-[34px]">
                 <i id="bgThemeIcon" class="fa-solid fa-sun text-amber-600"></i>
                 <span id="bgThemeLabel">Off-White</span>
             </button>
 
             <!-- Smart AI Reminder Bell -->
-            <button id="headerReminderBtn" onclick="openReminderCenter()" title="AI রিমাইন্ডার ও মেমোরি" class="relative inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-rose-300 border border-rose-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
+            <button id="headerReminderBtn" onclick="openReminderCenter()" title="AI রিমাইন্ডার ও মেমোরি" class="relative inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-rose-300 border border-rose-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition min-h-[34px]">
                 <i class="fa-solid fa-bell"></i>
                 <span class="hidden md:inline">REMINDER</span>
                 <span id="reminderCountBadge" class="hidden bg-rose-600 text-white text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
             </button>
 
             <!-- Mobile QR Button -> Direct Link -->
-            <a id="mobileQrHeaderBtn" href="https://sites.google.com/view/ai-training-and-automaiton-/ai-automation" target="_blank" rel="noopener noreferrer" title="Open AI Training &amp; Automation Page" class="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
+            <a id="mobileQrHeaderBtn" href="https://sites.google.com/view/ai-training-and-automaiton-/ai-automation" target="_blank" rel="noopener noreferrer" title="Open AI Training &amp; Automation Page" class="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition min-h-[34px]">
                 <i class="fa-solid fa-qrcode"></i>
                 <span class="hidden md:inline">MOBILE QR</span>
             </a>
 
             <!-- 1-Click Install App Button (PC / Mobile / Tablet) -->
-            <button id="installAppBtn" onclick="installAppOneClick()" title="Install Portal as App" class="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-cyan-300 border border-cyan-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition">
+            <button id="installAppBtn" onclick="installAppOneClick()" title="Install Portal as App" class="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-cyan-300 border border-cyan-400/60 text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg font-extrabold shadow transition min-h-[34px]">
                 <i class="fa-solid fa-download"></i>
                 <span class="hidden sm:inline">INSTALL APP</span>
             </button>
 
             <!-- Sync Status Indicator -->
-            <span id="syncStatusPill" title="Storage Sync Status" class="hidden md:inline-flex items-center gap-1.5 bg-slate-950/85 text-emerald-300 border border-emerald-400/50 text-[11px] px-2.5 py-1 rounded-md font-bold">
+            <span id="syncStatusPill" title="Storage Sync Status" class="hidden xl:inline-flex items-center gap-1.5 bg-slate-950/85 text-emerald-300 border border-emerald-400/50 text-[11px] px-2.5 py-1 rounded-md font-bold">
                 <i class="fa-solid fa-hard-drive"></i>
                 <span id="syncStatusText">Checking...</span>
             </span>
 
-            <div id="authStatusHeader" class="hidden items-center gap-2">
-                <span id="userBadge" class="bg-slate-950/80 text-amber-300 border border-amber-400 text-xs px-2.5 py-1 rounded-md font-bold"></span>
-                <button onclick="handleLogout()" class="bg-red-700 hover:bg-red-800 text-white text-xs px-2.5 py-1 rounded-md transition font-semibold">লগআউট</button>
+            <div id="authStatusHeader" class="hidden items-center gap-1.5 sm:gap-2">
+                <span id="userBadge" class="bg-slate-950/80 text-amber-300 border border-amber-400 text-[11px] sm:text-xs px-2 py-1 rounded-md font-bold truncate max-w-[120px] sm:max-w-none"></span>
+                <button onclick="handleLogout()" class="bg-red-700 hover:bg-red-800 text-white text-[11px] sm:text-xs px-2.5 py-1.5 rounded-md transition font-semibold min-h-[34px]">লগআউট</button>
             </div>
-            <button id="loginBtnHeader" onclick="openLoginModal()" class="bg-white hover:bg-slate-100 text-slate-900 text-xs px-3 py-1.5 rounded-lg font-bold shadow flex items-center gap-1.5 transition">
+            <button id="loginBtnHeader" onclick="openLoginModal()" class="bg-white hover:bg-slate-100 text-slate-900 text-xs px-3 py-1.5 rounded-lg font-bold shadow flex items-center gap-1.5 transition min-h-[34px]">
                 <i class="fa-solid fa-right-to-bracket text-sky-600"></i>
                 <span class="hidden sm:inline">লগইন / রেজিস্টার</span>
                 <span class="sm:hidden">লগইন</span>
@@ -340,8 +366,8 @@
             </nav>
         </aside>
 
-        <!-- RIGHT MAIN CONTENT (OFF-WHITE BACKGROUND: bg-[#f8fafc]) -->
-        <main id="mainContentArea" class="flex-1 bg-[#f8fafc] p-4 sm:p-6 lg:p-8 custom-scroll overflow-y-auto max-h-screen">
+        <!-- RIGHT MAIN CONTENT (Single smooth scroll on Mobile/Tablet, Independent scroll on Desktop) -->
+        <main id="mainContentArea" class="flex-1 min-w-0 w-full bg-[#f8fafc] p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8 custom-scroll lg:overflow-y-auto lg:max-h-screen">
             
             <!-- DUE REMINDER POPUP BANNER -->
             <div id="dueReminderBanner" class="hidden max-w-6xl mx-auto mb-5 bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1627,13 +1653,13 @@
 
             <!-- PERSISTENT BOTTOM LINE FOOTER ON EVERY PAGE -->
             <footer id="portalChannelFooterBar" class="max-w-6xl mx-auto mt-8 pt-4 pb-2 border-t border-slate-300/70">
-                <div class="bg-slate-900 text-white border border-slate-700 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-sm text-xs sm:text-sm">
-                    <div class="flex items-center gap-2 font-bold">
-                        <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+                <div class="bg-slate-900 text-white border border-slate-700 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-sm text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 font-bold flex-wrap justify-center sm:justify-start text-center sm:text-left">
+                        <i class="fa-brands fa-youtube text-red-500 text-lg shrink-0"></i>
                         <span>AI_AUTOMATION Channel:</span>
                         <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 underline break-all">https://www.youtube.com/@mdhossain5501-f4g</a>
                     </div>
-                    <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-3.5 py-1.5 rounded-lg text-xs inline-flex items-center gap-1.5 shrink-0 transition">
+                    <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shrink-0 transition">
                         <i class="fa-brands fa-youtube"></i>
                         <span>Open AI_AUTOMATION Channel</span>
                     </a>
