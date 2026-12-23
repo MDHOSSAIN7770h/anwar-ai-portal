@@ -219,16 +219,6 @@
                         <button onclick="switchTab('video')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-circle-play text-xs text-rose-400"></i> VIDEO LECTURE
                         </button>
-                        <div id="sidebarVideoLecturesList" class="pl-3 space-y-1">
-                            <a href="https://youtu.be/JYaCotlBsYw" target="_blank" rel="noopener noreferrer" title="স্মার্ট ব্যাংকার না হলে কিন্তু বিপদ! AI শিখে যেভাবে নিজের চেয়ার পাকা করবেন" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
-                                <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> Video Lecture 01</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
-                            </a>
-                            <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" title="স্মার্ট ব্যাংকারদের সারভাইভাল গাইড: AI না শিখলে ২০২৭ সালে কী হতে যাচ্ছে?" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
-                                <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> Video Lecture 02</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
-                            </a>
-                        </div>
                         <button onclick="switchTab('pdf')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-file-pdf text-xs text-cyan-400"></i> PDF BOOK
                         </button>
@@ -1183,25 +1173,28 @@
                 </div>
             </div>
 
-            <!-- TAB 5: VIDEO LECTURE (ARRANGED INDEX: VIDEO LECTURE NO + LINK + TOPICS) -->
+            <!-- TAB 5: VIDEO LECTURE (BUTTON & LINK ONLY, ONE BY ONE, LOGIN + ADMIN APPROVAL REQUIRED) -->
             <div id="tab-video" class="hidden space-y-5 max-w-6xl mx-auto">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-film text-4xl text-rose-500 mb-3"></i>
-                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">ভিডিও লেকচার লাইব্রেরি (Video Lectures Index)</h2>
-                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">সকল ভিডিও লেকচার নম্বর, সরাসরি ইউটিউব লিংক এবং আলোচ্য বিষয়সমূহ (Topics) ক্রমানুসারে নিচে সাজানো রয়েছে।</p>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">ভিডিও লেকচার লাইব্রেরি (Video Lectures)</h2>
+                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">সকল ভিডিও লেকচার নম্বর, আলোচ্য বিষয় (Topics), লিংক ও বাটন নিচে একের পর এক সাজানো রয়েছে। ভিডিও লিংক খুলতে লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) বাধ্যতামূলক।</p>
+                    <div id="videoAccessNotice" class="max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border font-bangla"></div>
                     <div class="flex flex-wrap justify-center gap-2">
-                        <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5">
-                            <i class="fa-brands fa-youtube"></i> AI_AUTOMATION Channel
+                        <button id="videoLoginCtaBtn" onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-to-bracket"></i> লগইন / রেজিস্টার করুন
+                        </button>
+                        <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2 rounded-lg border border-slate-600 inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-youtube text-red-500"></i> AI_AUTOMATION Channel
                         </a>
-                        <button onclick="openLoginModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2 rounded-lg border border-slate-600">লগইন / ড্যাশবোর্ড</button>
                     </div>
                 </div>
 
-                <!-- Structured Video Lectures Table (Video Lecture No | Topics | Link | Watch) -->
+                <!-- One-by-One Button & Link List (No Video Screen / No Iframe) -->
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
-                            <i class="fa-solid fa-list-check text-rose-600"></i> Video Lecture Schedule (No, Link &amp; Topics)
+                            <i class="fa-solid fa-list-check text-rose-600"></i> Video Lectures List (Button &amp; Link Only)
                         </h3>
                         <span id="videoCountBadge" class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full">মোট ২টি লেকচার</span>
                     </div>
@@ -1211,15 +1204,12 @@
                                 <th class="p-3 whitespace-nowrap">Video Lecture No</th>
                                 <th class="p-3">Topics</th>
                                 <th class="p-3">Link</th>
-                                <th class="p-3 text-right whitespace-nowrap">Watch / Play</th>
+                                <th class="p-3 text-right whitespace-nowrap">Open Video Button</th>
                             </tr>
                         </thead>
                         <tbody id="videoLecturesTableBody" class="divide-y divide-slate-200"></tbody>
                     </table>
                 </div>
-
-                <!-- Embedded Video Lecture Cards -->
-                <div id="videoLecturesCardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
             </div>
 
             <!-- TAB 6: PDF BOOK & CUSTOM RESOURCES -->
@@ -2232,64 +2222,86 @@
             return [...DEFAULT_VIDEO_LECTURES, ...custom];
         }
 
+        function canAccessVideoLectures() {
+            if (!currentUser) return { allowed: false, reason: 'not_logged_in' };
+            if (currentUser.role === 'admin') return { allowed: true, reason: 'admin' };
+            const matched = (portalDB.students || []).find(s =>
+                (currentUser.email && (s.email || '').trim().toLowerCase() === currentUser.email.trim().toLowerCase()) ||
+                (currentUser.mobile && normalizeBdMobile(s.mobile || '') === normalizeBdMobile(currentUser.mobile || ''))
+            );
+            if (matched && isStudentApproved(matched)) {
+                return { allowed: true, reason: 'approved_student' };
+            }
+            return { allowed: false, reason: 'pending_approval' };
+        }
+
+        function openProtectedVideoLink(idx) {
+            const access = canAccessVideoLectures();
+            if (!access.allowed) {
+                if (access.reason === 'not_logged_in') {
+                    openLoginModal();
+                    alert('ভিডিও লেকচার দেখার জন্য প্রথমে লগইন করুন (অ্যাডমিন অনুমোদিত অ্যাকাউন্ট প্রয়োজন)।');
+                } else {
+                    alert('আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন অনুমোদন (Admin Approval) পায়নি। অনুমোদনের পরই ভিডিও লিংক খুলতে পারবেন। যোগাযোগ: +8801955375501');
+                }
+                return;
+            }
+            const v = getAllVideoLectures()[idx];
+            if (v && v.link) {
+                window.open(v.link, '_blank', 'noopener,noreferrer');
+            }
+        }
+
         function renderVideoLecturesUI() {
             const allVideos = getAllVideoLectures();
-            const sidebarEl = document.getElementById('sidebarVideoLecturesList');
+            const access = canAccessVideoLectures();
             const tbody = document.getElementById('videoLecturesTableBody');
-            const cardsEl = document.getElementById('videoLecturesCardsGrid');
             const badgeEl = document.getElementById('videoCountBadge');
+            const noticeEl = document.getElementById('videoAccessNotice');
+            const loginCtaBtn = document.getElementById('videoLoginCtaBtn');
             const adminList = document.getElementById('adminVideoLecturesList');
 
             if (badgeEl) badgeEl.textContent = `মোট ${allVideos.length}টি লেকচার`;
 
-            if (sidebarEl) {
-                sidebarEl.innerHTML = allVideos.map(v => `
-                    <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.topic)}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
-                        <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> ${escapeHtml(v.no)}</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
-                    </a>
-                `).join('');
+            if (noticeEl) {
+                if (access.allowed) {
+                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
+                    noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অনুমোদিত অ্যাক্সেস চালু আছে — নিচের বাটন বা লিংকে ক্লিক করলে ভিডিও ওপেন হবে।';
+                    if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
+                } else if (access.reason === 'pending_approval') {
+                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
+                    noticeEl.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে (WhatsApp: +8801955375501)।';
+                    if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
+                } else {
+                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/70 border-rose-400/60 text-rose-200 font-bangla';
+                    noticeEl.innerHTML = '<i class="fa-solid fa-lock text-rose-400 mr-1"></i> লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) ছাড়া ভিডিও লিংক ওপেন করা যাবে না।';
+                    if (loginCtaBtn) loginCtaBtn.classList.remove('hidden');
+                }
             }
 
             if (tbody) {
-                tbody.innerHTML = allVideos.map(v => `
+                tbody.innerHTML = allVideos.map((v, idx) => `
                     <tr class="hover:bg-slate-50 font-bangla">
                         <td class="p-3 font-extrabold text-rose-700 whitespace-nowrap">${escapeHtml(v.no)}</td>
                         <td class="p-3 text-slate-900 font-semibold">${escapeHtml(v.topic)}</td>
                         <td class="p-3">
-                            <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline font-medium break-all">${escapeHtml(v.link)}</a>
+                            ${access.allowed
+                                ? `<a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openProtectedVideoLink(${idx})" class="text-sky-600 hover:underline font-medium break-all">${escapeHtml(v.link)}</a>`
+                                : `<span class="inline-flex items-center gap-1.5 text-slate-500 text-xs font-bold"><i class="fa-solid fa-lock text-amber-600"></i> লগইন ও অ্যাডমিন অনুমোদনের পর লিংক দেখা যাবে</span>`
+                            }
                         </td>
                         <td class="p-3 text-right whitespace-nowrap">
-                            <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1">
-                                <i class="fa-brands fa-youtube"></i> Watch
-                            </a>
+                            ${access.allowed
+                                ? `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                        <i class="fa-brands fa-youtube"></i> ${escapeHtml(v.no)} লিংক খুলুন
+                                   </button>`
+                                : `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-slate-700 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                        <i class="fa-solid fa-lock"></i> লগইন করে খুলুন
+                                   </button>`
+                            }
                         </td>
                     </tr>
                 `).join('');
-            }
-
-            if (cardsEl) {
-                cardsEl.innerHTML = allVideos.map(v => {
-                    const ytId = extractYouTubeId(v.link);
-                    const embedHtml = ytId
-                        ? `<div class="rounded-xl overflow-hidden border border-slate-700 bg-black"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;"><iframe src="https://www.youtube.com/embed/${ytId}?rel=0" title="${escapeHtml(v.no)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></div>`
-                        : '';
-                    return `
-                        <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-5 shadow-xl text-white space-y-3">
-                            <div class="flex flex-wrap items-start justify-between gap-2">
-                                <div>
-                                    <span class="inline-flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/40 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
-                                        <i class="fa-brands fa-youtube text-red-400"></i> ${escapeHtml(v.no)}
-                                    </span>
-                                    <h4 class="text-sm sm:text-base font-black text-white font-bangla">${escapeHtml(v.topic)}</h4>
-                                    <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline break-all">${escapeHtml(v.link)}</a>
-                                </div>
-                                <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shrink-0">Watch</a>
-                            </div>
-                            ${embedHtml}
-                        </div>
-                    `;
-                }).join('');
             }
 
             if (adminList) {
@@ -3036,6 +3048,7 @@
                 adminPanelArea.classList.add('hidden');
                 if (studentCard) studentCard.classList.add('hidden');
             }
+            renderVideoLecturesUI();
         }
 
         function handleLogout() {
