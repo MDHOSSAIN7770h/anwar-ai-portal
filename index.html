@@ -4639,6 +4639,39 @@
             return txt;
         }
 
+        function isPortalSocialMediaRequest(txt) {
+            return /\b(social\s*media|facebook\s*(?:post|ad|caption|page)?|instagram|linkedin\s*(?:post|caption)?|twitter|x\s*post|tiktok|youtube\s*(?:caption|description|post|shorts)|reels|hashtags?|promotional\s*copy|social\s*post)\b|সোশ্যাল\s*মিডিয়া|ফেসবুক\s*পোস্ট|ইনস্টাগ্রাম|হ্যাশট্যাগ/i.test(String(txt || ''));
+        }
+
+        function sanitizePortalGeneratedText(raw, allowSocialSymbols) {
+            if (!raw) return '';
+            let text = String(raw).replace(/```[a-zA-Z0-9_-]*\r?\n?/g, '').replace(/```/g, '');
+            if (allowSocialSymbols) return text.replace(/\n{3,}/g, '\n\n').trim();
+            text = text.replace(/`([^`\n]+)`/g, '$1').replace(/`/g, '');
+            const lines = text.split(/\r?\n/).map((line) => {
+                const trimmed = line.trim();
+                if (/^[-_*=|]{3,}\s*$/.test(trimmed) || /^\|[\s|:-]+\|$/.test(trimmed)) return '';
+                let cleaned = line
+                    .replace(/^\s*#{1,6}\s*/g, '')
+                    .replace(/\s+#{1,6}\s+/g, ' ')
+                    .replace(/#/g, '')
+                    .replace(/^\s*[-*+•▪▫◦▹▸►❖✔✓➜➤★☆◆◇●○]+\s+/g, '')
+                    .replace(/^\s*>+\s?/g, '')
+                    .replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
+                    .replace(/\*\*([^*]+)\*\*/g, '$1')
+                    .replace(/\*([^*\n]+)\*/g, '$1')
+                    .replace(/__([^_]+)__/g, '$1')
+                    .replace(/~~([^~]+)~~/g, '$1')
+                    .replace(/[*~^|]/g, '')
+                    .replace(/[•▪▫◦▹▸►❖✔✓✘✕✖✚➤➜➔➡➢➣▲▼◆◇●○■□★☆※]+/gu, '')
+                    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '')
+                    .replace(/(^|\s)@(?=\S)/g, '$1')
+                    .replace(/\s{2,}/g, ' ');
+                return cleaned.trimEnd();
+            });
+            return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
         async function askUnlimitedCloudAi() {
             const input = document.getElementById('faqAiQueryInput');
             const outBox = document.getElementById('aiAnswerBox');
@@ -4648,7 +4681,11 @@
 
             const selectedEngine = document.getElementById('portalAiEngine')?.value || 'auto';
             const keys = getPortalFreeKeys();
-            const sys = 'You are ANWAR AI PORTAL Assistant. Answer clearly and accurately in Bangla (or match user language), helping with AI training, automation, and banking.';
+            const allowSocial = isPortalSocialMediaRequest(rawQuery);
+            const formatRule = allowSocial
+                ? 'This is a Social Media content request, so emojis and hashtags (#) are allowed.'
+                : 'STRICT OFFICIAL RULE: All generated content is for OFFICIAL usage. Write pure, clean plain text ONLY. NEVER use symbols, Markdown, or emojis (#, *, **, _, ~, |, ---, bullet symbols, or emojis).';
+            const sys = `You are ANWAR AI PORTAL Assistant. Answer clearly and accurately in Bangla (or match user language), helping with AI training, automation, and banking. ${formatRule}`;
 
             outBox.classList.remove('hidden');
             outBox.className = 'mt-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-5 font-bangla';
@@ -4736,7 +4773,8 @@
                 tried++;
                 try {
                     const res = await fn();
-                    lastPortalAnswerText = res.text;
+                    const cleanAnswer = sanitizePortalGeneratedText(res.text, allowSocial);
+                    lastPortalAnswerText = cleanAnswer;
                     recordAiMemory(rawQuery, res.model);
                     outBox.className = 'mt-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-5 space-y-3 font-bangla';
                     outBox.innerHTML = `
@@ -4747,9 +4785,9 @@
                                 <button type="button" onclick="stopPortalSpeech()" class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg"><i class="fa-solid fa-stop"></i></button>
                             </div>
                         </div>
-                        <div class="bg-white border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-sm">${escapeHtml(res.text)}</div>
+                        <div class="bg-white border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-sm">${escapeHtml(cleanAnswer)}</div>
                     `;
-                    if (document.getElementById('portalAutoSpeakToggle')?.checked) speakPortalText(res.text);
+                    if (document.getElementById('portalAutoSpeakToggle')?.checked) speakPortalText(cleanAnswer);
                     return;
                 } catch (e) {}
             }
