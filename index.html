@@ -1658,8 +1658,9 @@
                         <span class="hidden sm:inline-block text-xs text-slate-500 ml-2 font-medium">Account Login &amp; Registration</span>
                     </div>
                 </div>
-                <button id="loginModalCloseBtn" onclick="closeLoginModal()" aria-label="Close" class="hidden w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-base transition">
-                    <i class="fa-solid fa-xmark"></i>
+                <button id="loginModalCloseBtn" onclick="closeLoginModal()" aria-label="Close" title="Close Login Form" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-rose-600 text-slate-800 hover:text-white text-xs sm:text-sm font-bold transition shadow-xs">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                    <span>Close</span>
                 </button>
             </div>
 
@@ -1809,6 +1810,7 @@
         const AUTH_SESSION_KEY = "anwar_ai_remember_user_v1";
         const ACTIVE_TAB_KEY = "anwar_ai_active_tab_v1";
         let lastStaticRemoteSig = "";
+        let loginModalDismissed = false;
 
         function saveAuthSession(userObj) {
             if (!userObj || typeof userObj !== 'object') return;
@@ -3249,11 +3251,9 @@
             const closeBtn = document.getElementById('loginModalCloseBtn');
             const gateBanner = document.getElementById('loginRequiredGateBanner');
 
+            if (closeBtn) closeBtn.classList.remove('hidden');
+
             if (!isLoggedIn) {
-                if (headerEl) headerEl.classList.add('hidden');
-                if (shellEl) shellEl.classList.add('hidden');
-                if (fabEl) fabEl.classList.add('hidden');
-                if (closeBtn) closeBtn.classList.add('hidden');
                 if (gateBanner) {
                     const qp = new URLSearchParams(window.location.search);
                     if (qp.get('redirect') === 'bankers') {
@@ -3261,13 +3261,23 @@
                     }
                     gateBanner.classList.remove('hidden');
                 }
+                if (loginModalDismissed) {
+                    if (headerEl) headerEl.classList.remove('hidden');
+                    if (shellEl) shellEl.classList.remove('hidden');
+                    if (fabEl) fabEl.classList.remove('hidden');
+                    if (modalEl) modalEl.classList.add('hidden');
+                    return true;
+                }
+                if (headerEl) headerEl.classList.add('hidden');
+                if (shellEl) shellEl.classList.add('hidden');
+                if (fabEl) fabEl.classList.add('hidden');
                 if (modalEl) modalEl.classList.remove('hidden');
                 return false;
             }
+            loginModalDismissed = false;
             if (headerEl) headerEl.classList.remove('hidden');
             if (shellEl) shellEl.classList.remove('hidden');
             if (fabEl) fabEl.classList.remove('hidden');
-            if (closeBtn) closeBtn.classList.remove('hidden');
             if (gateBanner) gateBanner.classList.add('hidden');
             if (modalEl) modalEl.classList.add('hidden');
             return true;
@@ -3285,12 +3295,15 @@
         }
 
         function closeLoginModal() {
-            // Cannot close Login Page while user is not logged in
-            if (!currentUser || !currentUser.role) {
-                enforceSiteLoginGate();
-                return;
-            }
-            document.getElementById('loginModal').classList.add('hidden');
+            loginModalDismissed = true;
+            const headerEl = document.getElementById('portalTopHeader');
+            const shellEl = document.getElementById('portalMainShell');
+            const fabEl = document.getElementById('aiFaqFabBtn');
+            const modalEl = document.getElementById('loginModal');
+            if (headerEl) headerEl.classList.remove('hidden');
+            if (shellEl) shellEl.classList.remove('hidden');
+            if (fabEl) fabEl.classList.remove('hidden');
+            if (modalEl) modalEl.classList.add('hidden');
         }
 
         function openProtectedDashboard() {
@@ -3516,6 +3529,7 @@
 
         function handleLogout() {
             currentUser = null;
+            loginModalDismissed = false;
             clearAuthSession();
             updateUIForAuth();
             enforceSiteLoginGate();
