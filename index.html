@@ -1173,12 +1173,12 @@
                 </div>
             </div>
 
-            <!-- TAB 5: VIDEO LECTURE (BUTTON & LINK ONLY, ONE BY ONE, LOGIN + ADMIN APPROVAL REQUIRED) -->
+            <!-- TAB 5: VIDEO LECTURE (LECTURE 1 & 2 + OTHERS VIDEO PAGE LINK, LOGIN + ADMIN APPROVAL REQUIRED) -->
             <div id="tab-video" class="hidden space-y-5 max-w-6xl mx-auto">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-film text-4xl text-rose-500 mb-3"></i>
                     <h2 class="text-xl sm:text-2xl font-black text-white mb-2">ভিডিও লেকচার লাইব্রেরি (Video Lectures)</h2>
-                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">সকল ভিডিও লেকচার নম্বর, আলোচ্য বিষয় (Topics), লিংক ও বাটন নিচে একের পর এক সাজানো রয়েছে। ভিডিও লিংক খুলতে লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) বাধ্যতামূলক।</p>
+                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">ভিডিও লেকচারসমূহ নিচে একের পর এক সাজানো রয়েছে। ভিডিও খুলতে লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) বাধ্যতামূলক।</p>
                     <div id="videoAccessNotice" class="max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border font-bangla"></div>
                     <div class="flex flex-wrap justify-center gap-2">
                         <button id="videoLoginCtaBtn" onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5">
@@ -1190,25 +1190,65 @@
                     </div>
                 </div>
 
-                <!-- One-by-One Button & Link List (No Video Screen / No Iframe) -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <!-- Video Lecture 01 & 02 One-by-One Vertical List (No Video Screen, Hidden URL) -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
-                            <i class="fa-solid fa-list-check text-rose-600"></i> Video Lectures List (Button &amp; Link Only)
+                            <i class="fa-solid fa-list-check text-rose-600"></i> Video Lecture 01 &amp; 02
                         </h3>
                         <span id="videoCountBadge" class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full">মোট ২টি লেকচার</span>
                     </div>
-                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                                <th class="p-3 whitespace-nowrap">Video Lecture No</th>
-                                <th class="p-3">Topics</th>
-                                <th class="p-3">Link</th>
-                                <th class="p-3 text-right whitespace-nowrap">Open Video Button</th>
-                            </tr>
-                        </thead>
-                        <tbody id="videoLecturesTableBody" class="divide-y divide-slate-200"></tbody>
-                    </table>
+                    <div id="videoLecturesTableBody" class="space-y-3"></div>
+
+                    <!-- OTHERS VIDEO Page Button Right Under Video Lecture 1 & 2 -->
+                    <div class="pt-3 border-t border-slate-200">
+                        <button type="button" onclick="switchTab('others-video')" class="w-full bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3 transition group">
+                            <div class="flex items-center gap-3 text-left">
+                                <span class="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-sm sm:text-base font-black tracking-wide">OTHERS VIDEO</span>
+                                    <span class="block text-xs text-sky-100 font-bangla">পরবর্তী সকল ভিডিও লেকচার (Lecture 03+) দেখতে এখানে ক্লিক করুন</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="othersVideoCountBadgeInline" class="bg-white/20 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">0 টি ভিডিও</span>
+                                <span class="bg-white text-sky-700 text-xs font-extrabold px-3 py-1.5 rounded-lg group-hover:translate-x-0.5 transition">
+                                    Open Page <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5B: OTHERS VIDEO PAGE (ALL NEXT UPLOADED VIDEOS ONE BY ONE VERTICALLY, HIDDEN LINK) -->
+            <div id="tab-others-video" class="hidden space-y-5 max-w-6xl mx-auto">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <button type="button" onclick="switchTab('video')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg border border-slate-700 inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Video Lecture (1 &amp; 2)
+                        </button>
+                        <span id="othersVideoCountBadge" class="text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 px-3 py-1 rounded-full">মোট ০টি ভিডিও</span>
+                    </div>
+                    <div class="text-center">
+                        <i class="fa-solid fa-clapperboard text-4xl text-sky-400 mb-2"></i>
+                        <h2 class="text-xl sm:text-2xl font-black text-white mb-2">OTHERS VIDEO</h2>
+                        <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">পরবর্তী সকল ভিডিও লেকচার নিচে একের পর এক লম্বালম্বিভাবে সাজানো রয়েছে। প্রতিটি বাটনে ক্লিক করলে ভিডিও খুলবে (লগইন ও অ্যাডমিন অনুমোদন বাধ্যতামূলক)।</p>
+                        <div id="othersVideoAccessNotice" class="max-w-2xl mx-auto mb-3 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border font-bangla"></div>
+                        <button id="othersVideoLoginCtaBtn" onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-to-bracket"></i> লগইন / রেজিস্টার করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vertical One-by-One Stack: Video Lecture No + Title + Hidden-Link Action Button -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
+                        <i class="fa-solid fa-layer-group text-sky-600"></i> Uploaded Video Lectures (One by One)
+                    </h3>
+                    <div id="othersVideoVerticalList" class="space-y-3"></div>
                 </div>
             </div>
 
@@ -1412,10 +1452,10 @@
                         </div>
                     </div>
 
-                    <!-- Admin Video Lecture Manager (Add Lecture No + Link + Topics) -->
+                    <!-- Admin Video Lecture Manager (Uploads to OTHERS VIDEO Page) -->
                     <div class="bg-white border border-rose-200 rounded-2xl p-5 shadow-sm space-y-3">
                         <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 font-bangla">
-                            <i class="fa-solid fa-film text-rose-600"></i> নতুন ভিডিও লেকচার যুক্ত করুন (Lecture No + Link + Topics)
+                            <i class="fa-solid fa-film text-rose-600"></i> নতুন ভিডিও লেকচার আপলোড করুন (OTHERS VIDEO পেজে যুক্ত হবে)
                         </h4>
                         <form onsubmit="addVideoLectureRecord(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                             <input type="text" id="vidNoInput" required placeholder="Lecture No (যেমন: Video Lecture 03)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
@@ -2246,72 +2286,129 @@
                 }
                 return;
             }
-            const v = getAllVideoLectures()[idx];
+            const v = DEFAULT_VIDEO_LECTURES[idx];
             if (v && v.link) {
                 window.open(v.link, '_blank', 'noopener,noreferrer');
             }
         }
 
-        function renderVideoLecturesUI() {
-            const allVideos = getAllVideoLectures();
+        function openProtectedOthersVideoLink(idx) {
             const access = canAccessVideoLectures();
+            if (!access.allowed) {
+                if (access.reason === 'not_logged_in') {
+                    openLoginModal();
+                    alert('OTHERS VIDEO দেখার জন্য প্রথমে লগইন করুন (অ্যাডমিন অনুমোদিত অ্যাকাউন্ট প্রয়োজন)।');
+                } else {
+                    alert('আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন অনুমোদন (Admin Approval) পায়নি। অনুমোদনের পরই ভিডিও খুলতে পারবেন। যোগাযোগ: +8801955375501');
+                }
+                return;
+            }
+            const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
+            const v = custom[idx];
+            if (v && v.link) {
+                window.open(v.link, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function updateVideoAccessBanner(noticeEl, loginCtaBtn, access) {
+            if (!noticeEl) return;
+            if (access.allowed) {
+                noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
+                noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অনুমোদিত অ্যাক্সেস চালু আছে — বাটনে ক্লিক করলে ভিডিও ওপেন হবে (লিংক গোপন রাখা হয়েছে)।';
+                if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
+            } else if (access.reason === 'pending_approval') {
+                noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
+                noticeEl.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে (WhatsApp: +8801955375501)।';
+                if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
+            } else {
+                noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/70 border-rose-400/60 text-rose-200 font-bangla';
+                noticeEl.innerHTML = '<i class="fa-solid fa-lock text-rose-400 mr-1"></i> লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) ছাড়া কোনো ভিডিও খোলা যাবে না।';
+                if (loginCtaBtn) loginCtaBtn.classList.remove('hidden');
+            }
+        }
+
+        function renderVideoLecturesUI() {
+            const coreVideos = DEFAULT_VIDEO_LECTURES;
+            const customVideos = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
+            const access = canAccessVideoLectures();
+
             const tbody = document.getElementById('videoLecturesTableBody');
             const badgeEl = document.getElementById('videoCountBadge');
             const noticeEl = document.getElementById('videoAccessNotice');
             const loginCtaBtn = document.getElementById('videoLoginCtaBtn');
+
+            const othersListEl = document.getElementById('othersVideoVerticalList');
+            const othersBadgeInline = document.getElementById('othersVideoCountBadgeInline');
+            const othersBadge = document.getElementById('othersVideoCountBadge');
+            const othersNoticeEl = document.getElementById('othersVideoAccessNotice');
+            const othersLoginCtaBtn = document.getElementById('othersVideoLoginCtaBtn');
             const adminList = document.getElementById('adminVideoLecturesList');
 
-            if (badgeEl) badgeEl.textContent = `মোট ${allVideos.length}টি লেকচার`;
+            if (badgeEl) badgeEl.textContent = `মোট ${coreVideos.length}টি লেকচার`;
+            if (othersBadgeInline) othersBadgeInline.textContent = `${customVideos.length} টি ভিডিও`;
+            if (othersBadge) othersBadge.textContent = `মোট ${customVideos.length}টি ভিডিও`;
 
-            if (noticeEl) {
-                if (access.allowed) {
-                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
-                    noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অনুমোদিত অ্যাক্সেস চালু আছে — নিচের বাটন বা লিংকে ক্লিক করলে ভিডিও ওপেন হবে।';
-                    if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
-                } else if (access.reason === 'pending_approval') {
-                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
-                    noticeEl.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে (WhatsApp: +8801955375501)।';
-                    if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
-                } else {
-                    noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/70 border-rose-400/60 text-rose-200 font-bangla';
-                    noticeEl.innerHTML = '<i class="fa-solid fa-lock text-rose-400 mr-1"></i> লগইন এবং অ্যাডমিন অনুমোদন (Admin Approval) ছাড়া ভিডিও লিংক ওপেন করা যাবে না।';
-                    if (loginCtaBtn) loginCtaBtn.classList.remove('hidden');
-                }
-            }
+            updateVideoAccessBanner(noticeEl, loginCtaBtn, access);
+            updateVideoAccessBanner(othersNoticeEl, othersLoginCtaBtn, access);
 
             if (tbody) {
-                tbody.innerHTML = allVideos.map((v, idx) => `
-                    <tr class="hover:bg-slate-50 font-bangla">
-                        <td class="p-3 font-extrabold text-rose-700 whitespace-nowrap">${escapeHtml(v.no)}</td>
-                        <td class="p-3 text-slate-900 font-semibold">${escapeHtml(v.topic)}</td>
-                        <td class="p-3">
+                tbody.innerHTML = coreVideos.map((v, idx) => `
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
+                        <div class="min-w-0 space-y-1">
+                            <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                <i class="fa-brands fa-youtube text-red-600"></i> ${escapeHtml(v.no)}
+                            </span>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(v.topic)}</h4>
+                        </div>
+                        <div class="shrink-0">
                             ${access.allowed
-                                ? `<a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openProtectedVideoLink(${idx})" class="text-sky-600 hover:underline font-medium break-all">${escapeHtml(v.link)}</a>`
-                                : `<span class="inline-flex items-center gap-1.5 text-slate-500 text-xs font-bold"><i class="fa-solid fa-lock text-amber-600"></i> লগইন ও অ্যাডমিন অনুমোদনের পর লিংক দেখা যাবে</span>`
-                            }
-                        </td>
-                        <td class="p-3 text-right whitespace-nowrap">
-                            ${access.allowed
-                                ? `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                        <i class="fa-brands fa-youtube"></i> ${escapeHtml(v.no)} লিংক খুলুন
+                                ? `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                        <i class="fa-solid fa-play"></i> Open Video
                                    </button>`
-                                : `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-slate-700 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
-                                        <i class="fa-solid fa-lock"></i> লগইন করে খুলুন
+                                : `<button type="button" onclick="openProtectedVideoLink(${idx})" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                        <i class="fa-solid fa-lock"></i> লগইন করে দেখুন
                                    </button>`
                             }
-                        </td>
-                    </tr>
+                        </div>
+                    </div>
                 `).join('');
             }
 
+            if (othersListEl) {
+                othersListEl.innerHTML = customVideos.length === 0
+                    ? `<div class="p-6 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 font-bangla space-y-2">
+                            <p class="text-sm font-bold text-slate-700">এই মুহূর্তে কোনো অতিরিক্ত ভিডিও (OTHERS VIDEO) আপলোড করা হয়নি।</p>
+                            <p class="text-xs text-slate-500">অ্যাডমিন ড্যাশবোর্ড থেকে Lecture 03+ যুক্ত করলে সেগুলো এখানে একের পর এক লম্বালম্বিভাবে (লিংক গোপন রেখে) দেখাবে।</p>
+                       </div>`
+                    : customVideos.map((v, idx) => `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
+                            <div class="min-w-0 space-y-1">
+                                <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-video text-sky-600"></i> ${escapeHtml(v.no)}
+                                </span>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(v.topic)}</h4>
+                            </div>
+                            <div class="shrink-0">
+                                ${access.allowed
+                                    ? `<button type="button" onclick="openProtectedOthersVideoLink(${idx})" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                            <i class="fa-solid fa-play"></i> Open Video
+                                       </button>`
+                                    : `<button type="button" onclick="openProtectedOthersVideoLink(${idx})" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                            <i class="fa-solid fa-lock"></i> লগইন করে দেখুন
+                                       </button>`
+                                }
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
             if (adminList) {
-                const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
-                adminList.innerHTML = custom.length === 0
-                    ? '<p class="text-xs text-slate-400 font-bangla">ডিফল্ট লেকচার ০১ ও ০২ যুক্ত আছে। এখান থেকে আরও লেকচার যোগ করুন।</p>'
-                    : custom.map((v, idx) => `
+                adminList.innerHTML = customVideos.length === 0
+                    ? '<p class="text-xs text-slate-400 font-bangla">লেকচার ০১ ও ০২ মূল VIDEO LECTURE পেজে আছে। এখান থেকে নতুন লেকচার (03+) আপলোড করলে তা OTHERS VIDEO পেজে যুক্ত হবে।</p>'
+                    : customVideos.map((v, idx) => `
                         <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2 text-xs font-bangla">
                             <div class="min-w-0">
-                                <strong class="text-rose-700">${escapeHtml(v.no)}</strong>: ${escapeHtml(v.topic)} — <a href="${escapeHtml(v.link)}" target="_blank" class="text-sky-600 underline">${escapeHtml(v.link)}</a>
+                                <strong class="text-rose-700">${escapeHtml(v.no)}</strong>: ${escapeHtml(v.topic)} <span class="text-slate-400">(OTHERS VIDEO-তে সংযুক্ত)</span>
                             </div>
                             <button type="button" onclick="deleteVideoLecture(${idx})" class="text-red-600 hover:text-red-800 px-2 py-1 shrink-0"><i class="fa-solid fa-trash"></i></button>
                         </div>
@@ -2329,7 +2426,7 @@
             portalDB.videoLectures.push({ no, link, topic, date: getTodayDateString() });
             e.target.reset();
             savePortalDB();
-            alert(`${no} সফলভাবে ভিডিও লেকচার তালিকায় যুক্ত হয়েছে!`);
+            alert(`${no} সফলভাবে OTHERS VIDEO পেজে যুক্ত হয়েছে!`);
         }
 
         function deleteVideoLecture(idx) {
@@ -2756,7 +2853,7 @@
 
         // Tab Switching
         function switchTab(tabId) {
-            const tabs = ['home', 'bankers-course', 'desk-automation', 'dynamic-page', 'fees', 'faq', 'video', 'pdf', 'dashboard'];
+            const tabs = ['home', 'bankers-course', 'desk-automation', 'dynamic-page', 'fees', 'faq', 'video', 'others-video', 'pdf', 'dashboard'];
             tabs.forEach(id => {
                 const el = document.getElementById('tab-' + id);
                 if (el) el.classList.add('hidden');
@@ -2772,7 +2869,7 @@
                 renderUserMemoryBar();
                 renderRemindersUI();
             }
-            if (tabId === 'video') {
+            if (tabId === 'video' || tabId === 'others-video') {
                 renderVideoLecturesUI();
             }
             closeMobileMenu();
