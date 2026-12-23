@@ -1951,10 +1951,11 @@
                     mobile: "01611083083",
                     pin: "123456",
                     course: "AI Automation Mastery (90 Days)",
-                    fee: 0,
-                    paid: 0,
-                    remuneration: "Free Access (Approved)",
-                    ebook: "Unlocked (Free)",
+                    fee: 12500,
+                    paid: 12500,
+                    paymentStatus: "Paid (Full Payment Clear)",
+                    remuneration: "Active (Eligible)",
+                    ebook: "Unlocked",
                     approved: true,
                     approvalStatus: "Approved",
                     approvedBy: "SUPER ADMIN",
@@ -2426,7 +2427,12 @@
                     <td class="p-2.5 text-sky-700 font-medium">${escapeHtml(s.email || '-')}</td>
                     <td class="p-2.5 text-slate-700">${escapeHtml(s.mobile)}</td>
                     <td class="p-2.5 text-slate-700">${escapeHtml(s.course)}</td>
-                    <td class="p-2.5 font-bold text-emerald-700">৳ ${Number(s.paid || 0).toLocaleString('en-IN')}</td>
+                    <td class="p-2.5 font-bold text-emerald-700">
+                        ৳ ${Number(s.paid || 0).toLocaleString('en-IN')}
+                        ${Number(s.fee) > 0 && Number(s.paid || 0) >= Number(s.fee)
+                            ? '<span class="block text-[10px] font-extrabold text-emerald-600">✅ Paid / Clear</span>'
+                            : (Number(s.fee) === 0 ? '<span class="block text-[10px] font-bold text-sky-600">Free Access</span>' : '')}
+                    </td>
                     <td class="p-2.5 space-y-1">
                         <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800'}">
                             ${ok ? '✅ Approved' : '⏳ Pending Approval'}
@@ -3488,7 +3494,9 @@
                         document.getElementById('stuCardCourse').textContent = stuObj ? stuObj.course : 'AI Automation Mastery';
                         document.getElementById('stuCardPaid').textContent = (stuObj && Number(stuObj.fee) === 0)
                             ? 'ফ্রি অ্যাক্সেস (Free)'
-                            : ('৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN'));
+                            : (stuObj && Number(stuObj.fee) > 0 && Number(stuObj.paid || 0) >= Number(stuObj.fee)
+                                ? ('✅ Paid / Clear (৳ ' + Number(stuObj.paid).toLocaleString('en-IN') + ')')
+                                : ('৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN')));
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
                         document.getElementById('stuCardEbook').textContent = verifiedApproved
                             ? (stuObj.ebook || 'Available After Payment')

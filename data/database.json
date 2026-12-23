@@ -39,10 +39,11 @@
       "mobile": "01611083083",
       "pin": "123456",
       "course": "AI Automation Mastery (90 Days)",
-      "fee": 0,
-      "paid": 0,
-      "remuneration": "Free Access (Approved)",
-      "ebook": "Unlocked (Free)",
+      "fee": 12500,
+      "paid": 12500,
+      "paymentStatus": "Paid (Full Payment Clear)",
+      "remuneration": "Active (Eligible)",
+      "ebook": "Unlocked",
       "approved": true,
       "approvalStatus": "Approved",
       "approvedBy": "SUPER ADMIN",
@@ -58,6 +59,15 @@
       "method": "bKash",
       "note": "Full Admission Payment",
       "date": "2026-11-30"
+    },
+    {
+      "id": "PAY-1003",
+      "mobile": "01611083083",
+      "email": "sajidshahariar03@gmail.com",
+      "amount": 12500,
+      "method": "Cleared by Admin",
+      "note": "Full Payment Clear",
+      "date": "2026-12-24"
     }
   ],
   "materials": [],
