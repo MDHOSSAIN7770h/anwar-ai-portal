@@ -1500,7 +1500,7 @@
                             <i class="fa-solid fa-film text-rose-600"></i> নতুন ভিডিও লেকচার আপলোড করুন (OTHERS VIDEO পেজে যুক্ত হবে)
                         </h4>
                         <form onsubmit="addVideoLectureRecord(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-                            <input type="text" id="vidNoInput" required placeholder="Lecture No (যেমন: Video Lecture 03)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
+                            <input type="text" id="vidNoInput" required placeholder="Lecture No (যেমন: Video Lecture 04)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
                             <input type="url" id="vidLinkInput" required placeholder="YouTube Link (https://youtu.be/...)" class="md:col-span-4 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
                             <input type="text" id="vidTopicInput" required placeholder="Topics (আলোচ্য বিষয় লিখুন)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bangla">
                             <button type="submit" class="md:col-span-2 bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-2 rounded-lg text-xs transition">
@@ -2375,14 +2375,29 @@
             }
         ];
 
+        const DEFAULT_OTHERS_VIDEOS = [
+            {
+                no: 'Video Lecture 03',
+                link: 'https://youtu.be/T9lArZjsXm8',
+                topic: 'HOW TO AUTOMATE YOUR DESK?',
+                builtin: true
+            }
+        ];
+
         function extractYouTubeId(url) {
             const m = String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
             return m ? m[1] : '';
         }
 
-        function getAllVideoLectures() {
+        function getOthersVideoLectures() {
             const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
-            return [...DEFAULT_VIDEO_LECTURES, ...custom];
+            const seen = new Set(DEFAULT_OTHERS_VIDEOS.map(v => String(v.link || v.no || '').trim().toLowerCase()));
+            const extra = custom.filter(v => !seen.has(String(v.link || v.no || '').trim().toLowerCase()));
+            return [...DEFAULT_OTHERS_VIDEOS, ...extra];
+        }
+
+        function getAllVideoLectures() {
+            return [...DEFAULT_VIDEO_LECTURES, ...getOthersVideoLectures()];
         }
 
         function canAccessVideoLectures() {
@@ -2477,8 +2492,8 @@
                 }
                 return;
             }
-            const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
-            const v = custom[idx];
+            const others = getOthersVideoLectures();
+            const v = others[idx];
             if (v && v.link) {
                 window.open(v.link, '_blank', 'noopener,noreferrer');
             }
@@ -2504,6 +2519,7 @@
         function renderVideoLecturesUI() {
             const coreVideos = DEFAULT_VIDEO_LECTURES;
             const customVideos = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
+            const othersVideos = getOthersVideoLectures();
             const access = canAccessVideoLectures();
 
             const lockedPanel = document.getElementById('videoLockedGatePanel');
@@ -2527,8 +2543,8 @@
             const adminList = document.getElementById('adminVideoLecturesList');
 
             if (badgeEl) badgeEl.textContent = access.allowed ? `মোট ${coreVideos.length}টি লেকচার` : 'অ্যাডমিন অনুমোদন প্রয়োজন';
-            if (othersBadgeInline) othersBadgeInline.textContent = `${customVideos.length} টি ভিডিও`;
-            if (othersBadge) othersBadge.textContent = access.allowed ? `মোট ${customVideos.length}টি ভিডিও` : 'অ্যাডমিন অনুমোদন প্রয়োজন';
+            if (othersBadgeInline) othersBadgeInline.textContent = `${othersVideos.length} টি ভিডিও`;
+            if (othersBadge) othersBadge.textContent = access.allowed ? `মোট ${othersVideos.length}টি ভিডিও` : 'অ্যাডমিন অনুমোদন প্রয়োজন';
 
             updateVideoAccessBanner(noticeEl, loginCtaBtn, access);
             updateVideoAccessBanner(othersNoticeEl, othersLoginCtaBtn, access);
@@ -2573,12 +2589,7 @@
                 }
 
                 if (othersListEl) {
-                    othersListEl.innerHTML = customVideos.length === 0
-                        ? `<div class="p-6 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 font-bangla space-y-2">
-                                <p class="text-sm font-bold text-slate-700">এই মুহূর্তে কোনো অতিরিক্ত ভিডিও (OTHERS VIDEO) আপলোড করা হয়নি।</p>
-                                <p class="text-xs text-slate-500">অ্যাডমিন ড্যাশবোর্ড থেকে Lecture 03+ যুক্ত করলে সেগুলো এখানে একের পর এক লম্বালম্বিভাবে (লিংক গোপন রেখে) দেখাবে।</p>
-                           </div>`
-                        : customVideos.map((v, idx) => `
+                    othersListEl.innerHTML = othersVideos.map((v, idx) => `
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-bangla transition">
                                 <div class="min-w-0 space-y-1">
                                     <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
@@ -2598,7 +2609,7 @@
 
             if (adminList) {
                 adminList.innerHTML = customVideos.length === 0
-                    ? '<p class="text-xs text-slate-400 font-bangla">লেকচার ০১ ও ০২ মূল VIDEO LECTURE পেজে আছে। এখান থেকে নতুন লেকচার (03+) আপলোড করলে তা OTHERS VIDEO পেজে যুক্ত হবে।</p>'
+                    ? '<p class="text-xs text-slate-400 font-bangla">বিল্ট-ইন লেকচার ০৩ (HOW TO AUTOMATE YOUR DESK?) OTHERS VIDEO পেজে যুক্ত আছে। এখান থেকে Video Lecture 04+ আপলোড করলে সেখানে যুক্ত হবে।</p>'
                     : customVideos.map((v, idx) => `
                         <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2 text-xs font-bangla">
                             <div class="min-w-0">
