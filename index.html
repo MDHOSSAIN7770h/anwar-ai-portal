@@ -1848,6 +1848,7 @@
             try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
             try { localStorage.removeItem(ACTIVE_TAB_KEY); } catch (e) {}
             try { sessionStorage.removeItem(ACTIVE_TAB_KEY); } catch (e) {}
+            try { localStorage.removeItem('aegisdesk_admin_unlocked_v1'); } catch (e) {}
             try {
                 document.cookie = `${AUTH_SESSION_KEY}=; max-age=0; path=/; SameSite=Lax`;
             } catch (e) {}
@@ -3247,7 +3248,13 @@
                 if (shellEl) shellEl.classList.add('hidden');
                 if (fabEl) fabEl.classList.add('hidden');
                 if (closeBtn) closeBtn.classList.add('hidden');
-                if (gateBanner) gateBanner.classList.remove('hidden');
+                if (gateBanner) {
+                    const qp = new URLSearchParams(window.location.search);
+                    if (qp.get('redirect') === 'bankers') {
+                        gateBanner.innerHTML = '<i class="fa-solid fa-lock text-sky-600 shrink-0"></i><span><strong>BANKERS TOOLS</strong>-এ প্রবেশ করতে প্রথমে ANWAR AI PORTAL-এ লগইন করুন। লগইন করার সাথে সাথেই আপনাকে BANKERS TOOLS-এ নিয়ে যাওয়া হবে।</span>';
+                    }
+                    gateBanner.classList.remove('hidden');
+                }
                 if (modalEl) modalEl.classList.remove('hidden');
                 return false;
             }
@@ -3425,6 +3432,16 @@
             recordAiMemory(null, 'লগইন সেশন');
             closeLoginModal();
             updateUIForAuth();
+            try {
+                const qp = new URLSearchParams(window.location.search);
+                if (qp.get('redirect') === 'bankers') {
+                    const bankersUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                        ? 'http://' + window.location.hostname + ':5173/'
+                        : 'https://mdhossain7770h.github.io/anwar-bankers-tools/';
+                    window.location.replace(bankersUrl);
+                    return;
+                }
+            } catch (e) {}
             switchTab('dashboard');
         }
 
