@@ -88,6 +88,7 @@
         body.theme-offwhite #homeHeroCard,
         body.theme-offwhite #homeWelcomeVideoCard,
         body.theme-offwhite #homeSpecCard,
+        body.theme-offwhite #homeBusinessCard,
         body.theme-offwhite .home-module-card {
             background: #f8fafc !important;
             background-image: none !important;
@@ -98,6 +99,7 @@
         body.theme-offwhite #homeHeroCard h1,
         body.theme-offwhite #homeWelcomeVideoCard h2,
         body.theme-offwhite #homeSpecCard h3,
+        body.theme-offwhite #homeBusinessCard h3,
         body.theme-offwhite .home-module-card h3 {
             color: #0f172a !important;
         }
@@ -546,6 +548,43 @@
                             *** CONDITIONS FULL PAYMENT TO BE MADE DURING ADMISSION ***
                         </span>
                     </marquee>
+                </div>
+
+                <!-- 6 BUSINESS, TRADING, SOFTWARE & COMPANY AI AUTOMATION BUTTONS AT BOTTOM OF HOME PAGE -->
+                <div id="homeBusinessCard" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-sm sm:text-base font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase text-amber-400"></i>
+                            <span>BUSINESS, TRADING, SOFTWARE &amp; COMPANY AI AUTOMATION</span>
+                        </h3>
+                        <span class="text-[11px] font-bold text-slate-400 font-bangla">বিস্তারিত দেখতে যেকোনো বাটনে ক্লিক করুন</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <button onclick="openProgramPage('commodity-trading')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-amber-500/40 hover:border-amber-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-coins text-amber-400 shrink-0"></i> COMMODITY TRADING</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                        <button onclick="openProgramPage('zero-tk-business')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/40 hover:border-emerald-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-seedling text-emerald-400 shrink-0"></i> ZERO TK BUSINESS</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                        <button onclick="openProgramPage('export-import-business')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-sky-500/40 hover:border-sky-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-ship text-sky-400 shrink-0"></i> EXPORT &amp; IMPORT BUSINESS</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                        <button onclick="openProgramPage('tech-business')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-indigo-500/40 hover:border-indigo-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-microchip text-indigo-400 shrink-0"></i> TECH BUSINESS</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                        <button onclick="openProgramPage('software-development-selling')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-purple-500/40 hover:border-purple-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-laptop-code text-purple-400 shrink-0"></i> SOFTWARE DEVELOPMENT &amp; SELLING</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                        <button onclick="openProgramPage('company-ai-automation')" class="home-pill-btn bg-slate-800/90 hover:bg-slate-700 border border-orange-500/40 hover:border-orange-400 text-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer transition min-h-[44px] shadow-sm">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-robot text-orange-400 shrink-0"></i> COMPANY AI &amp; AUTOMATION</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] opacity-60 shrink-0"></i>
+                        </button>
+                    </div>
                 </div>
 
             </div>
@@ -3053,6 +3092,42 @@
                 subtitle: 'ব্লগ, এসইও আর্টিকেল, ইউটিউব স্ক্রিপ্ট, সোশ্যাল মিডিয়া কপি ও ক্রিয়েটিভ রাইটিং অটোমেশন',
                 badge: 'CREATIVE AI LAB',
                 icon: 'fa-solid fa-pen-nib'
+            },
+            'commodity-trading': {
+                title: 'COMMODITY TRADING',
+                subtitle: 'গোল্ড (XAUUSD), সিলভার, ক্রুড অয়েল, কপার ও এগ্রো কমোডিটি ট্রেডিং স্ট্র্যাটেজি ও রিস্ক ম্যানেজমেন্ট',
+                badge: 'COMMODITY & TRADING TRACK',
+                icon: 'fa-solid fa-coins'
+            },
+            'zero-tk-business': {
+                title: 'ZERO TK BUSINESS',
+                subtitle: 'কোনো প্রাথমিক মূলধন ছাড়াই এআই ও ডিজিটাল সার্ভিসের মাধ্যমে লাভজনক ব্যবসা ও আয় শুরু করার রোডম্যাপ',
+                badge: 'ZERO CAPITAL ENTREPRENEURSHIP',
+                icon: 'fa-solid fa-seedling'
+            },
+            'export-import-business': {
+                title: 'EXPORT & IMPORT BUSINESS',
+                subtitle: 'IRC/ERC লাইসেন্সিং, HS কোড, ইন্টারন্যাশনাল বায়ার-সাপ্লায়ার ভেরিফিকেশন, LC বনাম TT ও কাস্টমস অটোমেশন',
+                badge: 'GLOBAL TRADE & EXIM',
+                icon: 'fa-solid fa-ship'
+            },
+            'tech-business': {
+                title: 'TECH BUSINESS',
+                subtitle: 'আইটি স্টার্টআপ, MVP প্ল্যানিং, SaaS প্রাইসিং মডেল এবং এআই-চালিত আধুনিক টেক বিজনেস লঞ্চ গাইড',
+                badge: 'TECHNOLOGY & STARTUP TRACK',
+                icon: 'fa-solid fa-microchip'
+            },
+            'software-development-selling': {
+                title: 'SOFTWARE DEVELOPMENT & SELLING',
+                subtitle: 'কাস্টম সফটওয়্যার ডেভেলপমেন্ট, সাবস্ক্রিপশন/লাইসেন্সিং মডেল এবং লোকাল-গ্লোবাল ক্লায়েন্টের কাছে বিক্রয় ফানেল',
+                badge: 'SOFTWARE & SAAS SALES',
+                icon: 'fa-solid fa-laptop-code'
+            },
+            'company-ai-automation': {
+                title: 'COMPANY AI & AUTOMATION',
+                subtitle: 'যেকোনো কোম্পানির সেলস, CRM, একাউন্টিং, HR, MIS রিপোর্ট ও কাস্টমার সাপোর্ট সম্পূর্ণ এআই অটোমেশন সিস্টেম',
+                badge: 'ENTERPRISE AI AUTOMATION',
+                icon: 'fa-solid fa-robot'
             },
             'phase1': {
                 title: 'মডিউল ০১: ফাউন্ডেশন ও প্রম্পট ইঞ্জিনিয়ারিং',
