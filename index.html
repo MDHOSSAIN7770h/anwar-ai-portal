@@ -219,10 +219,16 @@
                         <button onclick="switchTab('video')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-circle-play text-xs text-rose-400"></i> VIDEO LECTURE
                         </button>
-                        <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="w-full text-left pl-6 pr-3 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-xs font-bold flex items-center justify-between transition border border-rose-500/35 bg-rose-950/40">
-                            <span class="flex items-center gap-2"><i class="fa-brands fa-youtube text-xs text-red-500"></i> Lecture 02</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-300"></i>
-                        </a>
+                        <div id="sidebarVideoLecturesList" class="pl-3 space-y-1">
+                            <a href="https://youtu.be/JYaCotlBsYw" target="_blank" rel="noopener noreferrer" title="স্মার্ট ব্যাংকার না হলে কিন্তু বিপদ! AI শিখে যেভাবে নিজের চেয়ার পাকা করবেন" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
+                                <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> Video Lecture 01</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
+                            </a>
+                            <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" title="স্মার্ট ব্যাংকারদের সারভাইভাল গাইড: AI না শিখলে ২০২৭ সালে কী হতে যাচ্ছে?" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
+                                <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> Video Lecture 02</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
+                            </a>
+                        </div>
                         <button onclick="switchTab('pdf')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-file-pdf text-xs text-cyan-400"></i> PDF BOOK
                         </button>
@@ -1177,43 +1183,43 @@
                 </div>
             </div>
 
-            <!-- TAB 5: VIDEO LECTURE -->
-            <div id="tab-video" class="hidden space-y-5 max-w-5xl mx-auto">
+            <!-- TAB 5: VIDEO LECTURE (ARRANGED INDEX: VIDEO LECTURE NO + LINK + TOPICS) -->
+            <div id="tab-video" class="hidden space-y-5 max-w-6xl mx-auto">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-film text-4xl text-rose-500 mb-3"></i>
-                    <h2 class="text-xl font-bold text-white mb-2">ভিডিও লেকচার লাইব্রেরি</h2>
-                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-4 font-bangla">সমস্ত লাইভ ক্লাসের হাই-ডেফিনিশন রেকর্ডিং এবং প্র্যাকটিস ম্যাটেরিয়াল নিচে দেখুন ও পূর্ণ কোর্স অ্যাক্সেসের জন্য লগইন করুন।</p>
-                    <button onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg">লগইন করে ড্যাশবোর্ডে প্রবেশ করুন</button>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">ভিডিও লেকচার লাইব্রেরি (Video Lectures Index)</h2>
+                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-4 font-bangla">সকল ভিডিও লেকচার নম্বর, সরাসরি ইউটিউব লিংক এবং আলোচ্য বিষয়সমূহ (Topics) ক্রমানুসারে নিচে সাজানো রয়েছে।</p>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <a href="https://www.youtube.com/@mdhossain5501-f4g" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-youtube"></i> AI_AUTOMATION Channel
+                        </a>
+                        <button onclick="openLoginModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2 rounded-lg border border-slate-600">লগইন / ড্যাশবোর্ড</button>
+                    </div>
                 </div>
 
-                <!-- Lecture 02 Card -->
-                <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-5 sm:p-6 shadow-xl text-white">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <div>
-                            <span class="inline-flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/40 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">
-                                <i class="fa-brands fa-youtube text-red-400"></i> VIDEO LECTURE
-                            </span>
-                            <h3 class="text-lg sm:text-xl font-black text-white">Lecture 02 — AI &amp; Automation Class</h3>
-                            <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline break-all">https://youtu.be/JlgbEnTE78M</a>
-                        </div>
-                        <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl inline-flex items-center gap-2 shrink-0 shadow transition">
-                            <i class="fa-brands fa-youtube"></i>
-                            <span>Watch Lecture 02</span>
-                        </a>
+                <!-- Structured Video Lectures Table (Video Lecture No | Topics | Link | Watch) -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2 font-bangla">
+                            <i class="fa-solid fa-list-check text-rose-600"></i> Video Lecture Schedule (No, Link &amp; Topics)
+                        </h3>
+                        <span id="videoCountBadge" class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full">মোট ২টি লেকচার</span>
                     </div>
-                    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
-                        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-                            <iframe
-                                src="https://www.youtube.com/embed/JlgbEnTE78M?rel=0"
-                                title="Lecture 02 - ANWAR AI PORTAL"
-                                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                <th class="p-3 whitespace-nowrap">Video Lecture No</th>
+                                <th class="p-3">Topics</th>
+                                <th class="p-3">Link</th>
+                                <th class="p-3 text-right whitespace-nowrap">Watch / Play</th>
+                            </tr>
+                        </thead>
+                        <tbody id="videoLecturesTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
                 </div>
+
+                <!-- Embedded Video Lecture Cards -->
+                <div id="videoLecturesCardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
             </div>
 
             <!-- TAB 6: PDF BOOK & CUSTOM RESOURCES -->
@@ -1414,6 +1420,22 @@
                                 </button>
                             </form>
                         </div>
+                    </div>
+
+                    <!-- Admin Video Lecture Manager (Add Lecture No + Link + Topics) -->
+                    <div class="bg-white border border-rose-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 font-bangla">
+                            <i class="fa-solid fa-film text-rose-600"></i> নতুন ভিডিও লেকচার যুক্ত করুন (Lecture No + Link + Topics)
+                        </h4>
+                        <form onsubmit="addVideoLectureRecord(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                            <input type="text" id="vidNoInput" required placeholder="Lecture No (যেমন: Video Lecture 03)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
+                            <input type="url" id="vidLinkInput" required placeholder="YouTube Link (https://youtu.be/...)" class="md:col-span-4 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
+                            <input type="text" id="vidTopicInput" required placeholder="Topics (আলোচ্য বিষয় লিখুন)" class="md:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bangla">
+                            <button type="submit" class="md:col-span-2 bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-2 rounded-lg text-xs transition">
+                                + যুক্ত করুন
+                            </button>
+                        </form>
+                        <div id="adminVideoLecturesList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
                     </div>
 
                     <!-- Admin AI Knowledge Daily Scan & Custom Bangla Q&A Manager -->
@@ -1691,6 +1713,7 @@
             ],
             payments: [],
             materials: [],
+            videoLectures: [],
             customFaqs: [],
             reminders: [],
             aiMemory: {},
@@ -2038,6 +2061,7 @@
             renderStudentTable();
             renderPendingApprovals();
             renderSavedMaterials();
+            renderVideoLecturesUI();
             renderAdminCustomFaqs();
             renderFaq100List();
             renderUserMemoryBar();
@@ -2133,6 +2157,128 @@
                     </td>
                 </tr>
             `;}).join('');
+        }
+
+        // Video Lectures Registry (No + Link + Topics)
+        const DEFAULT_VIDEO_LECTURES = [
+            {
+                no: 'Video Lecture 01',
+                link: 'https://youtu.be/JYaCotlBsYw',
+                topic: 'স্মার্ট ব্যাংকার না হলে কিন্তু বিপদ! AI শিখে যেভাবে নিজের চেয়ার পাকা করবেন',
+                builtin: true
+            },
+            {
+                no: 'Video Lecture 02',
+                link: 'https://youtu.be/JlgbEnTE78M',
+                topic: 'স্মার্ট ব্যাংকারদের সারভাইভাল গাইড: AI না শিখলে ২০২৭ সালে কী হতে যাচ্ছে?',
+                builtin: true
+            }
+        ];
+
+        function extractYouTubeId(url) {
+            const m = String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : '';
+        }
+
+        function getAllVideoLectures() {
+            const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
+            return [...DEFAULT_VIDEO_LECTURES, ...custom];
+        }
+
+        function renderVideoLecturesUI() {
+            const allVideos = getAllVideoLectures();
+            const sidebarEl = document.getElementById('sidebarVideoLecturesList');
+            const tbody = document.getElementById('videoLecturesTableBody');
+            const cardsEl = document.getElementById('videoLecturesCardsGrid');
+            const badgeEl = document.getElementById('videoCountBadge');
+            const adminList = document.getElementById('adminVideoLecturesList');
+
+            if (badgeEl) badgeEl.textContent = `মোট ${allVideos.length}টি লেকচার`;
+
+            if (sidebarEl) {
+                sidebarEl.innerHTML = allVideos.map(v => `
+                    <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.topic)}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-[11px] font-bold flex items-center justify-between gap-1 transition border border-rose-500/30 bg-rose-950/35">
+                        <span class="truncate"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> ${escapeHtml(v.no)}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-rose-300 shrink-0"></i>
+                    </a>
+                `).join('');
+            }
+
+            if (tbody) {
+                tbody.innerHTML = allVideos.map(v => `
+                    <tr class="hover:bg-slate-50 font-bangla">
+                        <td class="p-3 font-extrabold text-rose-700 whitespace-nowrap">${escapeHtml(v.no)}</td>
+                        <td class="p-3 text-slate-900 font-semibold">${escapeHtml(v.topic)}</td>
+                        <td class="p-3">
+                            <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline font-medium break-all">${escapeHtml(v.link)}</a>
+                        </td>
+                        <td class="p-3 text-right whitespace-nowrap">
+                            <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1">
+                                <i class="fa-brands fa-youtube"></i> Watch
+                            </a>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            if (cardsEl) {
+                cardsEl.innerHTML = allVideos.map(v => {
+                    const ytId = extractYouTubeId(v.link);
+                    const embedHtml = ytId
+                        ? `<div class="rounded-xl overflow-hidden border border-slate-700 bg-black"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;"><iframe src="https://www.youtube.com/embed/${ytId}?rel=0" title="${escapeHtml(v.no)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></div>`
+                        : '';
+                    return `
+                        <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-5 shadow-xl text-white space-y-3">
+                            <div class="flex flex-wrap items-start justify-between gap-2">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/40 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+                                        <i class="fa-brands fa-youtube text-red-400"></i> ${escapeHtml(v.no)}
+                                    </span>
+                                    <h4 class="text-sm sm:text-base font-black text-white font-bangla">${escapeHtml(v.topic)}</h4>
+                                    <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline break-all">${escapeHtml(v.link)}</a>
+                                </div>
+                                <a href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shrink-0">Watch</a>
+                            </div>
+                            ${embedHtml}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (adminList) {
+                const custom = Array.isArray(portalDB.videoLectures) ? portalDB.videoLectures : [];
+                adminList.innerHTML = custom.length === 0
+                    ? '<p class="text-xs text-slate-400 font-bangla">ডিফল্ট লেকচার ০১ ও ০২ যুক্ত আছে। এখান থেকে আরও লেকচার যোগ করুন।</p>'
+                    : custom.map((v, idx) => `
+                        <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2 text-xs font-bangla">
+                            <div class="min-w-0">
+                                <strong class="text-rose-700">${escapeHtml(v.no)}</strong>: ${escapeHtml(v.topic)} — <a href="${escapeHtml(v.link)}" target="_blank" class="text-sky-600 underline">${escapeHtml(v.link)}</a>
+                            </div>
+                            <button type="button" onclick="deleteVideoLecture(${idx})" class="text-red-600 hover:text-red-800 px-2 py-1 shrink-0"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function addVideoLectureRecord(e) {
+            e.preventDefault();
+            const no = document.getElementById('vidNoInput').value.trim();
+            const link = document.getElementById('vidLinkInput').value.trim();
+            const topic = document.getElementById('vidTopicInput').value.trim();
+            if (!no || !link || !topic) return;
+            if (!Array.isArray(portalDB.videoLectures)) portalDB.videoLectures = [];
+            portalDB.videoLectures.push({ no, link, topic, date: getTodayDateString() });
+            e.target.reset();
+            savePortalDB();
+            alert(`${no} সফলভাবে ভিডিও লেকচার তালিকায় যুক্ত হয়েছে!`);
+        }
+
+        function deleteVideoLecture(idx) {
+            if (!Array.isArray(portalDB.videoLectures)) return;
+            if (confirm('এই ভিডিও লেকচারটি তালিকা থেকে মুছতে চান?')) {
+                portalDB.videoLectures.splice(idx, 1);
+                savePortalDB();
+            }
         }
 
         function renderSavedMaterials() {
@@ -2566,6 +2712,9 @@
                 renderFaq100List();
                 renderUserMemoryBar();
                 renderRemindersUI();
+            }
+            if (tabId === 'video') {
+                renderVideoLecturesUI();
             }
             closeMobileMenu();
             const mainArea = document.getElementById('mainContentArea');
@@ -3454,6 +3603,16 @@
                     title: m.title || 'প্রশিক্ষণ রিসোর্স',
                     body: `ড্যাশবোর্ড থেকে যুক্ত রিসোর্স "${m.title}" পাওয়া যাবে এই লিংকে: ${m.url} (যুক্ত হয়েছে: ${m.date || 'সাম্প্রতিক'})।`,
                     keywords: `${m.title || ''} নোট বই ভিডিও pdf রিসোর্স লিংক`
+                });
+            });
+
+            getAllVideoLectures().forEach(v => {
+                docs.push({
+                    sourceLabel: 'ভিডিও লেকচার লাইব্রেরি',
+                    badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
+                    title: `${v.no}: ${v.topic}`,
+                    body: `${v.no}-এর আলোচ্য বিষয়: ${v.topic}। সরাসরি দেখার লিংক: ${v.link}`,
+                    keywords: `ভিডিও লেকচার video lecture ${v.no} ${v.topic} youtube`
                 });
             });
 

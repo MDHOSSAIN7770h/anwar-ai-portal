@@ -51,6 +51,7 @@ DEFAULT_DB = {
         }
     ],
     "materials": [],
+    "videoLectures": [],
     "customFaqs": [],
     "reminders": [],
     "aiMemory": {},

@@ -14,7 +14,7 @@ if (-not (Test-Path $DataDir)) {
     New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
 }
 if (-not (Test-Path $DbFile)) {
-    '{"students":[{"id":"STU-1001","name":"Demo Student","email":"student@massbd.com","mobile":"01700000001","pin":"123456","course":"AI Automation Mastery (90 Days)","fee":12500,"paid":12500,"remuneration":"Active (Eligible)","ebook":"Unlocked","approved":true,"approvalStatus":"Approved","date":"2026-11-30"}],"payments":[],"materials":[],"customFaqs":[],"reminders":[],"aiMemory":{},"notice":"ALL TRAINEES WILL GET MONTHLY REMUNARATION DURING TRAINING PERIOD AND AI EBOOK FREE FOR ALL *** CONDITIONS FULL PAYMENT TO BE MADE DURING ADMISSION ***"}' | Set-Content -Path $DbFile -Encoding UTF8
+    '{"students":[{"id":"STU-1001","name":"Demo Student","email":"student@massbd.com","mobile":"01700000001","pin":"123456","course":"AI Automation Mastery (90 Days)","fee":12500,"paid":12500,"remuneration":"Active (Eligible)","ebook":"Unlocked","approved":true,"approvalStatus":"Approved","date":"2026-11-30"}],"payments":[],"materials":[],"videoLectures":[],"customFaqs":[],"reminders":[],"aiMemory":{},"notice":"ALL TRAINEES WILL GET MONTHLY REMUNARATION DURING TRAINING PERIOD AND AI EBOOK FREE FOR ALL *** CONDITIONS FULL PAYMENT TO BE MADE DURING ADMISSION ***"}' | Set-Content -Path $DbFile -Encoding UTF8
 }
 
 function Get-FileTimeMs([string]$p) {
