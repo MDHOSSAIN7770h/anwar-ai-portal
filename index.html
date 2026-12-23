@@ -219,6 +219,10 @@
                         <button onclick="switchTab('video')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-circle-play text-xs text-rose-400"></i> VIDEO LECTURE
                         </button>
+                        <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="w-full text-left pl-6 pr-3 py-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-rose-900/50 text-xs font-bold flex items-center justify-between transition border border-rose-500/35 bg-rose-950/40">
+                            <span class="flex items-center gap-2"><i class="fa-brands fa-youtube text-xs text-red-500"></i> Lecture 02</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-300"></i>
+                        </a>
                         <button onclick="switchTab('pdf')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-file-pdf text-xs text-cyan-400"></i> PDF BOOK
                         </button>
@@ -1174,12 +1178,41 @@
             </div>
 
             <!-- TAB 5: VIDEO LECTURE -->
-            <div id="tab-video" class="hidden space-y-4 max-w-5xl mx-auto">
+            <div id="tab-video" class="hidden space-y-5 max-w-5xl mx-auto">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-film text-4xl text-rose-500 mb-3"></i>
                     <h2 class="text-xl font-bold text-white mb-2">ভিডিও লেকচার লাইব্রেরি</h2>
-                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-4 font-bangla">সমস্ত লাইভ ক্লাসের হাই-ডেফিনিশন রেকর্ডিং এবং প্র্যাকটিস ম্যাটেরিয়াল শুধুমাত্র রেজিস্টার্ড শিক্ষার্থীদের জন্য উন্মুক্ত।</p>
-                    <button onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg">লগইন করে ভিডিও দেখুন</button>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-4 font-bangla">সমস্ত লাইভ ক্লাসের হাই-ডেফিনিশন রেকর্ডিং এবং প্র্যাকটিস ম্যাটেরিয়াল নিচে দেখুন ও পূর্ণ কোর্স অ্যাক্সেসের জন্য লগইন করুন।</p>
+                    <button onclick="openLoginModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-lg">লগইন করে ড্যাশবোর্ডে প্রবেশ করুন</button>
+                </div>
+
+                <!-- Lecture 02 Card -->
+                <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-5 sm:p-6 shadow-xl text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/40 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">
+                                <i class="fa-brands fa-youtube text-red-400"></i> VIDEO LECTURE
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black text-white">Lecture 02 — AI &amp; Automation Class</h3>
+                            <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline break-all">https://youtu.be/JlgbEnTE78M</a>
+                        </div>
+                        <a href="https://youtu.be/JlgbEnTE78M" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl inline-flex items-center gap-2 shrink-0 shadow transition">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>Watch Lecture 02</span>
+                        </a>
+                    </div>
+                    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
+                        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                            <iframe
+                                src="https://www.youtube.com/embed/JlgbEnTE78M?rel=0"
+                                title="Lecture 02 - ANWAR AI PORTAL"
+                                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
                 </div>
             </div>
 
