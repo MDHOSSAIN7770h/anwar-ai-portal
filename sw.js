@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anwar-ai-portal-v23';
+const CACHE_NAME = 'anwar-ai-portal-v24';
 const APP_SHELL = [
   './',
   './index.html',
