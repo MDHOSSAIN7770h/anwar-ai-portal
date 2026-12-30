@@ -1663,12 +1663,12 @@
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
                                 <label for="cloudSyncUrlInput" class="block text-xs font-extrabold text-slate-800">
-                                    <i class="fa-solid fa-cloud-arrow-down text-sky-600 mr-1"></i> অটোমেটিক ইমেইল ও গ্লোবাল ক্লাউড সিঙ্ক (Google Apps Script URL / Direct Email):
+                                    <i class="fa-solid fa-cloud-arrow-down text-sky-600 mr-1"></i> অটোমেটিক HTML ইমেইল ও গ্লোবাল সিঙ্ক (Google Apps Script URL):
                                 </label>
                                 <div class="flex flex-wrap gap-2">
                                     <input type="url" id="cloudSyncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 min-w-[180px] px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
                                     <button type="button" onclick="saveAndSyncCloudUrl()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">সেভ ও সিঙ্ক</button>
-                                    <button type="button" onclick="activateDirectAdminEmail()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 transition">📧 Activate Email (mrahaman27@gmail.com)</button>
+                                    <button type="button" onclick="activateDirectAdminEmail()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 transition">📧 Test Email (mrahaman27@gmail.com)</button>
                                 </div>
                             </div>
                         </div>
@@ -3817,36 +3817,39 @@
 
         async function activateDirectAdminEmail() {
             if (!requireAdminAccess()) return;
-            try {
-                const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_COPY_EMAIL)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: 'ANWAR AI PORTAL - Activate Admin Email Notifications',
-                        _captcha: 'false',
-                        message: 'Admin email activation test from ANWAR AI PORTAL.'
-                    })
-                });
-                const data = await res.json().catch(() => ({}));
-                alert(`✅ ${ADMIN_COPY_EMAIL}-এ ইমেইল/অ্যাক্টিভেশন পাঠানো হয়েছে!\n\nম্যাসেজ: ${data.message || 'একবার আপনার Gmail ইনবক্সে গিয়ে "Activate Form" কনফার্ম করলে ভবিষ্যতে সব রেজিস্ট্রেশন স্বয়ংক্রিয়ভাবে যাবে।'}\n\n(অথবা পূর্ণাঙ্গ HTML Login ও Payment বাটন ইমেইলের জন্য Google Apps Script URL সেভ করুন।)`);
-            } catch (e) {
-                alert('⚠️ ইন্টারনেট সংযোগ বা ব্রাউজার ব্লক চেক করুন।');
+            const cloudUrl = getActiveCloudSyncUrl();
+            if (!cloudUrl) {
+                alert('⚠️ অটোমেটিক HTML ইমেইল (Login ও Payment বাটনসহ User এবং mrahaman27@gmail.com-এ পাঠানো) চালু করতে:\n\n১) আপনার Google Sheet (Extensions > Apps Script)-এ "google_apps_script.js" পেস্ট করে "Anyone" অ্যাক্সেস দিয়ে Web App Deploy করুন।\n২) প্রাপ্ত URL-টি উপরের ঘরে দিয়ে "সেভ ও সিঙ্ক" ক্লিক করুন।\n\nএরপর টেস্ট করতে আবার এই বাটনে ক্লিক করুন!');
+                return;
+            }
+            const testRec = {
+                id: 'STU-TEST-' + Date.now(),
+                name: 'Admin Test',
+                email: ADMIN_COPY_EMAIL,
+                mobile: ADMIN_MOBILE,
+                level: "BANKER'S AI",
+                course: 'AI Automation Mastery (90 Days)',
+                fee: 21500,
+                paid: 0,
+                approved: false,
+                approvalStatus: 'Test',
+                date: new Date().toISOString().slice(0, 10)
+            };
+            const res = await sendRegistrationEmailsRelay(testRec, buildDirectEmailLoginUrl(ADMIN_COPY_EMAIL, ADMIN_MOBILE, "BANKER'S AI"));
+            if (res.sentByCloud) {
+                alert(`✅ টেস্ট HTML ইমেইল (Login ও Payment বাটনসহ) ${ADMIN_COPY_EMAIL}-এ পাঠানো হয়েছে! ইনবক্স চেক করুন।`);
+            } else {
+                alert('⚠️ Google Apps Script URL-এ সংযোগ পাওয়া যায়নি। দয়া করে URL ও "Anyone" পারমিশন যাচাই করুন।');
             }
         }
 
         async function sendRegistrationEmailsRelay(rec, directLoginUrl) {
-            const autoReplyMsg =
-                `You can Login now and To Start Class pls Pay the Fees.\n\n` +
-                `Direct Login Panel Link:\n${directLoginUrl}\n\n` +
-                `PAYMENT Button Link:\n${PAYMENT_PORTAL_URL}\n\n` +
-                `PAY TO BKASH: +8801758871568 | NAGAD: +8801854550184 | Bank A/C WhatsApp: +8801758871568`;
-
-            // 1. Primary: Google Apps Script Web App Mailer (sends rich HTML Login Button + Payment Button directly to User AND mrahaman27@gmail.com)
+            // Primary: Google Apps Script Web App Mailer (sends rich HTML Login Button + Payment Button directly to User AND mrahaman27@gmail.com)
             const cloudUrl = getActiveCloudSyncUrl();
             let sentByCloud = false;
             if (cloudUrl) {
                 try {
-                    await fetch(cloudUrl, {
+                    const res = await fetch(cloudUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
@@ -3858,38 +3861,10 @@
                             sendEmail: true
                         })
                     });
-                    sentByCloud = true;
+                    if (res.ok) sentByCloud = true;
                 } catch (e) {}
             }
-
-            // 2. Direct FormSubmit Relay to Admin Email (mrahaman27@gmail.com) + CC & Autoresponse to User Email
-            let relayDelivered = false;
-            if (!sentByCloud && window.location.protocol.startsWith('http')) {
-                try {
-                    const fRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_COPY_EMAIL)}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            _subject: `ANWAR AI PORTAL Registration: ${rec.email} (${rec.level || 'Member'})`,
-                            _cc: rec.email,
-                            _captcha: 'false',
-                            _template: 'box',
-                            _autoresponse: autoReplyMsg,
-                            email: rec.email,
-                            mobile: rec.mobile,
-                            level: rec.level || '',
-                            message: 'You can Login now and To Start Class pls Pay the Fees.',
-                            LOGIN_BUTTON_URL: directLoginUrl,
-                            PAYMENT_BUTTON_URL: PAYMENT_PORTAL_URL
-                        })
-                    });
-                    if (fRes.ok) {
-                        const fJson = await fRes.json().catch(() => ({}));
-                        if (String(fJson.success) === 'true') relayDelivered = true;
-                    }
-                } catch (e) {}
-            }
-            return { sentByCloud, relayDelivered };
+            return { sentByCloud, relayDelivered: sentByCloud };
         }
 
         // Unified Login (Email/Mobile for Registered & Approved Users; Admin PIN for Admin)
