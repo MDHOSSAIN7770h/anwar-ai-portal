@@ -2192,7 +2192,7 @@
                     date: "2026-12-30"
                 }
             ],
-            cloudSyncUrl: "",
+            cloudSyncUrl: "https://script.google.com/macros/s/AKfycbzyI0tC5niNiT4UJgamf_ng_sjpKVijluX0dNFlAsJSxH_3xjbGMaLT_V80cjIt_Jcr/exec",
             payments: [],
             materials: [],
             videoLectures: [],
@@ -2203,6 +2203,7 @@
             lastUpdated: ""
         };
 
+        const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbzyI0tC5niNiT4UJgamf_ng_sjpKVijluX0dNFlAsJSxH_3xjbGMaLT_V80cjIt_Jcr/exec";
         const KNOWLEDGE_DOC_URL = "https://docs.google.com/document/d/1qyy9kzXapsypAjUpXzkA6nQ3ItUX40P60c9Y5hBB2Ts/edit?tab=t.0";
         const ADMIN_COPY_EMAIL = "mrahaman27@gmail.com";
         const PAYMENT_PORTAL_URL = "https://sites.google.com/view/massbd-payment/payment?authuser=1";
@@ -3083,7 +3084,7 @@
         }
 
         function getActiveCloudSyncUrl() {
-            return String(portalDB.cloudSyncUrl || '').trim();
+            return String(portalDB.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL).trim();
         }
 
         async function pushRegistrationToCloud(rec) {
