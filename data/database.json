@@ -12,6 +12,7 @@
       "remuneration": "Active (Eligible)",
       "ebook": "Unlocked",
       "approved": true,
+      "videoClassAllowed": false,
       "approvalStatus": "Approved",
       "date": "2026-11-30"
     },
@@ -27,6 +28,7 @@
       "remuneration": "Free Access (Approved)",
       "ebook": "Unlocked (Free)",
       "approved": true,
+      "videoClassAllowed": false,
       "approvalStatus": "Approved",
       "approvedBy": "SUPER ADMIN",
       "approvedAt": "2026-12-23T16:18:00.000Z",
@@ -45,6 +47,7 @@
       "remuneration": "Active (Eligible)",
       "ebook": "Unlocked",
       "approved": true,
+      "videoClassAllowed": false,
       "approvalStatus": "Approved",
       "approvedBy": "SUPER ADMIN",
       "approvedAt": "2026-12-23T17:44:00.000Z",
@@ -62,6 +65,7 @@
       "remuneration": "Pending Approval",
       "ebook": "Locked",
       "approved": false,
+      "videoClassAllowed": false,
       "approvalStatus": "Pending",
       "date": "2026-12-30"
     }

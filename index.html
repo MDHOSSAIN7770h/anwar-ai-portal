@@ -289,11 +289,11 @@
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500"></i>
                         </a>
 
-                        <!-- Video Class -->
-                        <a href="https://sites.google.com/view/ai-training-and-automaiton-/ai-automation" target="_blank" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center justify-between transition">
+                        <!-- Video Class (Strictly Locked for All Users — Only Admin-Permitted Users Can Open) -->
+                        <button type="button" onclick="openProtectedVideoClass()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center justify-between transition">
                             <span class="flex items-center gap-2"><i class="fa-solid fa-play text-xs text-red-500"></i> VIDEO CLASS</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500"></i>
-                        </a>
+                            <span id="sidebarVideoClassLockBadge" class="text-[11px] bg-rose-500/20 text-rose-300 border border-rose-400/40 px-1.5 py-0.5 rounded font-bold">🔒</span>
+                        </button>
 
                         <!-- Assignment -->
                         <a href="https://sites.google.com/view/ai-training-and-automaiton-/ai-automation" target="_blank" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 text-sm flex items-center justify-between transition">
@@ -2078,6 +2078,7 @@
                     remuneration: "Active (Eligible)",
                     ebook: "Unlocked",
                     approved: true,
+                    videoClassAllowed: false,
                     approvalStatus: "Approved",
                     date: "2026-11-30"
                 },
@@ -2093,6 +2094,7 @@
                     remuneration: "Free Access (Approved)",
                     ebook: "Unlocked (Free)",
                     approved: true,
+                    videoClassAllowed: false,
                     approvalStatus: "Approved",
                     approvedBy: "SUPER ADMIN",
                     approvedAt: "2026-12-23T16:18:00.000Z",
@@ -2111,6 +2113,7 @@
                     remuneration: "Active (Eligible)",
                     ebook: "Unlocked",
                     approved: true,
+                    videoClassAllowed: false,
                     approvalStatus: "Approved",
                     approvedBy: "SUPER ADMIN",
                     approvedAt: "2026-12-23T17:44:00.000Z",
@@ -2128,6 +2131,7 @@
                     remuneration: "Pending Approval",
                     ebook: "Locked",
                     approved: false,
+                    videoClassAllowed: false,
                     approvalStatus: "Pending",
                     date: "2026-12-30"
                 }
@@ -2528,6 +2532,26 @@
             return s.approved === true && (st === '' || st === 'approved');
         }
 
+        function isVideoClassPermitted(s) {
+            if (!s || typeof s !== 'object') return false;
+            return s.videoClassAllowed === true;
+        }
+
+        function toggleVideoClassPermission(idx) {
+            if (!requireAdminAccess()) return;
+            const s = portalDB.students[idx];
+            if (!s) return;
+            const nextPerm = !isVideoClassPermitted(s);
+            s.videoClassAllowed = nextPerm;
+            savePortalDB();
+            pushRegistrationToCloud(s);
+            showLiveSyncToast(
+                nextPerm
+                    ? `🎥 ${s.email || s.name}-কে Video Class অনুমতি দেওয়া হয়েছে!`
+                    : `🔒 ${s.email || s.name}-এর Video Class অ্যাক্সেস লক করা হয়েছে!`
+            );
+        }
+
         function renderPendingApprovals() {
             const card = document.getElementById('pendingApprovalsCard');
             const listEl = document.getElementById('pendingApprovalsList');
@@ -2605,6 +2629,7 @@
             }
             tbody.innerHTML = students.map((s, idx) => {
                 const ok = isStudentApproved(s);
+                const vidOk = isVideoClassPermitted(s);
                 return `
                 <tr class="hover:bg-slate-50">
                     <td class="p-2.5 font-bold text-slate-900">${escapeHtml(s.name)}</td>
@@ -2624,11 +2649,15 @@
                         <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800'}">
                             ${ok ? '✅ Approved' : '⏳ Pending Approval'}
                         </span>
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${vidOk ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-700'}">
+                            ${vidOk ? '🎥 Video Permitted' : '🔒 Video Locked'}
+                        </span>
                         <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${(s.remuneration || '').includes('Active') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
                             ${escapeHtml(s.remuneration || 'Pending')}
                         </span>
                     </td>
                     <td class="p-2.5 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="toggleVideoClassPermission(${idx})" class="${vidOk ? 'bg-purple-700 hover:bg-purple-800' : 'bg-slate-800 hover:bg-slate-900'} text-white text-[11px] font-bold px-2 py-1 rounded" title="Video Class Permission দিন বা লক করুন">${vidOk ? '🔒 লক ভিডিও' : '🎥 ভিডিও পারমিশন'}</button>
                         <button onclick="toggleApprovalStatus(${idx})" class="${ok ? 'bg-slate-600 hover:bg-slate-700' : 'bg-sky-600 hover:bg-sky-700'} text-white text-[11px] font-bold px-2 py-1 rounded">${ok ? 'স্থগিত' : 'অনুমোদন'}</button>
                         <button onclick="toggleRemuneration(${idx})" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold px-2 py-1 rounded">সম্মানি</button>
                         <button onclick="addPaymentAmount(${idx})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2 py-1 rounded">+পেমেন্ট</button>
@@ -2702,6 +2731,9 @@
             if (!matched) {
                 return { allowed: false, reason: 'not_registered' };
             }
+            if (!isVideoClassPermitted(matched)) {
+                return { allowed: false, reason: 'video_permission_required' };
+            }
             if (!isStudentApproved(matched)) {
                 return { allowed: false, reason: 'pending_approval' };
             }
@@ -2739,6 +2771,21 @@
                 } catch (e) {}
             }
             return canAccessVideoLectures();
+        }
+
+        async function openProtectedVideoClass() {
+            const access = await verifyVideoAccessLive();
+            if (!access.allowed) {
+                renderVideoLecturesUI();
+                if (access.reason === 'not_logged_in') {
+                    openLoginModal();
+                    alert('🔒 VIDEO CLASS পেজটি লক করা আছে! প্রথমে লগইন করুন এবং অ্যাডমিনের অনুমতি নিন।');
+                } else {
+                    alert('🔒 VIDEO CLASS পেজটি সকল ইউজারের জন্য লক করা আছে! শুধুমাত্র অ্যাডমিন যাকে অনুমতি (Video Permission) দেবেন কেবল তিনিই প্রবেশ করতে পারবেন। অনুমতির জন্য যোগাযোগ করুন: +8801955375501');
+                }
+                return;
+            }
+            window.open('https://sites.google.com/view/ai-training-and-automaiton-/ai-automation', '_blank', 'noopener,noreferrer');
         }
 
         async function openProtectedVideoLink(idx) {
@@ -2784,9 +2831,9 @@
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
                 noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অ্যাডমিন ভেরিফাইড ও অনুমোদিত অ্যাক্সেস চালু আছে — বাটনে ক্লিক করলে ভিডিও ওপেন হবে (লিংক গোপন রাখা হয়েছে)।';
                 if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
-            } else if (access.reason === 'pending_approval' || access.reason === 'not_registered') {
+            } else if (access.reason === 'video_permission_required' || access.reason === 'pending_approval' || access.reason === 'not_registered') {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
-                noticeEl.innerHTML = '<i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> আপনার অ্যাকাউন্ট এখনো অ্যাডমিন অনুমোদন (Verify/Approve) পায়নি। অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত কোনো ভিডিও দেখা যাবে না (WhatsApp: +8801955375501)।';
+                noticeEl.innerHTML = '<i class="fa-solid fa-lock text-amber-400 mr-1"></i> এই ভিডিও ক্লাস পেজটি সকল ইউজারের জন্য লক করা আছে! শুধুমাত্র অ্যাডমিন যাকে অনুমতি (Video Class Permission) দেবেন কেবল তিনিই প্রবেশ করতে পারবেন (WhatsApp: +8801955375501)।';
                 if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
             } else {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/70 border-rose-400/60 text-rose-200 font-bangla';
@@ -4003,9 +4050,9 @@
                                 ? ('✅ Paid / Clear (৳ ' + Number(stuObj.paid).toLocaleString('en-IN') + ')')
                                 : ('৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN')));
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
-                        document.getElementById('stuCardEbook').textContent = verifiedApproved
-                            ? (stuObj.ebook || 'Available After Payment')
-                            : '⛔ ক্লাস/ভিডিও শুরু করতে ফি পেমেন্ট করুন';
+                        document.getElementById('stuCardEbook').textContent = (verifiedApproved && isVideoClassPermitted(stuObj))
+                            ? '🎥 Video Class Permitted'
+                            : '🔒 Video Class Locked (Admin Permission Required)';
                         const feeNoticeBanner = document.getElementById('stuFeeNoticeBanner');
                         if (feeNoticeBanner) {
                             const feePending = !verifiedApproved && (!stuObj || (Number(stuObj.fee) > 0 && Number(stuObj.paid || 0) < Number(stuObj.fee)));
@@ -4022,6 +4069,17 @@
                 if (studentCard) studentCard.classList.add('hidden');
             }
             renderVideoLecturesUI();
+            const vidSideBadge = document.getElementById('sidebarVideoClassLockBadge');
+            if (vidSideBadge) {
+                const vidAccess = canAccessVideoLectures();
+                if (vidAccess.allowed) {
+                    vidSideBadge.textContent = '🔓 OPEN';
+                    vidSideBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-1.5 py-0.5 rounded font-bold';
+                } else {
+                    vidSideBadge.textContent = '🔒 LOCKED';
+                    vidSideBadge.className = 'text-[10px] bg-rose-500/20 text-rose-300 border border-rose-400/40 px-1.5 py-0.5 rounded font-bold';
+                }
+            }
             enforceSiteLoginGate();
         }
 
