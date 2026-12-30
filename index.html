@@ -1434,6 +1434,17 @@
                         </h3>
                         <span id="stuCardCourse" class="text-xs bg-sky-100 text-sky-800 px-3 py-1 rounded-full font-bold"></span>
                     </div>
+                    <!-- Fee Payment & Class Start Banner -->
+                    <div id="stuFeeNoticeBanner" class="hidden rounded-xl border-2 border-amber-400 bg-amber-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-amber-600 text-base shrink-0"></i>
+                            <span>You can Login now and To Start Class pls Pay the Fees.</span>
+                        </div>
+                        <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs px-4 py-2 rounded-lg inline-flex items-center justify-center gap-1.5 shrink-0 shadow transition">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>PAYMENT</span>
+                        </a>
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                             <span class="text-slate-500 block text-xs">কোর্স ফি ও স্ট্যাটাস</span>
@@ -2133,6 +2144,9 @@
         };
 
         const KNOWLEDGE_DOC_URL = "https://docs.google.com/document/d/1qyy9kzXapsypAjUpXzkA6nQ3ItUX40P60c9Y5hBB2Ts/edit?tab=t.0";
+        const ADMIN_COPY_EMAIL = "mrahaman27@gmail.com";
+        const PAYMENT_PORTAL_URL = "https://sites.google.com/view/massbd-payment/payment?authuser=1";
+        const PORTAL_PUBLIC_URL = "https://mdhossain7770h.github.io/anwar-ai-portal/";
         const SUPPORT_WHATSAPP_DISPLAY = "+8801955375501";
         const SUPPORT_WHATSAPP_WA = "8801955375501";
         let activeFaqCategory = "ALL";
@@ -2258,6 +2272,9 @@
                 currentUser = persistentUser;
                 updateUIForAuth();
             }
+
+            // Direct 1-Click Login from Email Link (?auto_login=1&email=...&mobile=...&level=...)
+            handleEmailDirectLoginParams();
 
             applyPortalDataToUI();
             await loadKnowledgeCache();
@@ -3634,7 +3651,126 @@
             alert('ANWAR AI PORTAL:\n• সাধারণ ইউজাররা কোনো পাসওয়ার্ড ছাড়াই শুধুমাত্র রেজিস্টার্ড ইমেইল লিখে "Log in" বাটনে ক্লিক করলেই লগইন করতে পারবেন।\n• নতুন ইউজার হলে ডান পাশের "Register" ফর্মে Email ও Mobile No দিয়ে রেজিস্টার করুন।');
         }
 
-        // Unified Login (Email/Mobile for Approved Users; Admin PIN works with Admin Mobile or Admin Email)
+        function buildDirectEmailLoginUrl(email, mobile, level) {
+            const base = (window.location.protocol.startsWith('http') ? (window.location.origin + window.location.pathname) : PORTAL_PUBLIC_URL);
+            const params = new URLSearchParams();
+            params.set('auto_login', '1');
+            if (email) params.set('email', email);
+            if (mobile) params.set('mobile', mobile);
+            if (level) params.set('level', level);
+            return base + '?' + params.toString();
+        }
+
+        function loginRegisteredUserNow(email, mobile, level) {
+            const cleanEmail = String(email || '').replace(/\s+/g, '').toLowerCase();
+            if (!cleanEmail) return;
+            let stu = (portalDB.students || []).find(s => (s.email || '').trim().toLowerCase() === cleanEmail);
+            if (!stu) {
+                stu = {
+                    id: 'STU-' + Date.now(),
+                    name: cleanEmail.split('@')[0],
+                    email: cleanEmail,
+                    mobile: mobile || '',
+                    level: level || '',
+                    pin: '123456',
+                    course: 'AI Automation Mastery (90 Days)',
+                    fee: 12500,
+                    paid: 0,
+                    remuneration: 'Pending Approval',
+                    ebook: 'Locked',
+                    approved: false,
+                    approvalStatus: 'Registered (Fee Pending)',
+                    date: new Date().toISOString().slice(0, 10)
+                };
+                portalDB.students.unshift(stu);
+                savePortalDB();
+            }
+            currentUser = {
+                email: stu.email || cleanEmail,
+                mobile: stu.mobile || mobile || '',
+                role: 'student',
+                name: stu.name || cleanEmail.split('@')[0]
+            };
+            onLoginSuccess(true);
+            showLiveSyncToast('You can Login now and To Start Class pls Pay the Fees.');
+        }
+
+        function handleEmailDirectLoginParams() {
+            try {
+                const qp = new URLSearchParams(window.location.search);
+                const emailParam = (qp.get('email') || qp.get('login_email') || '').replace(/\s+/g, '').toLowerCase();
+                const mobileParam = (qp.get('mobile') || qp.get('login_mobile') || '').trim();
+                const levelParam = (qp.get('level') || qp.get('login_level') || '').trim();
+                const autoLogin = qp.get('auto_login') === '1';
+                if (!emailParam) return;
+                const loginInput = document.getElementById('loginIdentity');
+                if (loginInput) loginInput.value = emailParam;
+                if (autoLogin) {
+                    loginRegisteredUserNow(emailParam, mobileParam, levelParam);
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function sendRegistrationEmailsRelay(rec, directLoginUrl) {
+            const emailTextBody =
+                `Welcome to ANWAR AI PORTAL!\n\n` +
+                `Account Details:\n` +
+                `Email: ${rec.email}\n` +
+                `Mobile: ${rec.mobile}\n` +
+                `Level: ${rec.level || 'Member'}\n\n` +
+                `Status Message:\nYou can Login now and To Start Class pls Pay the Fees.\n\n` +
+                `Direct Login Panel Link (Click to Login):\n${directLoginUrl}\n\n` +
+                `PAYMENT Button Link (To Start Class):\n${PAYMENT_PORTAL_URL}\n`;
+
+            // 1. Primary: Google Apps Script Web App Mailer (sends rich HTML Login Panel + Payment Button to User + CC mrahaman27@gmail.com)
+            const cloudUrl = getActiveCloudSyncUrl();
+            let sentByCloud = false;
+            if (cloudUrl) {
+                try {
+                    await fetch(cloudUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'portal_register',
+                            student: rec,
+                            directLoginUrl: directLoginUrl,
+                            paymentUrl: PAYMENT_PORTAL_URL,
+                            adminCopyEmail: ADMIN_COPY_EMAIL,
+                            sendEmail: true
+                        })
+                    });
+                    sentByCloud = true;
+                } catch (e) {}
+            }
+
+            // 2. Background Relay Copy to Admin Email (mrahaman27@gmail.com) + CC User Email when static hosting is active
+            if (!sentByCloud && window.location.protocol.startsWith('http')) {
+                try {
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_COPY_EMAIL)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `ANWAR AI PORTAL Registration: ${rec.email} (${rec.level || ''})`,
+                            _cc: rec.email,
+                            _template: 'box',
+                            email: rec.email,
+                            mobile: rec.mobile,
+                            level: rec.level || '',
+                            message: 'You can Login now and To Start Class pls Pay the Fees.',
+                            login_panel_url: directLoginUrl,
+                            payment_button_url: PAYMENT_PORTAL_URL,
+                            details: emailTextBody
+                        })
+                    }).catch(() => {});
+                } catch (e) {}
+            }
+            return sentByCloud;
+        }
+
+        // Unified Login (Email/Mobile for Registered & Approved Users; Admin PIN for Admin)
         function handleUnifiedLoginSubmit(e) {
             e.preventDefault();
             const identity = document.getElementById('loginIdentity').value.trim();
@@ -3675,11 +3811,6 @@
             });
 
             if (matched) {
-                if (!isStudentApproved(matched)) {
-                    errorTxt.innerHTML = 'আপনার অ্যাকাউন্টটি এখনো <strong>অ্যাডমিন অনুমোদন (Admin Approval)</strong> পায়নি। অ্যাডমিন অনুমোদন দেওয়ার পর ড্যাশবোর্ডে প্রবেশ করতে পারবেন। সহায়তার জন্য WhatsApp: <strong>+8801955375501</strong>';
-                    errorEl.classList.remove('hidden');
-                    return;
-                }
                 currentUser = {
                     email: matched.email || '',
                     mobile: matched.mobile || '',
@@ -3687,6 +3818,9 @@
                     name: matched.name || (matched.email ? matched.email.split('@')[0] : matched.mobile)
                 };
                 onLoginSuccess(remember);
+                if (!isStudentApproved(matched)) {
+                    showLiveSyncToast('You can Login now and To Start Class pls Pay the Fees.');
+                }
             } else {
                 errorTxt.innerHTML = isAdminEmail
                     ? 'অ্যাডমিন লগইনের জন্য Password ঘরে সঠিক <strong>অ্যাডমিন পিন</strong> দিন, অথবা সাধারণ ইউজার হিসেবে ডান পাশের <strong>Register</strong> ফর্মে আবেদন করুন।'
@@ -3697,7 +3831,7 @@
             }
         }
 
-        // Simple Register (Email + Mobile No + Mandatory SELECT LEVEL -> Pending Admin Approval)
+        // Simple Register (Email + Mobile No + Mandatory SELECT LEVEL -> Instant Login + Email Login Panel + Payment Notice)
         async function handleSimpleRegisterSubmit(e) {
             e.preventDefault();
             const email = document.getElementById('regEmail').value.replace(/\s+/g, '').toLowerCase();
@@ -3719,67 +3853,88 @@
             if (existing) {
                 existing.mobile = mobile;
                 existing.level = level;
-                await savePortalDB();
-                await pushRegistrationToCloud(existing);
-                const regCode = `ANWAR-REG|${email}|${mobile}|${level}`;
-                const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_WA}?text=${encodeURIComponent('New Registration Approval Request:\n' + regCode)}`;
-                if (regBox) {
-                    regBox.classList.remove('hidden');
-                    if (isStudentApproved(existing)) {
-                        regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-emerald-50 border-emerald-300 text-emerald-800 font-bangla';
-                        regBox.innerHTML = 'আপনার ইমেইল ইতিমধ্যে অনুমোদিত! বাম পাশের <strong>Login</strong> ফর্মে ইমেইল লিখে লগইন করুন।';
-                    } else {
-                        regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-amber-50 border-amber-300 text-amber-800 font-bangla space-y-2';
-                        regBox.innerHTML = `<div>আপনার আবেদনটি <strong>অ্যাডমিন অনুমোদনের অপেক্ষায়</strong> আছে।</div><a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i> অ্যাডমিনকে WhatsApp-এ পাঠান (+8801955375501)</a>`;
-                    }
-                }
-                return;
+            } else {
+                existing = {
+                    id: 'STU-' + Date.now(),
+                    name: email.split('@')[0],
+                    email: email,
+                    mobile: mobile,
+                    level: level,
+                    pin: '123456',
+                    course: 'AI Automation Mastery (90 Days)',
+                    fee: 12500,
+                    paid: 0,
+                    remuneration: 'Pending Approval',
+                    ebook: 'Locked',
+                    approved: false,
+                    approvalStatus: 'Registered (Fee Pending)',
+                    date: new Date().toISOString().slice(0, 10)
+                };
+                portalDB.students.unshift(existing);
+
+                // Create Admin-only reminder
+                if (!Array.isArray(portalDB.reminders)) portalDB.reminders = [];
+                portalDB.reminders.unshift({
+                    id: 'REM-ADM-' + Date.now(),
+                    title: `নতুন ইউজার রেজিস্ট্রেশন (Fee Pending): ${email} (${mobile}) | Level: ${level}`,
+                    date: getTodayDateString(),
+                    time: '09:00',
+                    targetKey: 'ADMIN_ONLY',
+                    createdBy: 'System',
+                    done: false,
+                    createdAt: new Date().toLocaleString()
+                });
             }
-
-            existing = {
-                id: 'STU-' + Date.now(),
-                name: email.split('@')[0],
-                email: email,
-                mobile: mobile,
-                level: level,
-                pin: '123456',
-                course: 'AI Automation Mastery (90 Days)',
-                fee: 12500,
-                paid: 0,
-                remuneration: 'Pending Approval',
-                ebook: 'Locked',
-                approved: false,
-                approvalStatus: 'Pending',
-                date: new Date().toISOString().slice(0, 10)
-            };
-            portalDB.students.unshift(existing);
-
-            // Create Admin-only reminder for pending approval
-            if (!Array.isArray(portalDB.reminders)) portalDB.reminders = [];
-            portalDB.reminders.unshift({
-                id: 'REM-ADM-' + Date.now(),
-                title: `নতুন ইউজার অনুমোদন প্রয়োজন: ${email} (${mobile}) | Level: ${level}`,
-                date: getTodayDateString(),
-                time: '09:00',
-                targetKey: 'ADMIN_ONLY',
-                createdBy: 'System',
-                done: false,
-                createdAt: new Date().toLocaleString()
-            });
 
             await savePortalDB();
-            const cloudSent = await pushRegistrationToCloud(existing);
+            const directLoginUrl = buildDirectEmailLoginUrl(email, mobile, level);
+            const cloudSent = await sendRegistrationEmailsRelay(existing, directLoginUrl);
+
             const regCode = `ANWAR-REG|${email}|${mobile}|${level}`;
             const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_WA}?text=${encodeURIComponent('New ANWAR AI PORTAL Registration:\n' + regCode)}`;
+            const mailtoSubject = 'ANWAR AI PORTAL - Registration Login Panel & Payment';
+            const mailtoBody =
+                `Hello ${existing.name},\n\n` +
+                `You can Login now and To Start Class pls Pay the Fees.\n\n` +
+                `Email: ${email}\nMobile: ${mobile}\nLevel: ${level}\n\n` +
+                `Login directly from this link:\n${directLoginUrl}\n\n` +
+                `PAYMENT Link (Pay Fees to Start Class):\n${PAYMENT_PORTAL_URL}\n`;
+            const mailtoUrl = `mailto:${encodeURIComponent(email)}?cc=${encodeURIComponent(ADMIN_COPY_EMAIL)}&subject=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(mailtoBody)}`;
+
+            const loginIn = document.getElementById('loginIdentity');
+            if (loginInputPrefill(loginIn, email)) {}
             e.target.reset();
+
             if (regBox) {
                 regBox.classList.remove('hidden');
-                regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-emerald-50 border-emerald-300 text-emerald-900 font-bangla space-y-2';
-                regBox.innerHTML = `<div>✅ আপনার রেজিস্ট্রেশন আবেদন (Level: <strong>${escapeHtml(level)}</strong>) জমা হয়েছে! ${cloudSent ? '<strong>অ্যাডমিন প্যানেলে অটোমেটিক পাঠানো হয়েছে।</strong>' : 'অনুমোদনের জন্য নিচের বাটনে ক্লিক করে অ্যাডমিনের WhatsApp-এ পাঠান:'}</div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i> অ্যাডমিনকে WhatsApp-এ পাঠান (+8801955375501)</a>
-                </div>`;
+                regBox.className = 'text-xs font-semibold p-3 rounded-lg border-2 bg-emerald-50 border-emerald-400 text-slate-900 space-y-2.5';
+                regBox.innerHTML = `
+                    <div class="text-sm font-black text-emerald-900">
+                        ✅ Registration Complete! You can Login now and To Start Class pls Pay the Fees.
+                    </div>
+                    <p class="text-[11px] text-slate-700 font-bangla">
+                        আপনার ইমেইলে (<strong>${escapeHtml(email)}</strong>) লগইন প্যানেল ও পেমেন্ট লিংক পাঠানো হচ্ছে এবং একটি কপি অ্যাডমিন ইমেইল (<strong>${ADMIN_COPY_EMAIL}</strong>)-এ পাঠানো হয়েছে${cloudSent ? ' (Cloud Verified)' : ''}।
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="loginRegisteredUserNow('${escapeHtml(email)}','${escapeHtml(mobile)}','${escapeHtml(level)}')" class="bg-[#52b8df] hover:bg-[#3ba3cb] text-white font-bold px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login Now
+                        </button>
+                        <a href="${PAYMENT_PORTAL_URL}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-credit-card"></i> PAYMENT
+                        </a>
+                        <a href="${mailtoUrl}" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-envelope"></i> Email Copy (${ADMIN_COPY_EMAIL})
+                        </a>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp Admin
+                        </a>
+                    </div>`;
             }
+        }
+
+        function loginInputPrefill(el, email) {
+            if (el) el.value = email;
+            return true;
         }
 
         function onLoginSuccess(remember = true) {
@@ -3850,7 +4005,13 @@
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
                         document.getElementById('stuCardEbook').textContent = verifiedApproved
                             ? (stuObj.ebook || 'Available After Payment')
-                            : '⛔ অ্যাডমিন অনুমোদন প্রয়োজন';
+                            : '⛔ ক্লাস/ভিডিও শুরু করতে ফি পেমেন্ট করুন';
+                        const feeNoticeBanner = document.getElementById('stuFeeNoticeBanner');
+                        if (feeNoticeBanner) {
+                            const feePending = !verifiedApproved && (!stuObj || (Number(stuObj.fee) > 0 && Number(stuObj.paid || 0) < Number(stuObj.fee)));
+                            if (feePending) feeNoticeBanner.classList.remove('hidden');
+                            else feeNoticeBanner.classList.add('hidden');
+                        }
                     }
                     userPhoneDisplay.textContent = 'ইমেইল: ' + (currentUser.email || '-') + ' | মোবাইল: ' + (currentUser.mobile || '-');
                 }
