@@ -30,16 +30,11 @@ const SHEET_PORTAL = "Portal_Registrations";
  * Helper function to retrieve the target Spreadsheet instance safely.
  */
 function getTargetSpreadsheet() {
-  try {
-    // If running as container-bound script
-    const active = SpreadsheetApp.getActiveSpreadsheet();
-    if (active && active.getId() === SPREADSHEET_ID) {
-      return active;
-    }
-    return SpreadsheetApp.openById(SPREADSHEET_ID);
-  } catch (err) {
-    return SpreadsheetApp.openById(SPREADSHEET_ID);
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    return active;
   }
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
 /**
@@ -89,6 +84,17 @@ function setupSheets() {
     formatHeaderRow(loginSheet, "#312E81", "#FFFFFF");
   }
 
+  // 3. Setup Portal_Registrations Sheet (ANWAR AI PORTAL)
+  let portalSheet = ss.getSheetByName(SHEET_PORTAL);
+  if (!portalSheet) {
+    portalSheet = ss.insertSheet(SHEET_PORTAL);
+  }
+  const portalHeaders = ["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed"];
+  if (portalSheet.getLastRow() === 0) {
+    portalSheet.appendRow(portalHeaders);
+    formatHeaderRow(portalSheet, "#0F172A", "#FFFFFF");
+  }
+
   return "Sheets configured and formatted successfully!";
 }
 
@@ -130,7 +136,7 @@ function doGet(e) {
       let portalSheet = ss.getSheetByName(SHEET_PORTAL);
       if (!portalSheet) {
         portalSheet = ss.insertSheet(SHEET_PORTAL);
-        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook"]);
+        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed"]);
       }
       const rows = portalSheet.getDataRange().getValues();
       const students = [];
