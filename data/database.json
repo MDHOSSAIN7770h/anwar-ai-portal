@@ -49,6 +49,21 @@
       "approvedBy": "SUPER ADMIN",
       "approvedAt": "2026-12-23T17:44:00.000Z",
       "date": "2026-12-23"
+    },
+    {
+      "id": "STU-1004",
+      "name": "nowfihasan",
+      "email": "nowfihasan@yahoo.com",
+      "mobile": "0729069610",
+      "pin": "123456",
+      "course": "AI Automation Mastery (90 Days)",
+      "fee": 12500,
+      "paid": 0,
+      "remuneration": "Pending Approval",
+      "ebook": "Locked",
+      "approved": false,
+      "approvalStatus": "Pending",
+      "date": "2026-12-30"
     }
   ],
   "payments": [

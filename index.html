@@ -1563,20 +1563,50 @@
                     </div>
 
                     <!-- Add New Student / Admission Form -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-user-plus text-sky-600"></i> নতুন শিক্ষার্থী ও পেমেন্ট যুক্ত করুন (সরাসরি হার্ডডিস্কে সেভ হবে)
                         </h4>
-                        <form onsubmit="addStudentRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                        <form onsubmit="addStudentRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
                             <input type="text" id="stuName" required placeholder="শিক্ষার্থীর নাম" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
-                            <input type="email" id="stuEmail" required placeholder="ইমেইল (user@gmail.com)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
+                            <input type="email" id="stuEmail" required placeholder="ইমেইল (user@gmail.com)" oninput="this.value=this.value.replace(/\s+/g,'')" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
                             <input type="text" id="stuMobile" required placeholder="মোবাইল নং (017...)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
+                            <select id="stuLevel" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm font-semibold">
+                                <option value="">-- Level (ঐচ্ছিক) --</option>
+                                <option value="BANKER'S AI">BANKER'S AI</option>
+                                <option value="TUTOR'S AI">TUTOR'S AI</option>
+                                <option value="DOCTOR'S AI">DOCTOR'S AI</option>
+                                <option value="ENGINEER'S AI">ENGINEER'S AI</option>
+                                <option value="OTHERS PROFESSION">OTHERS PROFESSION</option>
+                            </select>
                             <input type="text" id="stuCourse" value="AI Automation (90 Days)" required placeholder="কোর্সের নাম" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
                             <input type="number" id="stuPaid" value="12500" required placeholder="জমা টাকা (৳)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
                             <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-lg text-xs sm:text-sm transition">
                                 <i class="fa-solid fa-floppy-disk mr-1"></i> সেভ করুন
                             </button>
                         </form>
+
+                        <!-- Quick Import & Cross-Device Cloud Sync -->
+                        <div class="pt-3 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-3 font-bangla">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                                <label for="quickImportInput" class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-paste text-emerald-600 mr-1"></i> যেকোনো ডিভাইসের রেজিস্ট্রেশন দ্রুত যুক্ত করুন (ইমেইল/মোবাইল বা ANWAR-REG কোড পেস্ট করুন):
+                                </label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="quickImportInput" placeholder="যেমন: nowfihasan@yahoo.com 0729069610 অথবা ANWAR-REG|..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                                    <button type="button" onclick="quickImportStudentFromText()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">যুক্ত করুন</button>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                                <label for="cloudSyncUrlInput" class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-cloud-arrow-down text-sky-600 mr-1"></i> অটোমেটিক গ্লোবাল ক্লাউড সিঙ্ক (Google Apps Script URL সেট করলে সব ডিভাইসের রেজিস্ট্রেশন সরাসরি আসবে):
+                                </label>
+                                <div class="flex gap-2">
+                                    <input type="url" id="cloudSyncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                                    <button type="button" onclick="saveAndSyncCloudUrl()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">সেভ ও সিঙ্ক</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Saved Students Table -->
@@ -1818,7 +1848,7 @@
                     <form onsubmit="handleSimpleRegisterSubmit(event)" class="bg-white border border-slate-200/80 rounded-md p-5 sm:p-6 shadow-sm space-y-4">
                         <div>
                             <label for="regEmail" class="block text-xs sm:text-sm text-slate-600 mb-1.5">Email address <span class="text-rose-500">*</span></label>
-                            <input type="email" id="regEmail" required placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 bg-[#f1f5f9] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] focus:bg-white transition">
+                            <input type="email" id="regEmail" required placeholder="example@gmail.com" oninput="this.value=this.value.replace(/\s+/g,'')" class="w-full px-3.5 py-2.5 bg-[#f1f5f9] border border-slate-200 rounded-sm text-sm text-slate-900 focus:outline-none focus:border-[#48b7dc] focus:bg-white transition">
                         </div>
 
                         <div>
@@ -2074,8 +2104,24 @@
                     approvedBy: "SUPER ADMIN",
                     approvedAt: "2026-12-23T17:44:00.000Z",
                     date: "2026-12-23"
+                },
+                {
+                    id: "STU-1004",
+                    name: "nowfihasan",
+                    email: "nowfihasan@yahoo.com",
+                    mobile: "0729069610",
+                    pin: "123456",
+                    course: "AI Automation Mastery (90 Days)",
+                    fee: 12500,
+                    paid: 0,
+                    remuneration: "Pending Approval",
+                    ebook: "Locked",
+                    approved: false,
+                    approvalStatus: "Pending",
+                    date: "2026-12-30"
                 }
             ],
+            cloudSyncUrl: "",
             payments: [],
             materials: [],
             videoLectures: [],
@@ -2215,6 +2261,7 @@
 
             applyPortalDataToUI();
             await loadKnowledgeCache();
+            await syncFromCloudScript(true);
             checkDailyKnowledgeScan();
             renderFaq100List();
             checkDueReminders();
@@ -2359,6 +2406,7 @@
                         updateMobileAccessUI(info);
                     } catch (e) {}
                 } else if (isStaticRemoteMode) {
+                    await syncFromCloudScript(true);
                     try {
                         const sRes = await fetch('./data/database.json?t=' + Date.now(), { cache: 'no-store' });
                         if (sRes.ok) {
@@ -2440,6 +2488,9 @@
             if (elRem) elRem.textContent = remunCount + ' জন';
             if (elMat) elMat.textContent = materials.length + ' টি';
 
+            const cloudIn = document.getElementById('cloudSyncUrlInput');
+            if (cloudIn && document.activeElement !== cloudIn) cloudIn.value = portalDB.cloudSyncUrl || '';
+
             renderStudentTable();
             renderPendingApprovals();
             renderSavedMaterials();
@@ -2505,6 +2556,7 @@
             s.approvedBy = 'SUPER ADMIN';
             s.approvedAt = new Date().toISOString();
             savePortalDB();
+            pushRegistrationToCloud(s);
             showLiveSyncToast(`✅ ${s.email || s.name} অনুমোদিত হয়েছেন!`);
         }
 
@@ -2523,6 +2575,7 @@
                 s.approvedAt = '';
             }
             savePortalDB();
+            pushRegistrationToCloud(s);
         }
 
         function renderStudentTable() {
@@ -2876,16 +2929,18 @@
             e.preventDefault();
             if (!requireAdminAccess()) return;
             const name = document.getElementById('stuName').value.trim();
-            const email = document.getElementById('stuEmail').value.trim().toLowerCase();
+            const email = document.getElementById('stuEmail').value.replace(/\s+/g, '').toLowerCase();
             const mobile = document.getElementById('stuMobile').value.trim();
+            const level = (document.getElementById('stuLevel')?.value || '').trim();
             const course = document.getElementById('stuCourse').value.trim();
             const paid = Number(document.getElementById('stuPaid').value) || 0;
 
-            portalDB.students.unshift({
+            const rec = {
                 id: 'STU-' + Date.now(),
                 name,
                 email,
                 mobile,
+                level,
                 pin: '123456',
                 course,
                 fee: 12500,
@@ -2897,12 +2952,122 @@
                 approvedBy: 'SUPER ADMIN',
                 approvedAt: new Date().toISOString(),
                 date: new Date().toISOString().slice(0, 10)
-            });
+            };
+            portalDB.students.unshift(rec);
+            pushRegistrationToCloud(rec);
 
             e.target.reset();
             document.getElementById('stuCourse').value = 'AI Automation (90 Days)';
             document.getElementById('stuPaid').value = '12500';
             savePortalDB();
+        }
+
+        function getActiveCloudSyncUrl() {
+            return String(portalDB.cloudSyncUrl || '').trim();
+        }
+
+        async function pushRegistrationToCloud(rec) {
+            const url = getActiveCloudSyncUrl();
+            if (!url) return false;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'portal_register', student: rec })
+                });
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function syncFromCloudScript(silent = false) {
+            const url = getActiveCloudSyncUrl();
+            if (!url) return false;
+            try {
+                const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=portal_list&t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return false;
+                const data = await res.json();
+                if (data && Array.isArray(data.students)) {
+                    const merged = mergeStudentsAuthoritative(portalDB.students, data.students);
+                    portalDB.students = merged;
+                    localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(portalDB));
+                    applyPortalDataToUI();
+                    if (!silent) showLiveSyncToast('✅ ক্লাউড থেকে নতুন রেজিস্ট্রেশন সিঙ্ক হয়েছে!');
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function saveAndSyncCloudUrl() {
+            if (!requireAdminAccess()) return;
+            const val = (document.getElementById('cloudSyncUrlInput')?.value || '').trim();
+            portalDB.cloudSyncUrl = val;
+            await savePortalDB();
+            if (val) {
+                const ok = await syncFromCloudScript(false);
+                if (!ok) alert('URL সেভ হয়েছে! Google Apps Script-এ "Anyone" পারমিশন দিয়ে Deploy করা থাকলে সব নতুন ইউজার অটোমেটিক আসবে।');
+            } else {
+                alert('Cloud Sync URL মুছে ফেলা হয়েছে।');
+            }
+        }
+
+        function quickImportStudentFromText() {
+            if (!requireAdminAccess()) return;
+            const input = document.getElementById('quickImportInput');
+            const raw = (input?.value || '').trim();
+            if (!raw) {
+                alert('ইমেইল, মোবাইল অথবা ANWAR-REG| কোড লিখুন/পেস্ট করুন।');
+                return;
+            }
+            let email = '', mobile = '', level = '';
+            if (raw.startsWith('ANWAR-REG|')) {
+                const parts = raw.split('|');
+                email = (parts[1] || '').replace(/\s+/g, '').toLowerCase();
+                mobile = (parts[2] || '').trim();
+                level = (parts[3] || '').trim();
+            } else {
+                const em = raw.replace(/\s*@\s*/g, '@').replace(/\s*\.\s*/g, '.').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+                const mb = raw.match(/\+?\d[\d\s-]{8,14}\d/);
+                email = em ? em[0].toLowerCase() : '';
+                mobile = mb ? mb[0].replace(/[^\d+]/g, '') : '';
+            }
+            if (!email && !mobile) {
+                alert('সঠিক ইমেইল বা মোবাইল নম্বর পাওয়া যায়নি। উদাহরণ: nowfihasan@yahoo.com 0729069610');
+                return;
+            }
+            const dup = (portalDB.students || []).find(s =>
+                (email && (s.email || '').toLowerCase() === email) ||
+                (mobile && normalizeBdMobile(s.mobile || '') === normalizeBdMobile(mobile))
+            );
+            if (dup) {
+                if (level && !dup.level) dup.level = level;
+                savePortalDB();
+                if (input) input.value = '';
+                showLiveSyncToast('✅ এই ইউজার ইতিমধ্যে তালিকায় আছে — আপডেট হয়েছে!');
+                return;
+            }
+            const newStu = {
+                id: 'STU-' + Date.now(),
+                name: email ? email.split('@')[0] : mobile,
+                email,
+                mobile,
+                level,
+                pin: '123456',
+                course: 'AI Automation Mastery (90 Days)',
+                fee: 12500,
+                paid: 0,
+                remuneration: 'Pending Approval',
+                ebook: 'Locked',
+                approved: false,
+                approvalStatus: 'Pending',
+                date: new Date().toISOString().slice(0, 10)
+            };
+            portalDB.students.unshift(newStu);
+            if (input) input.value = '';
+            savePortalDB();
+            showLiveSyncToast(`✅ ${email || mobile} অ্যাডমিন তালিকায় যুক্ত হয়েছে!`);
         }
 
         function toggleRemuneration(idx) {
@@ -3479,7 +3644,7 @@
             const errorTxt = document.getElementById('loginErrorText');
 
             const normMobile = normalizeBdMobile(identity);
-            const emailLower = identity.toLowerCase();
+            const emailLower = identity.replace(/\s+/g, '').toLowerCase();
             const isAdminMobile = normMobile === ADMIN_MOBILE;
             const isAdminEmail = ADMIN_EMAILS.includes(emailLower);
 
@@ -3533,9 +3698,9 @@
         }
 
         // Simple Register (Email + Mobile No + Mandatory SELECT LEVEL -> Pending Admin Approval)
-        function handleSimpleRegisterSubmit(e) {
+        async function handleSimpleRegisterSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const email = document.getElementById('regEmail').value.replace(/\s+/g, '').toLowerCase();
             const mobile = document.getElementById('regMobile').value.trim();
             const levelEl = document.getElementById('regLevel');
             const level = levelEl ? levelEl.value.trim() : '';
@@ -3554,15 +3719,18 @@
             if (existing) {
                 existing.mobile = mobile;
                 existing.level = level;
-                savePortalDB();
+                await savePortalDB();
+                await pushRegistrationToCloud(existing);
+                const regCode = `ANWAR-REG|${email}|${mobile}|${level}`;
+                const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_WA}?text=${encodeURIComponent('New Registration Approval Request:\n' + regCode)}`;
                 if (regBox) {
                     regBox.classList.remove('hidden');
                     if (isStudentApproved(existing)) {
                         regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-emerald-50 border-emerald-300 text-emerald-800 font-bangla';
                         regBox.innerHTML = 'আপনার ইমেইল ইতিমধ্যে অনুমোদিত! বাম পাশের <strong>Login</strong> ফর্মে ইমেইল লিখে লগইন করুন।';
                     } else {
-                        regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-amber-50 border-amber-300 text-amber-800 font-bangla';
-                        regBox.innerHTML = 'আপনার আবেদনটি ইতিমধ্যে জমা রয়েছে এবং <strong>অ্যাডমিন অনুমোদনের অপেক্ষায়</strong> আছে। দ্রুত অনুমোদনের জন্য WhatsApp করুন: <strong>+8801955375501</strong>';
+                        regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-amber-50 border-amber-300 text-amber-800 font-bangla space-y-2';
+                        regBox.innerHTML = `<div>আপনার আবেদনটি <strong>অ্যাডমিন অনুমোদনের অপেক্ষায়</strong> আছে।</div><a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i> অ্যাডমিনকে WhatsApp-এ পাঠান (+8801955375501)</a>`;
                     }
                 }
                 return;
@@ -3599,12 +3767,18 @@
                 createdAt: new Date().toLocaleString()
             });
 
-            savePortalDB();
+            await savePortalDB();
+            const cloudSent = await pushRegistrationToCloud(existing);
+            const regCode = `ANWAR-REG|${email}|${mobile}|${level}`;
+            const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_WA}?text=${encodeURIComponent('New ANWAR AI PORTAL Registration:\n' + regCode)}`;
             e.target.reset();
             if (regBox) {
                 regBox.classList.remove('hidden');
-                regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-emerald-50 border-emerald-300 text-emerald-900 font-bangla';
-                regBox.innerHTML = `✅ আপনার রেজিস্ট্রেশন আবেদন (Level: <strong>${escapeHtml(level)}</strong>) জমা হয়েছে! <strong>অ্যাডমিন অনুমোদনের (Admin Approval)</strong> পর আপনি ইমেইল দিয়ে ড্যাশবোর্ডে লগইন করতে পারবেন। অনুমোদনের জন্য WhatsApp: <strong>+8801955375501</strong>`;
+                regBox.className = 'text-xs font-semibold p-2.5 rounded border bg-emerald-50 border-emerald-300 text-emerald-900 font-bangla space-y-2';
+                regBox.innerHTML = `<div>✅ আপনার রেজিস্ট্রেশন আবেদন (Level: <strong>${escapeHtml(level)}</strong>) জমা হয়েছে! ${cloudSent ? '<strong>অ্যাডমিন প্যানেলে অটোমেটিক পাঠানো হয়েছে।</strong>' : 'অনুমোদনের জন্য নিচের বাটনে ক্লিক করে অ্যাডমিনের WhatsApp-এ পাঠান:'}</div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i> অ্যাডমিনকে WhatsApp-এ পাঠান (+8801955375501)</a>
+                </div>`;
             }
         }
 
