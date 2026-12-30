@@ -734,7 +734,7 @@
                             <i class="fa-solid fa-code"></i> নো-কোড + এআই ওয়ার্কফ্লো
                         </span>
                         <span class="bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border border-amber-400 text-amber-300 px-4 py-1.5 rounded-lg text-xs font-black shadow">
-                            কোর্স ফি: ৳১২,৫০০ (রেগুলার ৳২৫,০০০)
+                            কোর্স ফি: ৳২১,৫০০/-
                         </span>
                     </div>
                 </div>
@@ -1024,7 +1024,7 @@
                             <p class="text-xs text-slate-400 mt-1">ক্লাস শুরু: শুক্রবার ও শনিবার (রাত ৯:০০ টা)</p>
                             <p class="text-xs text-slate-400">মাধ্যম: Google Meet / Zoom Live ও রেকর্ডেড ব্যাকআপ</p>
                             <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center">
-                                <span class="text-sm font-bold text-amber-400">রেগুলার ফি: ৳১২,৫০০</span>
+                                <span class="text-sm font-bold text-amber-400">কোর্স ফি: ৳২১,৫০০/-</span>
                                 <span class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-1 rounded font-bold">ভর্তি চলছে</span>
                             </div>
                         </div>
@@ -1035,7 +1035,7 @@
                             <p class="text-xs text-slate-400 mt-1">ক্লাস শুরু: শনিবার ও মঙ্গলবার (রাত ৯:৩০ টা)</p>
                             <p class="text-xs text-slate-400">অনলাইন সিমুলেশন ল্যাব ও হ্যান্ডস-অন কেস স্টাডি</p>
                             <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center">
-                                <span class="text-sm font-bold text-amber-400">রেগুলার ফি: ৳১৫,০০০</span>
+                                <span class="text-sm font-bold text-amber-400">কোর্স ফি: ৳২১,৫০০/-</span>
                                 <span class="bg-purple-500/20 text-purple-300 text-xs px-2.5 py-1 rounded font-bold">সীমিত আসন</span>
                             </div>
                         </div>
@@ -1591,7 +1591,7 @@
                                 <option value="OTHERS PROFESSION">OTHERS PROFESSION</option>
                             </select>
                             <input type="text" id="stuCourse" value="AI Automation (90 Days)" required placeholder="কোর্সের নাম" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
-                            <input type="number" id="stuPaid" value="12500" required placeholder="জমা টাকা (৳)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
+                            <input type="number" id="stuPaid" value="21500" required placeholder="জমা টাকা (৳)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm">
                             <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-lg text-xs sm:text-sm transition">
                                 <i class="fa-solid fa-floppy-disk mr-1"></i> সেভ করুন
                             </button>
@@ -2073,8 +2073,8 @@
                     mobile: "01700000001",
                     pin: "123456",
                     course: "AI Automation Mastery (90 Days)",
-                    fee: 12500,
-                    paid: 12500,
+                    fee: 21500,
+                    paid: 21500,
                     remuneration: "Active (Eligible)",
                     ebook: "Unlocked",
                     approved: true,
@@ -2107,8 +2107,8 @@
                     mobile: "01611083083",
                     pin: "123456",
                     course: "AI Automation Mastery (90 Days)",
-                    fee: 12500,
-                    paid: 12500,
+                    fee: 21500,
+                    paid: 21500,
                     paymentStatus: "Paid (Full Payment Clear)",
                     remuneration: "Active (Eligible)",
                     ebook: "Unlocked",
@@ -2126,7 +2126,7 @@
                     mobile: "01729069610",
                     pin: "123456",
                     course: "AI Automation Mastery (90 Days)",
-                    fee: 12500,
+                    fee: 21500,
                     paid: 0,
                     remuneration: "Pending Approval",
                     ebook: "Locked",
@@ -3007,10 +3007,10 @@
                 level,
                 pin: '123456',
                 course,
-                fee: 12500,
+                fee: 21500,
                 paid,
-                remuneration: paid >= 12500 ? 'Active (Eligible)' : 'Partial Payment',
-                ebook: paid >= 12500 ? 'Unlocked' : 'Locked',
+                remuneration: paid >= 21500 ? 'Active (Eligible)' : 'Partial Payment',
+                ebook: paid >= 21500 ? 'Unlocked' : 'Locked',
                 approved: true,
                 approvalStatus: 'Approved',
                 approvedBy: 'SUPER ADMIN',
@@ -3022,7 +3022,7 @@
 
             e.target.reset();
             document.getElementById('stuCourse').value = 'AI Automation (90 Days)';
-            document.getElementById('stuPaid').value = '12500';
+            document.getElementById('stuPaid').value = '21500';
             savePortalDB();
         }
 
@@ -3120,7 +3120,7 @@
                 level,
                 pin: '123456',
                 course: 'AI Automation Mastery (90 Days)',
-                fee: 12500,
+                fee: 21500,
                 paid: 0,
                 remuneration: 'Pending Approval',
                 ebook: 'Locked',
@@ -3151,7 +3151,7 @@
             const amt = Number(addStr);
             if (!isNaN(amt) && amt > 0) {
                 s.paid = (Number(s.paid) || 0) + amt;
-                if (s.paid >= (s.fee || 12500)) {
+                if (s.paid >= (s.fee || 21500)) {
                     s.remuneration = 'Active (Eligible)';
                     s.ebook = 'Unlocked';
                 }
@@ -3721,7 +3721,7 @@
                     level: level || '',
                     pin: '123456',
                     course: 'AI Automation Mastery (90 Days)',
-                    fee: 12500,
+                    fee: 21500,
                     paid: 0,
                     remuneration: 'Pending Approval',
                     ebook: 'Locked',
@@ -3909,7 +3909,7 @@
                     level: level,
                     pin: '123456',
                     course: 'AI Automation Mastery (90 Days)',
-                    fee: 12500,
+                    fee: 21500,
                     paid: 0,
                     remuneration: 'Pending Approval',
                     ebook: 'Locked',
@@ -4301,7 +4301,7 @@
                         (currentUser.email && (s.email || '').toLowerCase() === currentUser.email.toLowerCase()) ||
                         (currentUser.mobile && s.mobile === currentUser.mobile)
                     );
-                    const dueAmt = stu ? Math.max(0, (Number(stu.fee) || 12500) - (Number(stu.paid) || 0)) : 0;
+                    const dueAmt = stu ? Math.max(0, (Number(stu.fee) || 21500) - (Number(stu.paid) || 0)) : 0;
                     bar.innerHTML = `
                         <span><i class="fa-solid fa-user-check text-emerald-600 mr-1.5"></i> স্বাগতম <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>! AI আপনার প্রোফাইল, কোর্স${dueAmt > 0 ? ` (বকেয়া ৳${dueAmt.toLocaleString('en-IN')})` : ''}, <strong>${mem ? (mem.history || []).length : 0}টি প্রশ্ন</strong> এবং <strong>${activeRems}টি রিমাইন্ডার</strong> মনে রেখেছে।</span>
                         <button type="button" onclick="setQuickAiQuestion('আমাকে মনে আছে? আমার প্রোফাইল দেখাও')" class="bg-sky-600 text-white px-3 py-1 rounded-lg text-xs font-bold shrink-0">আমার মেমোরি</button>
@@ -4452,8 +4452,8 @@
                     (currentUser.email && (s.email || '').toLowerCase() === currentUser.email.toLowerCase()) ||
                     (currentUser.mobile && s.mobile === currentUser.mobile)
                 );
-                if (stu && (Number(stu.fee) || 12500) > (Number(stu.paid) || 0)) {
-                    const remAmt = (Number(stu.fee) || 12500) - (Number(stu.paid) || 0);
+                if (stu && (Number(stu.fee) || 21500) > (Number(stu.paid) || 0)) {
+                    const remAmt = (Number(stu.fee) || 21500) - (Number(stu.paid) || 0);
                     stuFeeDueMsg = `আপনার কোর্স ফি ৳${remAmt.toLocaleString('en-IN')} বকেয়া রয়েছে (মাসিক সম্মানি ও ফ্রি AI ই-বুক পেতে পূর্ণ পেমেন্ট সম্পন্ন করুন)।`;
                 }
             }
@@ -4524,7 +4524,7 @@
             }
             box.innerHTML = students.map(s => {
                 const mem = memObj['user:' + (s.email || '').toLowerCase()] || memObj['user:' + (s.mobile || '')] || null;
-                const due = Math.max(0, (Number(s.fee) || 12500) - (Number(s.paid) || 0));
+                const due = Math.max(0, (Number(s.fee) || 21500) - (Number(s.paid) || 0));
                 const qCount = mem && Array.isArray(mem.history) ? mem.history.length : 0;
                 const lastTopic = (mem && mem.history && mem.history[0]) ? mem.history[0].q : (s.lastTopic || 'এখনো প্রশ্ন করেননি');
                 return `
@@ -4702,8 +4702,8 @@
                     sourceLabel: 'ড্যাশবোর্ড লাইভ তথ্য',
                     badgeClass: 'bg-sky-100 text-sky-800 border-sky-300',
                     title: 'ড্যাশবোর্ডে চলমান ব্যাচ ও ভর্তি তথ্য',
-                    body: `বর্তমানে পোর্টাল ড্যাশবোর্ডে নিবন্ধিত মোট শিক্ষার্থী ${students.length} জন। সক্রিয় কোর্সসমূহ: ${courses.join(', ')}। সাধারণ ৯০ দিনের AI Automation কোর্স ফি ১২,৫০০ টাকা এবং ব্যাংকারদের স্পেশাল কোর্স ১৫,০০০ টাকা।`,
-                    keywords: 'ব্যাচ শিক্ষার্থী মোট student course কোর্স ফি ১২৫০০ ১৫০০০ টাকা ড্যাশবোর্ড dashboard'
+                    body: `বর্তমানে পোর্টাল ড্যাশবোর্ডে নিবন্ধিত মোট শিক্ষার্থী ${students.length} জন। সক্রিয় কোর্সসমূহ: ${courses.join(', ')}। সাধারণ ৯০ দিনের AI Automation কোর্স ফি ২১,৫০০/- টাকা এবং ব্যাংকারদের স্পেশাল কোর্স ফি ২১,৫০০/- টাকা।`,
+                    keywords: 'ব্যাচ শিক্ষার্থী মোট student course কোর্স ফি ২১৫০০ 21500 টাকা ড্যাশবোর্ড dashboard'
                 });
             }
             materials.forEach(m => {
@@ -4869,7 +4869,7 @@
                         (currentUser.email && (s.email || '').toLowerCase() === currentUser.email.toLowerCase()) ||
                         (currentUser.mobile && s.mobile === currentUser.mobile)
                     );
-                    const dueAmt = stu ? Math.max(0, (Number(stu.fee) || 12500) - (Number(stu.paid) || 0)) : 0;
+                    const dueAmt = stu ? Math.max(0, (Number(stu.fee) || 21500) - (Number(stu.paid) || 0)) : 0;
                     const lastQs = mem && mem.history ? mem.history.slice(0, 5).map(x => `<li>${escapeHtml(x.q)} (${escapeHtml(x.time)})</li>`).join('') : '';
                     outBox.innerHTML = `
                         <h4 class="text-base font-black text-slate-900">হ্যাঁ, আমি আপনাকে মনে রেখেছি: ${escapeHtml(currentUser.name || currentUser.email)}</h4>
@@ -4889,7 +4889,7 @@
 
             if (currentUser && currentUser.role === 'admin' && (normQ.includes('ইউজার') || normQ.includes('user') || normQ.includes('শিক্ষার্থী') || normQ.includes('বকেয়া') || normQ.includes('due'))) {
                 const students = portalDB.students || [];
-                const dues = students.filter(s => (Number(s.fee) || 12500) > (Number(s.paid) || 0));
+                const dues = students.filter(s => (Number(s.fee) || 21500) > (Number(s.paid) || 0));
                 recordAiMemory(rawQuery, 'অ্যাডমিন ইউজার মেমোরি');
                 outBox.className = 'mt-5 rounded-2xl border-2 border-purple-200 bg-purple-50/70 p-5 space-y-2 font-bangla';
                 outBox.innerHTML = `

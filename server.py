@@ -31,8 +31,8 @@ DEFAULT_DB = {
             "mobile": "01700000001",
             "pin": "123456",
             "course": "AI Automation Mastery (90 Days)",
-            "fee": 12500,
-            "paid": 12500,
+            "fee": 21500,
+            "paid": 21500,
             "remuneration": "Active (Eligible)",
             "ebook": "Unlocked",
             "approved": True,
@@ -44,7 +44,7 @@ DEFAULT_DB = {
         {
             "id": "PAY-1001",
             "mobile": "01700000001",
-            "amount": 12500,
+            "amount": 21500,
             "method": "bKash",
             "note": "Full Admission Payment",
             "date": "2026-11-30"
