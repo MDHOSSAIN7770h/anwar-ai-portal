@@ -1604,7 +1604,7 @@
                                     <i class="fa-solid fa-paste text-emerald-600 mr-1"></i> যেকোনো ডিভাইসের রেজিস্ট্রেশন দ্রুত যুক্ত করুন (ইমেইল/মোবাইল বা ANWAR-REG কোড পেস্ট করুন):
                                 </label>
                                 <div class="flex gap-2">
-                                    <input type="text" id="quickImportInput" placeholder="যেমন: nowfihasan@yahoo.com 0729069610 অথবা ANWAR-REG|..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                                    <input type="text" id="quickImportInput" placeholder="যেমন: nowfihasan@yahoo.com 01729069610 অথবা ANWAR-REG|..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
                                     <button type="button" onclick="quickImportStudentFromText()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">যুক্ত করুন</button>
                                 </div>
                             </div>
@@ -2120,7 +2120,7 @@
                     id: "STU-1004",
                     name: "nowfihasan",
                     email: "nowfihasan@yahoo.com",
-                    mobile: "0729069610",
+                    mobile: "01729069610",
                     pin: "123456",
                     course: "AI Automation Mastery (90 Days)",
                     fee: 12500,
@@ -3051,7 +3051,7 @@
                 mobile = mb ? mb[0].replace(/[^\d+]/g, '') : '';
             }
             if (!email && !mobile) {
-                alert('সঠিক ইমেইল বা মোবাইল নম্বর পাওয়া যায়নি। উদাহরণ: nowfihasan@yahoo.com 0729069610');
+                alert('সঠিক ইমেইল বা মোবাইল নম্বর পাওয়া যায়নি। উদাহরণ: nowfihasan@yahoo.com 01729069610');
                 return;
             }
             const dup = (portalDB.students || []).find(s =>
