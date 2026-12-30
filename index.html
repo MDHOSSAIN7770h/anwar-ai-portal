@@ -1669,6 +1669,8 @@
                                     <input type="url" id="cloudSyncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 min-w-[180px] px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
                                     <button type="button" onclick="saveAndSyncCloudUrl()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">সেভ ও সিঙ্ক</button>
                                     <button type="button" onclick="activateDirectAdminEmail()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 transition">📧 Test Email (mrahaman27@gmail.com)</button>
+                                    <button type="button" onclick="copyGoogleAppsScriptCode()" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 transition">📋 Copy Script Code</button>
+                                    <a href="https://docs.google.com/spreadsheets/d/1cBkqMdVvyGnaVFkYviXEfOpaigavJ9Mjdwx84ho2ovE/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 inline-flex items-center transition">🔗 Open Google Sheet</a>
                                 </div>
                             </div>
                         </div>
@@ -3813,6 +3815,19 @@
                     }
                 }
             } catch (e) {}
+        }
+
+        async function copyGoogleAppsScriptCode() {
+            if (!requireAdminAccess()) return;
+            try {
+                const res = await fetch('./google_apps_script.js?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const codeText = await res.text();
+                await navigator.clipboard.writeText(codeText);
+                alert('✅ পুরো Google Apps Script কোড কপি হয়েছে!\n\nএখন "Open Google Sheet" বাটনে ক্লিক করে Extensions > Apps Script-এ পেস্ট করুন ও Deploy করুন।');
+            } catch (e) {
+                window.open('./google_apps_script.js', '_blank', 'noopener,noreferrer');
+            }
         }
 
         async function activateDirectAdminEmail() {
