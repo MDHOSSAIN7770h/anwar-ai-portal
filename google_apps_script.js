@@ -249,7 +249,7 @@ function doPost(e) {
         ]);
       }
 
-      // Send HTML Email with Direct Login Panel + Payment Button to User + Copy to mrahaman27@gmail.com
+      // Send HTML Email with Direct Login Panel + Payment Button to User AND Separate Copy to mrahaman27@gmail.com
       if (payload.sendEmail !== false && email) {
         const directLoginUrl = payload.directLoginUrl || ("https://mdhossain7770h.github.io/anwar-ai-portal/?auto_login=1&email=" + encodeURIComponent(email) + "&mobile=" + encodeURIComponent(mobile) + "&level=" + encodeURIComponent(st.level || ""));
         const paymentUrl = payload.paymentUrl || "https://sites.google.com/view/massbd-payment/payment?authuser=1";
@@ -267,10 +267,13 @@ function doPost(e) {
                 '<p style="margin:4px 0;font-size:14px;"><strong>Email / Login ID:</strong> ' + email + '</p>' +
                 '<p style="margin:4px 0;font-size:14px;"><strong>Mobile No:</strong> ' + mobile + '</p>' +
                 '<p style="margin:4px 0;font-size:14px;"><strong>Selected Level:</strong> ' + (st.level || "Member") + '</p>' +
-                '<p style="margin:12px 0 0;"><a href="' + directLoginUrl + '" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px;font-size:14px;">Open Login Panel &amp; Login Now</a></p>' +
+                '<p style="margin:14px 0 0;"><a href="' + directLoginUrl + '" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:8px;font-size:14px;">LOGIN NOW (Open Login Panel)</a></p>' +
               '</div>' +
               '<div style="margin:18px 0;text-align:center;">' +
-                '<a href="' + paymentUrl + '" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:8px;font-size:15px;">PAYMENT — Pay Fees to Start Class</a>' +
+                '<a href="' + paymentUrl + '" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:8px;font-size:15px;">PAYMENT (Pay Fees to Start Class)</a>' +
+              '</div>' +
+              '<div style="background:#fdf2f8;border:1px solid #f9a8d4;border-radius:8px;padding:10px 14px;font-size:12px;color:#831843;margin-bottom:12px;">' +
+                '<strong>bKash:</strong> +8801758871568 | <strong>Nagad:</strong> +8801854550184 | <strong>Bank A/C WhatsApp:</strong> +8801758871568' +
               '</div>' +
               '<p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;">Support WhatsApp: +8801955375501 | Admin Copy: ' + adminCopy + '</p>' +
             '</div>' +
@@ -278,11 +281,17 @@ function doPost(e) {
         try {
           MailApp.sendEmail({
             to: email,
-            cc: adminCopy,
             subject: "ANWAR AI PORTAL - You can Login now & Payment Details (" + email + ")",
             htmlBody: htmlBody
           });
-        } catch (mailErr) {}
+        } catch (mailErr1) {}
+        try {
+          MailApp.sendEmail({
+            to: adminCopy,
+            subject: "New User Registered - ANWAR AI PORTAL: " + email + " (" + mobile + ")",
+            htmlBody: '<p style="font-family:Arial,sans-serif;font-weight:bold;color:#0f172a;">Admin Copy — New User Registration Received:</p>' + htmlBody
+          });
+        } catch (mailErr2) {}
       }
 
       return createJsonResponse({ success: true, created: true });
