@@ -89,7 +89,7 @@ function setupSheets() {
   if (!portalSheet) {
     portalSheet = ss.insertSheet(SHEET_PORTAL);
   }
-  const portalHeaders = ["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed"];
+  const portalHeaders = ["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed", "RenewedAt", "ValidityDays", "ExpiresAt"];
   if (portalSheet.getLastRow() === 0) {
     portalSheet.appendRow(portalHeaders);
     formatHeaderRow(portalSheet, "#0F172A", "#FFFFFF");
@@ -136,7 +136,7 @@ function doGet(e) {
       let portalSheet = ss.getSheetByName(SHEET_PORTAL);
       if (!portalSheet) {
         portalSheet = ss.insertSheet(SHEET_PORTAL);
-        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed"]);
+        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed", "RenewedAt", "ValidityDays", "ExpiresAt"]);
       }
       const rows = portalSheet.getDataRange().getValues();
       const students = [];
@@ -157,7 +157,10 @@ function doGet(e) {
           date: String(r[10] || ""),
           remuneration: String(r[11] || "Pending Approval"),
           ebook: String(r[12] || "Locked"),
-          videoClassAllowed: String(r[13]).toLowerCase() === "true"
+          videoClassAllowed: String(r[13]).toLowerCase() === "true",
+          renewedAt: String(r[14] || "").trim().slice(0, 10),
+          validityDays: Number(r[15] || 365),
+          expiresAt: String(r[16] || "").trim().slice(0, 10)
         });
       }
       return createJsonResponse({ success: true, students: students.reverse() });
@@ -217,7 +220,7 @@ function doPost(e) {
       let portalSheet = ss.getSheetByName(SHEET_PORTAL);
       if (!portalSheet) {
         portalSheet = ss.insertSheet(SHEET_PORTAL);
-        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed"]);
+        portalSheet.appendRow(["ID", "Name", "Email", "Mobile", "Level", "Course", "Fee", "Paid", "Approved", "ApprovalStatus", "Date", "Remuneration", "Ebook", "VideoClassAllowed", "RenewedAt", "ValidityDays", "ExpiresAt"]);
       }
       const st = payload.student || payload;
       const email = String(st.email || "").replace(/\s+/g, "").toLowerCase();
@@ -226,11 +229,12 @@ function doPost(e) {
       let updatedRow = false;
       for (let i = 1; i < rows.length; i++) {
         if ((email && String(rows[i][2] || "").toLowerCase() === email) || (mobile && String(rows[i][3] || "").trim() === mobile)) {
-          portalSheet.getRange(i + 1, 2, 1, 13).setValues([[
+          portalSheet.getRange(i + 1, 2, 1, 16).setValues([[
             st.name || rows[i][1], email || rows[i][2], mobile || rows[i][3], st.level || rows[i][4],
             st.course || rows[i][5], Number(st.fee ?? rows[i][6]), Number(st.paid ?? rows[i][7]),
             Boolean(st.approved), st.approvalStatus || rows[i][9], st.date || rows[i][10],
-            st.remuneration || rows[i][11], st.ebook || rows[i][12], st.videoClassAllowed === true
+            st.remuneration || rows[i][11], st.ebook || rows[i][12], st.videoClassAllowed === true,
+            st.renewedAt || rows[i][14] || "", Number(st.validityDays || rows[i][15] || 365), st.expiresAt || rows[i][16] || ""
           ]]);
           updatedRow = true;
           break;
@@ -251,7 +255,10 @@ function doPost(e) {
           st.date || getFormattedTimestamp().slice(0, 10),
           st.remuneration || "Pending Approval",
           st.ebook || "Locked",
-          st.videoClassAllowed === true
+          st.videoClassAllowed === true,
+          st.renewedAt || "",
+          Number(st.validityDays || 365),
+          st.expiresAt || ""
         ]);
       }
 

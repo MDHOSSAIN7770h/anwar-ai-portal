@@ -1485,7 +1485,10 @@
                             <i class="fa-solid fa-id-badge text-sky-600"></i>
                             <span id="stuCardName">শিক্ষার্থী প্রোফাইল</span>
                         </h3>
-                        <span id="stuCardCourse" class="text-xs bg-sky-100 text-sky-800 px-3 py-1 rounded-full font-bold"></span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="stuCardValidity" class="text-xs bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full font-bold"></span>
+                            <span id="stuCardCourse" class="text-xs bg-sky-100 text-sky-800 px-3 py-1 rounded-full font-bold"></span>
+                        </div>
                     </div>
                     <!-- Fee Payment & Class Start Banner -->
                     <div id="stuFeeNoticeBanner" class="hidden rounded-xl border-2 border-amber-400 bg-amber-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1519,11 +1522,11 @@
                             <i class="fa-solid fa-compass text-sky-600"></i> আপনার আনলক করা সকল পেজ ও টুলস:
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="switchTab('video')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                                <i class="fa-solid fa-circle-play"></i> VIDEO LECTURE (01 &amp; 02)
+                            <button id="stuQuickVideoBtn" type="button" onclick="switchTab('video')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-lock"></i> VIDEO LECTURE (01 &amp; 02)
                             </button>
-                            <button type="button" onclick="switchTab('others-video')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                                <i class="fa-solid fa-folder-open"></i> OTHERS VIDEO (03+)
+                            <button id="stuQuickOthersVideoBtn" type="button" onclick="switchTab('others-video')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-lock"></i> OTHERS VIDEO (03+)
                             </button>
                             <a href="https://mdhossain7770h.github.io/anwar-bankers-tools/" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-rocket"></i> BANKERS TOOLS
@@ -1678,9 +1681,17 @@
 
                     <!-- Saved Students Table -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
-                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-users text-emerald-600"></i> নিবন্ধিত শিক্ষার্থী তালিকা (External Disk Database)
-                        </h4>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-users text-emerald-600"></i> নিবন্ধিত শিক্ষার্থী তালিকা (External Disk Database)
+                            </h4>
+                            <div class="flex flex-wrap items-center gap-2 font-bangla">
+                                <span id="adminExpiredCountBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">মেয়াদোত্তীর্ণ: 0 জন</span>
+                                <button type="button" onclick="renewAllUsers365()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow-sm transition">
+                                    <i class="fa-solid fa-rotate"></i> Renew All Users (365 Days)
+                                </button>
+                            </div>
+                        </div>
                         <table class="w-full text-left text-xs sm:text-sm border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
@@ -2094,7 +2105,12 @@
                 if (!k) return;
                 if (idxMap.has(k)) {
                     const i = idxMap.get(k);
-                    out[i] = { ...out[i], ...rem };
+                    const mergedObj = { ...out[i], ...rem };
+                    mergedObj.renewedAt = rem.renewedAt || out[i].renewedAt || '';
+                    mergedObj.expiresAt = rem.expiresAt || out[i].expiresAt || '';
+                    mergedObj.validityDays = Number(rem.validityDays || out[i].validityDays || 365);
+                    if (out[i].expiredCancelled && !rem.renewedAt) mergedObj.expiredCancelled = true;
+                    out[i] = mergedObj;
                 } else {
                     idxMap.set(k, out.length);
                     out.push({ ...rem });
@@ -2540,6 +2556,7 @@
         }
 
         function applyPortalDataToUI() {
+            enforce365DayExpiryAllUsers();
             // Update Notice if customized (without overwriting if user is typing in textarea)
             if (portalDB.notice) {
                 const topM = document.getElementById('topMarqueeText');
@@ -2581,17 +2598,178 @@
             checkDueReminders();
         }
 
+        const DEFAULT_VALIDITY_DAYS = 365;
+
+        function computeExpiryDateStr(startDateStr, days = DEFAULT_VALIDITY_DAYS) {
+            const clean = String(startDateStr || '').trim().slice(0, 10);
+            const ms = clean ? Date.parse(clean + 'T00:00:00Z') : NaN;
+            if (isNaN(ms)) return '';
+            return new Date(ms + (Number(days || DEFAULT_VALIDITY_DAYS) * 86400000)).toISOString().slice(0, 10);
+        }
+
+        function getStudentSubscriptionStatus(s) {
+            const validityDays = Number((s && s.validityDays) || DEFAULT_VALIDITY_DAYS) || DEFAULT_VALIDITY_DAYS;
+            const startDate = String((s && (s.renewedAt || s.date)) || '').trim().slice(0, 10);
+            const startMs = startDate ? Date.parse(startDate + 'T00:00:00Z') : NaN;
+            const now = new Date();
+            const todayUtcMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+            if (isNaN(startMs)) {
+                return {
+                    startDate: startDate || getTodayDateString(),
+                    expiresDate: '',
+                    daysUsed: 0,
+                    daysRemaining: validityDays,
+                    validityDays,
+                    isExpired: Boolean(s && s.expiredCancelled)
+                };
+            }
+            const daysUsed = Math.max(0, Math.floor((todayUtcMs - startMs) / 86400000));
+            const daysRemaining = Math.max(0, validityDays - daysUsed);
+            const expiresDate = computeExpiryDateStr(startDate, validityDays);
+            const isExpired = daysUsed >= validityDays || (Boolean(s && s.expiredCancelled) && !s.renewedAt);
+            return {
+                startDate,
+                expiresDate,
+                daysUsed,
+                daysRemaining,
+                validityDays,
+                isExpired
+            };
+        }
+
+        function enforce365DayExpiryAllUsers() {
+            const students = Array.isArray(portalDB.students) ? portalDB.students : [];
+            let expiredCount = 0;
+            students.forEach(s => {
+                if (!s || typeof s !== 'object') return;
+                const sub = getStudentSubscriptionStatus(s);
+                s.validityDays = sub.validityDays;
+                if (sub.expiresDate) s.expiresAt = sub.expiresDate;
+                if (sub.isExpired) {
+                    expiredCount++;
+                    s.approved = false;
+                    s.videoClassAllowed = false;
+                    s.expiredCancelled = true;
+                    s.approvalStatus = 'Cancelled (365 Days Expired)';
+                    s.remuneration = 'Expired - Renew Required';
+                    s.ebook = 'Locked (Expired)';
+                }
+            });
+            const expBadge = document.getElementById('adminExpiredCountBadge');
+            if (expBadge) {
+                expBadge.textContent = `মেয়াদোত্তীর্ণ: ${expiredCount} জন`;
+                expBadge.className = expiredCount > 0
+                    ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300'
+                    : 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300';
+            }
+            return expiredCount;
+        }
+
+        function buildExpiredRenewHtmlMessage(stu, sub) {
+            const emailLbl = escapeHtml((stu && (stu.email || stu.mobile)) || 'User');
+            const daysUsed = sub ? sub.daysUsed : DEFAULT_VALIDITY_DAYS;
+            const validityDays = sub ? sub.validityDays : DEFAULT_VALIDITY_DAYS;
+            const expDate = (sub && sub.expiresDate) ? sub.expiresDate : '-';
+            return `
+                <div class="space-y-2 text-rose-900 font-bangla">
+                    <div class="font-black text-xs sm:text-sm">⛔ আপনার ${validityDays} দিনের রেজিস্ট্রেশন মেয়াদ শেষ হওয়ায় অ্যাকাউন্ট বাতিল (Cancelled) করা হয়েছে!</div>
+                    <p class="text-[11px]">ইউজার: <strong>${emailLbl}</strong> • অতিক্রান্ত দিন: <strong>${daysUsed}/${validityDays} দিন</strong> (মেয়াদ শেষ: ${escapeHtml(expDate)})</p>
+                    <p class="text-[11px] font-bold">আপনার রেজিস্ট্রেশন পুনরায় চালু করতে অনুগ্রহ করে <strong>RENEW</strong> করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন (WhatsApp: +8801955375501 | bKash: +8801758871568)।</p>
+                    <div class="pt-1 flex flex-wrap gap-2">
+                        <a href="${PAYMENT_PORTAL_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] px-3 py-1.5 rounded-lg shadow">
+                            <i class="fa-solid fa-rotate"></i> RENEW / PAYMENT NOW
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showExpiredRenewBannerInLoginModal(stu, sub) {
+            const errorEl = document.getElementById('loginError');
+            const errorTxt = document.getElementById('loginErrorText');
+            if (errorEl && errorTxt) {
+                errorTxt.innerHTML = buildExpiredRenewHtmlMessage(stu, sub);
+                errorEl.classList.remove('hidden');
+            }
+            const loginIn = document.getElementById('loginIdentity');
+            if (loginIn && stu && (stu.email || stu.mobile)) {
+                loginIn.value = stu.email || stu.mobile;
+            }
+        }
+
         function isStudentApproved(s) {
             if (!s || typeof s !== 'object') return false;
+            if (getStudentSubscriptionStatus(s).isExpired) return false;
             if (s.approved === false) return false;
             const st = String(s.approvalStatus || '').trim().toLowerCase();
-            if (st === 'pending' || st === 'suspended' || st === 'rejected' || st === 'blocked') return false;
-            return s.approved === true && (st === '' || st === 'approved');
+            if (st === 'pending' || st === 'suspended' || st === 'rejected' || st === 'blocked' || st.includes('cancelled') || st.includes('expired')) return false;
+            return s.approved === true && (st === '' || st.startsWith('approved'));
         }
 
         function isVideoClassPermitted(s) {
             if (!s || typeof s !== 'object') return false;
+            if (getStudentSubscriptionStatus(s).isExpired) return false;
             return s.videoClassAllowed === true;
+        }
+
+        function renewStudent365(idx) {
+            if (!requireAdminAccess()) return;
+            const s = portalDB.students[idx];
+            if (!s) return;
+            const today = getTodayDateString();
+            s.renewedAt = today;
+            s.validityDays = DEFAULT_VALIDITY_DAYS;
+            s.expiresAt = computeExpiryDateStr(today, DEFAULT_VALIDITY_DAYS);
+            s.expiredCancelled = false;
+            s.approved = true;
+            s.approvalStatus = 'Approved (Renewed 365 Days)';
+            s.approvedBy = 'SUPER ADMIN';
+            s.approvedAt = new Date().toISOString();
+            if (!s.remuneration || String(s.remuneration).toLowerCase().includes('expired')) {
+                s.remuneration = (Number(s.paid || 0) >= Number(s.fee || 21500)) ? 'Active (Eligible)' : 'Pending Verification';
+            }
+            if (!s.ebook || String(s.ebook).toLowerCase().includes('expired')) {
+                s.ebook = (Number(s.paid || 0) >= Number(s.fee || 21500) || Number(s.fee) === 0) ? 'Unlocked' : 'Locked';
+            }
+            savePortalDB();
+            pushRegistrationToCloud(s);
+            showLiveSyncToast(`🔄 ${s.email || s.name}-এর মেয়াদ নতুন ৩৬৫ দিনের জন্য রিনিউ করা হয়েছে! (${s.expiresAt} পর্যন্ত)`);
+        }
+
+        async function renewAllUsers365() {
+            if (!requireAdminAccess()) return;
+            const students = Array.isArray(portalDB.students) ? portalDB.students : [];
+            if (students.length === 0) {
+                alert('তালিকায় কোনো ইউজার নেই।');
+                return;
+            }
+            if (!confirm(`আপনি কি সকল ${students.length} জন ইউজারের মেয়াদ আজ থেকে নতুন ৩৬৫ দিনের জন্য রিনিউ (Renew All) করতে চান?`)) {
+                return;
+            }
+            const today = getTodayDateString();
+            const nextExp = computeExpiryDateStr(today, DEFAULT_VALIDITY_DAYS);
+            students.forEach(s => {
+                if (!s || typeof s !== 'object') return;
+                s.renewedAt = today;
+                s.validityDays = DEFAULT_VALIDITY_DAYS;
+                s.expiresAt = nextExp;
+                s.expiredCancelled = false;
+                s.approved = true;
+                s.approvalStatus = 'Approved (Renewed 365 Days)';
+                s.approvedBy = 'SUPER ADMIN';
+                s.approvedAt = new Date().toISOString();
+                if (!s.remuneration || String(s.remuneration).toLowerCase().includes('expired')) {
+                    s.remuneration = (Number(s.paid || 0) >= Number(s.fee || 21500)) ? 'Active (Eligible)' : 'Pending Verification';
+                }
+                if (!s.ebook || String(s.ebook).toLowerCase().includes('expired')) {
+                    s.ebook = (Number(s.paid || 0) >= Number(s.fee || 21500) || Number(s.fee) === 0) ? 'Unlocked' : 'Locked';
+                }
+            });
+            await savePortalDB();
+            for (const s of students) {
+                await pushRegistrationToCloud(s);
+            }
+            showLiveSyncToast(`✅ সকল ${students.length} জন ইউজারকে নতুন ৩৬৫ দিনের জন্য রিনিউ করা হয়েছে! (মেয়াদ: ${nextExp})`);
         }
 
         function toggleVideoClassPermission(idx) {
@@ -2687,14 +2865,20 @@
             tbody.innerHTML = students.map((s, idx) => {
                 const ok = isStudentApproved(s);
                 const vidOk = isVideoClassPermitted(s);
+                const sub = getStudentSubscriptionStatus(s);
                 return `
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50 ${sub.isExpired ? 'bg-rose-50/70' : ''}">
                     <td class="p-2.5 font-bold text-slate-900">${escapeHtml(s.name)}</td>
                     <td class="p-2.5 text-sky-700 font-medium">${escapeHtml(s.email || '-')}</td>
                     <td class="p-2.5 text-slate-700">${escapeHtml(s.mobile)}</td>
                     <td class="p-2.5 text-slate-700">
                         ${escapeHtml(s.course)}
                         ${s.level ? `<span class="block mt-0.5 text-[10px] font-extrabold text-indigo-700">Level: ${escapeHtml(s.level)}</span>` : ''}
+                        <span class="block mt-0.5 text-[10px] font-extrabold ${sub.isExpired ? 'text-rose-700' : 'text-emerald-700'}">
+                            ${sub.isExpired
+                                ? `❌ Cancelled (${sub.daysUsed}/${sub.validityDays} দিন পূর্ণ — Renew দিন)`
+                                : `📅 Day ${sub.daysUsed}/${sub.validityDays} (বাকি ${sub.daysRemaining} দিন • শেষ: ${sub.expiresDate || '-'})`}
+                        </span>
                     </td>
                     <td class="p-2.5 font-bold text-emerald-700">
                         ৳ ${Number(s.paid || 0).toLocaleString('en-IN')}
@@ -2703,8 +2887,8 @@
                             : (Number(s.fee) === 0 ? '<span class="block text-[10px] font-bold text-sky-600">Free Access</span>' : '')}
                     </td>
                     <td class="p-2.5 space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800'}">
-                            ${ok ? '✅ Approved' : '⏳ Pending Approval'}
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${sub.isExpired ? 'bg-rose-200 text-rose-900' : (ok ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800')}">
+                            ${sub.isExpired ? '⛔ 365d Expired' : (ok ? '✅ Approved' : '⏳ Pending Approval')}
                         </span>
                         <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${vidOk ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-700'}">
                             ${vidOk ? '🎥 Video Permitted' : '🔒 Video Locked'}
@@ -2714,6 +2898,7 @@
                         </span>
                     </td>
                     <td class="p-2.5 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="renewStudent365(${idx})" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2 py-1 rounded" title="এই ইউজারের মেয়াদ ৩৬৫ দিন রিনিউ করুন">🔄 রিনিউ (365d)</button>
                         <button onclick="toggleVideoClassPermission(${idx})" class="${vidOk ? 'bg-purple-700 hover:bg-purple-800' : 'bg-slate-800 hover:bg-slate-900'} text-white text-[11px] font-bold px-2 py-1 rounded" title="Video Class Permission দিন বা লক করুন">${vidOk ? '🔒 লক ভিডিও' : '🎥 ভিডিও পারমিশন'}</button>
                         <button onclick="toggleApprovalStatus(${idx})" class="${ok ? 'bg-slate-600 hover:bg-slate-700' : 'bg-sky-600 hover:bg-sky-700'} text-white text-[11px] font-bold px-2 py-1 rounded">${ok ? 'স্থগিত' : 'অনুমোদন'}</button>
                         <button onclick="toggleRemuneration(${idx})" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold px-2 py-1 rounded">সম্মানি</button>
@@ -2787,6 +2972,10 @@
             });
             if (!matched) {
                 return { allowed: false, reason: 'not_registered' };
+            }
+            const sub = getStudentSubscriptionStatus(matched);
+            if (sub.isExpired) {
+                return { allowed: false, reason: 'expired', sub };
             }
             if (!isVideoClassPermitted(matched)) {
                 return { allowed: false, reason: 'video_permission_required' };
@@ -2888,6 +3077,10 @@
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-emerald-950/70 border-emerald-400/60 text-emerald-200 font-bangla';
                 noticeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> অ্যাডমিন ভেরিফাইড ও অনুমোদিত অ্যাক্সেস চালু আছে — বাটনে ক্লিক করলে ভিডিও ওপেন হবে (লিংক গোপন রাখা হয়েছে)।';
                 if (loginCtaBtn) loginCtaBtn.classList.add('hidden');
+            } else if (access.reason === 'expired') {
+                noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-rose-950/80 border-rose-400/70 text-rose-100 font-bangla';
+                noticeEl.innerHTML = `<i class="fa-solid fa-ban text-rose-400 mr-1"></i> আপনার ৩৬৫ দিনের রেজিস্ট্রেশন মেয়াদ শেষ হওয়ায় অ্যাকাউন্ট বাতিল হয়েছে! পুনরায় অ্যাক্সেস পেতে অনুগ্রহ করে Renew করুন (${PAYMENT_PORTAL_URL})।`;
+                if (loginCtaBtn) loginCtaBtn.classList.remove('hidden');
             } else if (access.reason === 'video_permission_required' || access.reason === 'pending_approval' || access.reason === 'not_registered') {
                 noticeEl.className = 'max-w-2xl mx-auto mb-4 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border bg-amber-950/70 border-amber-400/60 text-amber-200 font-bangla';
                 noticeEl.innerHTML = '<i class="fa-solid fa-lock text-amber-400 mr-1"></i> এই ভিডিও ক্লাস পেজটি সকল ইউজারের জন্য লক করা আছে! শুধুমাত্র অ্যাডমিন যাকে অনুমতি (Video Class Permission) দেবেন কেবল তিনিই প্রবেশ করতে পারবেন (WhatsApp: +8801955375501)।';
@@ -2943,7 +3136,9 @@
 
                 const msg = access.reason === 'not_logged_in'
                     ? 'আপনি এখনো লগইন করেননি। ভিডিও লেকচার ও OTHERS VIDEO দেখতে প্রথমে লগইন করুন (অ্যাডমিন কর্তৃক ভেরিফাইড অ্যাকাউন্ট বাধ্যতামূলক)।'
-                    : 'আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি অথবা স্থগিত রয়েছে। অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত আপনি কোনো ভিডিও দেখতে বা চালাতে পারবেন না। যোগাযোগ: +8801955375501';
+                    : (access.reason === 'expired'
+                        ? 'আপনার ৩৬৫ দিনের রেজিস্ট্রেশন মেয়াদ শেষ হয়ে যাওয়ায় রেজিস্ট্রেশন বাতিল (Cancelled) হয়েছে। পুনরায় চালু করতে অনুগ্রহ করে RENEW করুন। যোগাযোগ: +8801955375501'
+                        : 'আপনার অ্যাকাউন্টটি এখনো অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি অথবা স্থগিত রয়েছে। অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত আপনি কোনো ভিডিও দেখতে বা চালাতে পারবেন না। যোগাযোগ: +8801955375501');
                 if (lockedDesc) lockedDesc.textContent = msg;
                 if (othersLockedDesc) othersLockedDesc.textContent = msg;
             } else {
@@ -3768,6 +3963,8 @@
         function loginRegisteredUserNow(email, mobile, level) {
             const cleanEmail = String(email || '').replace(/\s+/g, '').toLowerCase();
             if (!cleanEmail) return;
+            enforce365DayExpiryAllUsers();
+            const today = getTodayDateString();
             let stu = (portalDB.students || []).find(s => (s.email || '').trim().toLowerCase() === cleanEmail);
             if (!stu) {
                 stu = {
@@ -3783,17 +3980,32 @@
                     remuneration: 'Pending Approval',
                     ebook: 'Locked',
                     approved: false,
+                    videoClassAllowed: false,
                     approvalStatus: 'Registered (Fee Pending)',
-                    date: new Date().toISOString().slice(0, 10)
+                    date: today,
+                    renewedAt: '',
+                    validityDays: DEFAULT_VALIDITY_DAYS,
+                    expiresAt: computeExpiryDateStr(today, DEFAULT_VALIDITY_DAYS)
                 };
                 portalDB.students.unshift(stu);
                 savePortalDB();
+            }
+            const sub = getStudentSubscriptionStatus(stu);
+            if (sub.isExpired) {
+                currentUser = null;
+                clearAuthSession();
+                updateUIForAuth();
+                openLoginModal();
+                showExpiredRenewBannerInLoginModal(stu, sub);
+                return;
             }
             currentUser = {
                 email: stu.email || cleanEmail,
                 mobile: stu.mobile || mobile || '',
                 role: 'student',
-                name: stu.name || cleanEmail.split('@')[0]
+                name: stu.name || cleanEmail.split('@')[0],
+                regDate: sub.startDate,
+                expiresAt: sub.expiresDate
             };
             onLoginSuccess(true);
             showLiveSyncToast('You can Login now and To Start Class pls Pay the Fees.');
@@ -3916,7 +4128,8 @@
                 return;
             }
 
-            // 2. Regular User Login (Email or Registered Mobile - Requires Admin Approval)
+            // 2. Regular User Login (Email or Registered Mobile - Checks 365-Day Expiry + Keeps Video/Admin Locked)
+            enforce365DayExpiryAllUsers();
             const matched = (portalDB.students || []).find(s => {
                 const sEmail = (s.email || '').trim().toLowerCase();
                 const sMob = normalizeBdMobile(s.mobile || '');
@@ -3924,11 +4137,20 @@
             });
 
             if (matched) {
+                const sub = getStudentSubscriptionStatus(matched);
+                if (sub.isExpired) {
+                    currentUser = null;
+                    clearAuthSession();
+                    showExpiredRenewBannerInLoginModal(matched, sub);
+                    return;
+                }
                 currentUser = {
                     email: matched.email || '',
                     mobile: matched.mobile || '',
                     role: 'student',
-                    name: matched.name || (matched.email ? matched.email.split('@')[0] : matched.mobile)
+                    name: matched.name || (matched.email ? matched.email.split('@')[0] : matched.mobile),
+                    regDate: sub.startDate,
+                    expiresAt: sub.expiresDate
                 };
                 onLoginSuccess(remember);
                 if (!isStudentApproved(matched)) {
@@ -3963,9 +4185,14 @@
             }
 
             let existing = (portalDB.students || []).find(s => (s.email || '').trim().toLowerCase() === email);
+            const todayStr = getTodayDateString();
             if (existing) {
                 existing.mobile = mobile;
                 existing.level = level;
+                existing.videoClassAllowed = false;
+                if (!existing.date) existing.date = todayStr;
+                existing.validityDays = Number(existing.validityDays || DEFAULT_VALIDITY_DAYS);
+                existing.expiresAt = computeExpiryDateStr(existing.renewedAt || existing.date, existing.validityDays);
             } else {
                 existing = {
                     id: 'STU-' + Date.now(),
@@ -3980,8 +4207,13 @@
                     remuneration: 'Pending Approval',
                     ebook: 'Locked',
                     approved: false,
+                    videoClassAllowed: false,
                     approvalStatus: 'Registered (Fee Pending)',
-                    date: new Date().toISOString().slice(0, 10)
+                    date: todayStr,
+                    renewedAt: '',
+                    validityDays: DEFAULT_VALIDITY_DAYS,
+                    expiresAt: computeExpiryDateStr(todayStr, DEFAULT_VALIDITY_DAYS),
+                    expiredCancelled: false
                 };
                 portalDB.students.unshift(existing);
 
@@ -4098,10 +4330,26 @@
                         (userEmail && String(s.email || '').trim().toLowerCase() === userEmail) ||
                         (userMob.length >= 10 && normalizeBdMobile(s.mobile || '') === userMob)
                     );
+                    const subStatus = stuObj ? getStudentSubscriptionStatus(stuObj) : null;
+                    if (subStatus && subStatus.isExpired) {
+                        enforce365DayExpiryAllUsers();
+                        currentUser = null;
+                        clearAuthSession();
+                        loginModalDismissed = false;
+                        authHeader.classList.add('hidden');
+                        loginBtn.classList.remove('hidden');
+                        adminPanelArea.classList.add('hidden');
+                        if (studentCard) studentCard.classList.add('hidden');
+                        enforceSiteLoginGate();
+                        openLoginModal();
+                        showExpiredRenewBannerInLoginModal(stuObj, subStatus);
+                        return;
+                    }
                     const verifiedApproved = stuObj && isStudentApproved(stuObj);
+                    const videoUnlocked = verifiedApproved && isVideoClassPermitted(stuObj);
 
                     userBadge.textContent = (verifiedApproved ? '🎓 ' : '⏳ ') + currentUser.name;
-                    roleIndicator.textContent = verifiedApproved ? 'নিবন্ধিত ও অনুমোদিত ব্যবহারকারী' : 'অ্যাডমিন অনুমোদন অপেক্ষমাণ (ভিডিও লক করা)';
+                    roleIndicator.textContent = verifiedApproved ? 'নিবন্ধিত ও অনুমোদিত ব্যবহারকারী' : 'অ্যাডমিন অনুমোদন অপেক্ষমাণ (ভিডিও ও অ্যাডমিন লক করা)';
                     roleIndicator.className = verifiedApproved
                         ? 'bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-emerald-500/40'
                         : 'bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full font-bold border border-amber-500/40';
@@ -4110,6 +4358,14 @@
                     if (studentCard) {
                         studentCard.classList.remove('hidden');
                         document.getElementById('stuCardName').textContent = stuObj ? stuObj.name : currentUser.name;
+                        const valEl = document.getElementById('stuCardValidity');
+                        if (valEl) {
+                            const curSub = subStatus || { daysUsed: 0, daysRemaining: DEFAULT_VALIDITY_DAYS, validityDays: DEFAULT_VALIDITY_DAYS, expiresDate: computeExpiryDateStr(getTodayDateString(), DEFAULT_VALIDITY_DAYS) };
+                            valEl.textContent = `📅 Day ${curSub.daysUsed}/${curSub.validityDays} • বাকি ${curSub.daysRemaining} দিন (মেয়াদ: ${curSub.expiresDate || '-'})`;
+                            valEl.className = curSub.daysRemaining <= 30
+                                ? 'text-xs bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full font-bold'
+                                : 'text-xs bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full font-bold';
+                        }
                         document.getElementById('stuCardCourse').textContent = (stuObj ? stuObj.course : 'AI Automation Mastery') + (stuObj && stuObj.level ? ` (${stuObj.level})` : '');
                         document.getElementById('stuCardPaid').textContent = (stuObj && Number(stuObj.fee) === 0)
                             ? 'ফ্রি অ্যাক্সেস (Free)'
@@ -4117,9 +4373,13 @@
                                 ? ('✅ Paid / Clear (৳ ' + Number(stuObj.paid).toLocaleString('en-IN') + ')')
                                 : ('৳ ' + Number(stuObj ? stuObj.paid : 0).toLocaleString('en-IN')));
                         document.getElementById('stuCardRemun').textContent = stuObj ? (stuObj.remuneration || 'Pending') : 'Pending Verification';
-                        document.getElementById('stuCardEbook').textContent = (verifiedApproved && isVideoClassPermitted(stuObj))
+                        document.getElementById('stuCardEbook').textContent = videoUnlocked
                             ? '🎥 Video Class Permitted'
-                            : '🔒 Video Class Locked (Admin Permission Required)';
+                            : '🔒 Video Class & Admin Page Locked';
+                        const qVid = document.getElementById('stuQuickVideoBtn');
+                        const qOth = document.getElementById('stuQuickOthersVideoBtn');
+                        if (qVid) qVid.innerHTML = `${videoUnlocked ? '<i class="fa-solid fa-circle-play"></i>' : '<i class="fa-solid fa-lock"></i>'} VIDEO LECTURE (01 &amp; 02)`;
+                        if (qOth) qOth.innerHTML = `${videoUnlocked ? '<i class="fa-solid fa-folder-open"></i>' : '<i class="fa-solid fa-lock"></i>'} OTHERS VIDEO (03+)`;
                         const feeNoticeBanner = document.getElementById('stuFeeNoticeBanner');
                         if (feeNoticeBanner) {
                             const feePending = !verifiedApproved && (!stuObj || (Number(stuObj.fee) > 0 && Number(stuObj.paid || 0) < Number(stuObj.fee)));
