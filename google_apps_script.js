@@ -286,7 +286,7 @@ function doPost(e) {
                 '<a href="' + paymentUrl + '" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 28px;border-radius:8px;font-size:15px;">PAYMENT (Pay Fees to Start Class)</a>' +
               '</div>' +
               '<div style="background:#fdf2f8;border:1px solid #f9a8d4;border-radius:8px;padding:10px 14px;font-size:12px;color:#831843;margin-bottom:12px;">' +
-                '<strong>bKash:</strong> +8801758871568 | <strong>Nagad:</strong> +8801854550184 | <strong>Bank A/C WhatsApp:</strong> +8801758871568' +
+                '<strong>bKash:</strong> +8801955375501 | <strong>Nagad:</strong> +8801854550184 | <strong>Bank A/C WhatsApp:</strong> +8801758871568' +
               '</div>' +
               '<p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;">Support WhatsApp: +8801955375501 | Admin Copy: ' + adminCopy + '</p>' +
             '</div>' +
