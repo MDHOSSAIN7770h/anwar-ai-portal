@@ -358,26 +358,37 @@
                     </div>
                 </div>
 
-                <!-- CATEGORY BUTTONS -->
-                <button onclick="openProgramPage('students')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white text-[15px] font-bold flex items-center gap-2.5 transition">
-                    <i class="fa-solid fa-user-graduate text-purple-400 text-base"></i>
-                    <span>AI FOR STUDENTS</span>
-                </button>
+                <!-- OTHER AI DROPDOWN ACCORDION -->
+                <div>
+                    <button onclick="toggleAccordion('menu-other-ai')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-purple-950/45 hover:bg-purple-900/55 text-purple-300 border border-purple-700/60 transition group">
+                        <div class="flex items-center gap-2.5 text-[15px] font-bold">
+                            <i class="fa-solid fa-layer-group text-purple-400 text-base"></i>
+                            <span>OTHER AI</span>
+                        </div>
+                        <i id="icon-menu-other-ai" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="menu-other-ai" class="hidden pl-4 pr-1 py-1.5 space-y-1">
+                        <button onclick="openProgramPage('students')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white text-sm font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-user-graduate text-purple-400 text-xs"></i>
+                            <span>AI FOR STUDENTS</span>
+                        </button>
 
-                <button onclick="openProgramPage('doctors')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white text-[15px] font-bold flex items-center justify-between transition">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-doctor text-pink-400 text-base"></i> AI FOR DOCTORS</span>
-                    <span class="text-[10px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-extrabold uppercase">NEW</span>
-                </button>
+                        <button onclick="openProgramPage('doctors')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white text-sm font-bold flex items-center justify-between transition">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-user-doctor text-pink-400 text-xs"></i> AI FOR DOCTORS</span>
+                            <span class="text-[10px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-extrabold uppercase">NEW</span>
+                        </button>
 
-                <button onclick="openProgramPage('tutors')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white text-[15px] font-bold flex items-center justify-between transition">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-chalkboard-user text-emerald-400 text-base"></i> AI FOR TUTORS</span>
-                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-extrabold uppercase">NEW</span>
-                </button>
+                        <button onclick="openProgramPage('tutors')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white text-sm font-bold flex items-center justify-between transition">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-chalkboard-user text-emerald-400 text-xs"></i> AI FOR TUTORS</span>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-extrabold uppercase">NEW</span>
+                        </button>
 
-                <button onclick="openProgramPage('others')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white text-[15px] font-bold flex items-center gap-2.5 transition">
-                    <i class="fa-solid fa-cubes text-blue-400 text-base"></i>
-                    <span>AI FOR OTHERS</span>
-                </button>
+                        <button onclick="openProgramPage('others')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white text-sm font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-cubes text-blue-400 text-xs"></i>
+                            <span>AI FOR OTHERS</span>
+                        </button>
+                    </div>
+                </div>
 
                 <!-- PAYMENT & USER DASHBOARD BUTTONS -->
                 <div class="pt-3 border-t border-slate-800 space-y-2">
