@@ -1593,12 +1593,124 @@
                                         <i class="fa-solid fa-upload mr-1"></i> Restore Backup
                                         <input type="file" accept=".json" onchange="importDatabaseJson(event)" class="hidden">
                                     </label>
+                                    <button type="button" onclick="openAdminEmailComposer()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-black px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 shadow transition">
+                                        <i class="fa-solid fa-paper-plane"></i> SEND EMAIL
+                                    </button>
+                                    <a href="https://sites.google.com/view/massbdemal-amrekign/home" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-black px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 shadow transition">
+                                        <i class="fa-solid fa-envelopes-bulk"></i> BULK MAIL
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
                                 </div>
                             </div>
                             <div id="dashQrWrapper" class="hidden shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
                                 <div id="dashQrCodeBox" class="mx-auto"></div>
                                 <span class="text-[10px] font-bold text-slate-600 block mt-1">Scan from Mobile/Tab</span>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN EMAIL GENERATOR & SENDER (SINGLE OR USER LIST) -->
+                    <div id="adminEmailComposerCard" class="bg-white border-2 border-sky-300 rounded-2xl p-5 shadow-md space-y-4 font-bangla">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-envelope-open-text text-sky-600"></i>
+                                    <span>SEND EMAIL — এআই ইমেইল জেনারেটর ও সেন্ডার (Single / List)</span>
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-0.5">বিষয় লিখে AI দিয়ে ইমেইল তৈরি করুন এবং একটি ইমেইল বা সম্পূর্ণ ইউজার লিস্টে পাঠান।</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="toggleAdminEmailComposerBody()" id="adminMailToggleBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition">
+                                    <i class="fa-solid fa-chevron-up mr-1"></i> লুকান / দেখুন
+                                </button>
+                                <a href="https://sites.google.com/view/massbdemal-amrekign/home" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-black px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 shadow transition">
+                                    <i class="fa-solid fa-envelopes-bulk"></i> BULK MAIL
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="adminEmailComposerBody" class="space-y-4">
+                            <!-- Mode & Recipients -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <div class="md:col-span-4 space-y-2">
+                                    <label class="block text-xs font-extrabold text-slate-800">প্রাপক ধরন (Send To):</label>
+                                    <div class="flex gap-2">
+                                        <button type="button" id="adminMailModeSingleBtn" onclick="setAdminMailMode('single')" class="flex-1 bg-sky-600 text-white text-xs font-bold py-2 px-3 rounded-lg border border-sky-700 transition">Single Email</button>
+                                        <button type="button" id="adminMailModeListBtn" onclick="setAdminMailMode('list')" class="flex-1 bg-white text-slate-700 text-xs font-bold py-2 px-3 rounded-lg border border-slate-300 hover:bg-slate-100 transition">As Per List</button>
+                                    </div>
+                                    <div id="adminMailSingleSelectWrap" class="pt-1">
+                                        <label for="adminMailSingleSelect" class="block text-[11px] font-bold text-slate-600 mb-1">নিবন্ধিত ইউজার থেকে বাছাই করুন:</label>
+                                        <select id="adminMailSingleSelect" onchange="if(this.value){document.getElementById('adminMailSingleInput').value=this.value;}" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                                            <option value="">-- ইউজার নির্বাচন করুন --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="md:col-span-8 space-y-2">
+                                    <div id="adminMailSingleBox">
+                                        <label for="adminMailSingleInput" class="block text-xs font-extrabold text-slate-800 mb-1">Single Email Address:</label>
+                                        <input type="email" id="adminMailSingleInput" placeholder="user@example.com" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm">
+                                    </div>
+                                    <div id="adminMailListBox" class="hidden space-y-1.5">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <label for="adminMailListTextarea" class="text-xs font-extrabold text-slate-800">ইমেইল লিস্ট (<span id="adminMailListCount">0</span> জন প্রাপক):</label>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <button type="button" onclick="loadAdminMailListPreset('all')" class="bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1 rounded">All Users</button>
+                                                <button type="button" onclick="loadAdminMailListPreset('approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-1 rounded">Approved Only</button>
+                                                <button type="button" onclick="loadAdminMailListPreset('pending')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded">Pending / Expired</button>
+                                            </div>
+                                        </div>
+                                        <textarea id="adminMailListTextarea" rows="3" oninput="updateAdminMailListCount()" placeholder="email1@gmail.com, email2@yahoo.com..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Mail Generator -->
+                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
+                                <label for="adminMailPrompt" class="block text-xs font-extrabold text-indigo-950">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-600 mr-1"></i> ইমেইলের বিষয় / নির্দেশনা লিখুন (Generate Mail):
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="adminMailPrompt" placeholder="যেমন: আগামীকাল রাত ৯টায় AI অটোমেশন লাইভ ক্লাস ও ফি পেমেন্ট রিমাইন্ডার" class="flex-1 px-3 py-2 bg-white border border-indigo-300 rounded-lg text-xs sm:text-sm">
+                                    <select id="adminMailLang" class="px-3 py-2 bg-white border border-indigo-300 rounded-lg text-xs font-bold">
+                                        <option value="bn">বাংলা + English</option>
+                                        <option value="en">English Only</option>
+                                        <option value="pure-bn">শুধু বাংলা</option>
+                                    </select>
+                                    <button type="button" id="adminMailGenBtn" onclick="generateAdminEmailDraft()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black px-4 py-2 rounded-lg shrink-0 inline-flex items-center justify-center gap-1.5 shadow transition">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Mail
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Subject & Body -->
+                            <div class="space-y-2.5">
+                                <div>
+                                    <label for="adminMailSubject" class="block text-xs font-extrabold text-slate-800 mb-1">Email Subject:</label>
+                                    <input type="text" id="adminMailSubject" placeholder="ANWAR AI PORTAL - Important Notice & Update" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label for="adminMailBody" class="block text-xs font-extrabold text-slate-800 mb-1">Email Body (প্রয়োজনে সম্পাদনা করুন):</label>
+                                    <textarea id="adminMailBody" rows="5" placeholder="এখানে ইমেইলের মূল লেখা লিখুন অথবা উপরের 'Generate Mail' বাটনে ক্লিক করে স্বয়ংক্রিয়ভাবে তৈরি করুন..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm leading-relaxed"></textarea>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                        <input type="checkbox" id="adminMailIncludeButtons" checked class="w-4 h-4 accent-sky-600">
+                                        <span>ইমেইলের নিচে Login ও Payment বাটন (+ bKash/Nagad/WhatsApp) যুক্ত করুন</span>
+                                    </label>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button type="button" id="adminMailSendBtn" onclick="sendAdminCustomEmails()" class="bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl inline-flex items-center gap-2 shadow-md transition">
+                                            <i class="fa-solid fa-paper-plane"></i> SEND EMAIL NOW
+                                        </button>
+                                        <button type="button" onclick="openAdminMailtoFallback()" class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-envelope"></i> Mail App (BCC)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="adminMailStatusBox" class="hidden rounded-xl border p-3 text-xs font-semibold"></div>
                         </div>
                     </div>
                     
@@ -2600,6 +2712,7 @@
 
             renderStudentTable();
             renderPendingApprovals();
+            if (typeof refreshAdminMailRecipientsUI === 'function') refreshAdminMailRecipientsUI();
             renderSavedMaterials();
             renderVideoLecturesUI();
             renderAdminCustomFaqs();
@@ -4123,6 +4236,247 @@
                 } catch (e) {}
             }
             return { sentByCloud, relayDelivered: sentByCloud };
+        }
+
+        // ============================================================
+        // ADMIN EMAIL COMPOSER (GENERATE MAIL + SINGLE / LIST SENDER)
+        // ============================================================
+        let currentAdminMailMode = 'single';
+
+        function openAdminEmailComposer() {
+            if (!requireAdminAccess()) return;
+            const body = document.getElementById('adminEmailComposerBody');
+            const card = document.getElementById('adminEmailComposerCard');
+            if (body) body.classList.remove('hidden');
+            refreshAdminMailRecipientsUI();
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleAdminEmailComposerBody() {
+            const body = document.getElementById('adminEmailComposerBody');
+            if (!body) return;
+            body.classList.toggle('hidden');
+        }
+
+        function setAdminMailMode(mode) {
+            currentAdminMailMode = (mode === 'list') ? 'list' : 'single';
+            const singleBox = document.getElementById('adminMailSingleBox');
+            const singleSelectWrap = document.getElementById('adminMailSingleSelectWrap');
+            const listBox = document.getElementById('adminMailListBox');
+            const sBtn = document.getElementById('adminMailModeSingleBtn');
+            const lBtn = document.getElementById('adminMailModeListBtn');
+
+            if (currentAdminMailMode === 'list') {
+                if (singleBox) singleBox.classList.add('hidden');
+                if (singleSelectWrap) singleSelectWrap.classList.add('hidden');
+                if (listBox) listBox.classList.remove('hidden');
+                if (lBtn) lBtn.className = 'flex-1 bg-sky-600 text-white text-xs font-bold py-2 px-3 rounded-lg border border-sky-700 transition';
+                if (sBtn) sBtn.className = 'flex-1 bg-white text-slate-700 text-xs font-bold py-2 px-3 rounded-lg border border-slate-300 hover:bg-slate-100 transition';
+                const ta = document.getElementById('adminMailListTextarea');
+                if (ta && !ta.value.trim()) loadAdminMailListPreset('all');
+                updateAdminMailListCount();
+            } else {
+                if (singleBox) singleBox.classList.remove('hidden');
+                if (singleSelectWrap) singleSelectWrap.classList.remove('hidden');
+                if (listBox) listBox.classList.add('hidden');
+                if (sBtn) sBtn.className = 'flex-1 bg-sky-600 text-white text-xs font-bold py-2 px-3 rounded-lg border border-sky-700 transition';
+                if (lBtn) lBtn.className = 'flex-1 bg-white text-slate-700 text-xs font-bold py-2 px-3 rounded-lg border border-slate-300 hover:bg-slate-100 transition';
+            }
+        }
+
+        function refreshAdminMailRecipientsUI() {
+            const sel = document.getElementById('adminMailSingleSelect');
+            if (!sel) return;
+            const prev = sel.value;
+            const students = (portalDB.students || []).filter(s => s && s.email);
+            sel.innerHTML = '<option value="">-- ইউজার নির্বাচন করুন (' + students.length + ' জন) --</option>' +
+                students.map(s => `<option value="${escapeHtml(s.email)}">${escapeHtml(s.name || s.email)} (${escapeHtml(s.email)})</option>`).join('');
+            if (prev) sel.value = prev;
+        }
+
+        function parseEmailListText(raw) {
+            const items = String(raw || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+            const unique = [];
+            const seen = new Set();
+            for (const em of items) {
+                if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && !seen.has(em)) {
+                    seen.add(em);
+                    unique.push(em);
+                }
+            }
+            return unique;
+        }
+
+        function updateAdminMailListCount() {
+            const ta = document.getElementById('adminMailListTextarea');
+            const cnt = document.getElementById('adminMailListCount');
+            if (!ta || !cnt) return;
+            cnt.textContent = String(parseEmailListText(ta.value).length);
+        }
+
+        function loadAdminMailListPreset(preset) {
+            const students = Array.isArray(portalDB.students) ? portalDB.students : [];
+            let filtered = students;
+            if (preset === 'approved') {
+                filtered = students.filter(s => isStudentApproved(s));
+            } else if (preset === 'pending') {
+                filtered = students.filter(s => !isStudentApproved(s));
+            }
+            const emails = parseEmailListText(filtered.map(s => s.email || '').join(', '));
+            const ta = document.getElementById('adminMailListTextarea');
+            if (ta) {
+                ta.value = emails.join(', ');
+                updateAdminMailListCount();
+            }
+        }
+
+        function getAdminMailRecipients() {
+            if (currentAdminMailMode === 'list') {
+                const ta = document.getElementById('adminMailListTextarea');
+                return parseEmailListText(ta ? ta.value : '');
+            }
+            const sin = document.getElementById('adminMailSingleInput');
+            return parseEmailListText(sin ? sin.value : '');
+        }
+
+        async function generateAdminEmailDraft() {
+            if (!requireAdminAccess()) return;
+            const promptIn = document.getElementById('adminMailPrompt');
+            const langSel = document.getElementById('adminMailLang');
+            const subIn = document.getElementById('adminMailSubject');
+            const bodyIn = document.getElementById('adminMailBody');
+            const btn = document.getElementById('adminMailGenBtn');
+            const statusBox = document.getElementById('adminMailStatusBox');
+
+            const topic = (promptIn ? promptIn.value : '').trim();
+            if (!topic) {
+                alert('অনুগ্রহ করে ইমেইলের বিষয় বা কী লিখতে চান তা নির্দেশনা ঘরে লিখুন।');
+                if (promptIn) promptIn.focus();
+                return;
+            }
+            const lang = langSel ? langSel.value : 'bn';
+            const langInst = lang === 'en' ? 'Write cleanly in formal English.' : (lang === 'pure-bn' ? 'Write cleanly in formal Bangla.' : 'Write cleanly in professional Bangla with key English terms where helpful.');
+
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> তৈরি হচ্ছে...'; }
+            try {
+                const sys = `You are drafting an official email from ANWAR AI PORTAL Admin. ${langInst} NEVER use markdown symbols like *, **, #, ##, or backticks. Return EXACTLY two parts separated by a line containing only ---: first line Subject: <subject>, then ---, then the email body.`;
+                let drafted = '';
+                try {
+                    drafted = await callPortalOpenAi('https://text.pollinations.ai/openai', '', 'openai-fast', topic, sys);
+                } catch (e) {}
+
+                const cleanDraft = sanitizePortalGeneratedText(drafted || '', false);
+                if (cleanDraft && cleanDraft.includes('---')) {
+                    const parts = cleanDraft.split(/---+/, 2);
+                    const subj = parts[0].replace(/^subject\s*:\s*/i, '').trim();
+                    const bdy = (parts[1] || '').trim();
+                    if (subIn && subj) subIn.value = subj;
+                    if (bodyIn && bdy) bodyIn.value = bdy;
+                } else if (cleanDraft) {
+                    if (subIn && !subIn.value.trim()) subIn.value = `ANWAR AI PORTAL: ${topic.slice(0, 70)}`;
+                    if (bodyIn) bodyIn.value = cleanDraft;
+                } else {
+                    if (subIn) subIn.value = `ANWAR AI PORTAL - ${topic.slice(0, 70)}`;
+                    if (bodyIn) {
+                        bodyIn.value =
+                            `প্রিয় শিক্ষার্থী,\n\nআসসালামু আলাইকুম। ANWAR AI PORTAL থেকে আপনাকে শুভেচ্ছা।\n\nবিষয়: ${topic}\n\nঅনুগ্রহ করে পোর্টালে লগইন করে সর্বশেষ নির্দেশনা দেখুন এবং ক্লাস শুরু করতে কোর্স ফি পরিশোধ করুন।\n\nযেকোনো প্রয়োজনে যোগাযোগ করুন:\nWhatsApp: +8801955375501\nbKash: +8801955375501\n\nধন্যবাদান্তে,\nANWAR AI PORTAL Admin`;
+                    }
+                }
+                if (statusBox) {
+                    statusBox.className = 'rounded-xl border border-indigo-300 bg-indigo-50 p-3 text-xs font-semibold text-indigo-900';
+                    statusBox.textContent = '✨ ইমেইল ড্রাফট তৈরি হয়েছে! প্রয়োজন হলে সম্পাদনা করে "SEND EMAIL NOW" বাটনে ক্লিক করুন।';
+                    statusBox.classList.remove('hidden');
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Mail'; }
+            }
+        }
+
+        async function sendAdminCustomEmails() {
+            if (!requireAdminAccess()) return;
+            const recipients = getAdminMailRecipients();
+            const subject = (document.getElementById('adminMailSubject')?.value || '').trim();
+            const bodyText = (document.getElementById('adminMailBody')?.value || '').trim();
+            const includeButtons = Boolean(document.getElementById('adminMailIncludeButtons')?.checked);
+            const statusBox = document.getElementById('adminMailStatusBox');
+            const sendBtn = document.getElementById('adminMailSendBtn');
+
+            if (recipients.length === 0) {
+                alert('অনুগ্রহ করে কমপক্ষে ১টি সঠিক প্রাপক ইমেইল দিন (Single Email অথবা লিস্ট সিলেক্ট করুন)।');
+                return;
+            }
+            if (!subject || !bodyText) {
+                alert('অনুগ্রহ করে Email Subject এবং Email Body পূরণ করুন (অথবা Generate Mail চাপুন)।');
+                return;
+            }
+            const cloudUrl = getActiveCloudSyncUrl();
+            if (!cloudUrl) {
+                alert('Google Apps Script URL সেট করা নেই।');
+                return;
+            }
+
+            if (sendBtn) { sendBtn.disabled = true; sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> পাঠানো হচ্ছে...'; }
+            try {
+                const res = await fetch(cloudUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'admin_send_email',
+                        recipients,
+                        subject,
+                        messageText: bodyText,
+                        includePortalButtons: includeButtons,
+                        paymentUrl: PAYMENT_PORTAL_URL,
+                        portalUrl: PORTAL_PUBLIC_URL,
+                        adminCopyEmail: ADMIN_COPY_EMAIL
+                    })
+                });
+                let data = null;
+                try { data = await res.json(); } catch (e) {}
+
+                if (res.ok && data && data.success) {
+                    const count = Number(data.sentCount ?? recipients.length);
+                    if (statusBox) {
+                        statusBox.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-bold text-emerald-900';
+                        statusBox.innerHTML = `✅ সফলভাবে <strong>${count}টি</strong> ইমেইলে মেসেজ পাঠানো হয়েছে! (${escapeHtml(recipients.slice(0, 5).join(', '))}${recipients.length > 5 ? ' ...' : ''})`;
+                        statusBox.classList.remove('hidden');
+                    }
+                    showLiveSyncToast(`✅ ${count}টি ইমেইল পাঠানো হয়েছে!`);
+                } else {
+                    const errMsg = (data && data.message) ? data.message : 'Apps Script আপডেট প্রয়োজন হতে পারে।';
+                    if (statusBox) {
+                        statusBox.className = 'rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 space-y-2';
+                        statusBox.innerHTML = `
+                            <div>⚠️ <strong>সরাসরি ইমেইল পাঠানো যায়নি:</strong> ${escapeHtml(errMsg)}</div>
+                            <div class="text-[11px]">নতুন <code>admin_send_email</code> সাপোর্ট চালু করতে "📋 Copy Script Code" দিয়ে Apps Script-এ পেস্ট করে <strong>New version Deploy</strong> দিন, অথবা নিচের <strong>Mail App (BCC)</strong> বাটন ব্যবহার করুন।</div>
+                        `;
+                        statusBox.classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                if (statusBox) {
+                    statusBox.className = 'rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-semibold text-rose-900';
+                    statusBox.textContent = '⚠️ নেটওয়ার্ক ত্রুটি — অনুগ্রহ করে ইন্টারনেট সংযোগ বা Apps Script সেটিংস চেক করুন অথবা Mail App (BCC) ব্যবহার করুন।';
+                    statusBox.classList.remove('hidden');
+                }
+            } finally {
+                if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> SEND EMAIL NOW'; }
+            }
+        }
+
+        function openAdminMailtoFallback() {
+            if (!requireAdminAccess()) return;
+            const recipients = getAdminMailRecipients();
+            if (recipients.length === 0) {
+                alert('প্রাপক ইমেইল দিন বা লিস্ট সিলেক্ট করুন।');
+                return;
+            }
+            const subject = (document.getElementById('adminMailSubject')?.value || 'ANWAR AI PORTAL Notice').trim();
+            const bodyText = (document.getElementById('adminMailBody')?.value || '').trim();
+            const to = recipients[0];
+            const bcc = recipients.slice(1).join(',');
+            const url = `mailto:${encodeURIComponent(to)}?${bcc ? 'bcc=' + encodeURIComponent(bcc) + '&' : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText + '\n\nLogin: ' + PORTAL_PUBLIC_URL + '\nPayment: ' + PAYMENT_PORTAL_URL)}`;
+            window.open(url, '_blank');
         }
 
         // Unified Login (Email/Mobile for Registered & Approved Users; Admin PIN for Admin)

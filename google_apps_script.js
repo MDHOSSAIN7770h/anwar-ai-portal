@@ -479,6 +479,87 @@ function doPost(e) {
       });
     }
 
+    // =========================================================================
+    // ACTION: ADMIN CUSTOM / LIST SEND EMAIL (Single Email OR List of Emails)
+    // =========================================================================
+    if (action === "admin_send_email") {
+      const rawRecipients = Array.isArray(payload.recipients)
+        ? payload.recipients
+        : String(payload.recipients || payload.to || "").split(/[\s,;]+/);
+      const recipients = [];
+      const seenRecipients = {};
+      for (let i = 0; i < rawRecipients.length; i++) {
+        const em = String(rawRecipients[i] || "").replace(/\s+/g, "").toLowerCase();
+        if (em && em.indexOf("@") > 0 && !seenRecipients[em]) {
+          seenRecipients[em] = true;
+          recipients.push(em);
+        }
+      }
+      const subject = String(payload.subject || "ANWAR AI PORTAL Notification").trim();
+      const messageText = String(payload.messageText || payload.body || "").trim();
+      if (recipients.length === 0 || !messageText) {
+        return createJsonResponse({
+          success: false,
+          message: "Missing recipient email(s) or message text."
+        });
+      }
+
+      const portalUrl = payload.portalUrl || "https://mdhossain7770h.github.io/anwar-ai-portal/";
+      const paymentUrl = payload.paymentUrl || "https://sites.google.com/view/massbd-payment/payment?authuser=1";
+      const includeButtons = payload.includePortalButtons !== false;
+      const escapedMsgHtml = messageText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\r?\n/g, "<br>");
+
+      const buttonsHtml = includeButtons
+        ? '<div style="margin:20px 0;text-align:center;">' +
+            '<a href="' + portalUrl + '" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 22px;border-radius:8px;font-size:14px;margin:4px;">OPEN PORTAL / LOGIN</a>' +
+            '<a href="' + paymentUrl + '" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 22px;border-radius:8px;font-size:14px;margin:4px;">PAYMENT</a>' +
+          '</div>' +
+          '<div style="background:#fdf2f8;border:1px solid #f9a8d4;border-radius:8px;padding:10px 14px;font-size:12px;color:#831843;margin-top:12px;">' +
+            '<strong>bKash:</strong> +8801955375501 | <strong>Nagad:</strong> +8801854550184 | <strong>Bank A/C WhatsApp:</strong> +8801758871568' +
+          '</div>'
+        : "";
+
+      const htmlBody =
+        '<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#ffffff;">' +
+          '<div style="background:#0f172a;color:#ffffff;padding:16px 22px;">' +
+            '<h2 style="margin:0;color:#38bdf8;">ANWAR AI PORTAL</h2>' +
+            '<p style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">Official Message from Admin</p>' +
+          '</div>' +
+          '<div style="padding:20px 22px;color:#0f172a;font-size:14px;line-height:1.65;">' +
+            '<div>' + escapedMsgHtml + '</div>' +
+            buttonsHtml +
+            '<p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:16px;">Support WhatsApp: +8801955375501</p>' +
+          '</div>' +
+        '</div>';
+
+      let sentCount = 0;
+      const failed = [];
+      for (let i = 0; i < recipients.length; i++) {
+        try {
+          MailApp.sendEmail({
+            to: recipients[i],
+            subject: subject,
+            body: messageText,
+            htmlBody: htmlBody
+          });
+          sentCount++;
+        } catch (sendErr) {
+          failed.push({ email: recipients[i], error: sendErr.toString() });
+        }
+      }
+
+      return createJsonResponse({
+        success: sentCount > 0,
+        sentCount: sentCount,
+        totalRequested: recipients.length,
+        failed: failed
+      });
+    }
+
     // Unknown action
     return createJsonResponse({
       success: false,
