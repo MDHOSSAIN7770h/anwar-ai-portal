@@ -38,12 +38,23 @@
     </script>
     <style>
         html, body {
-            font-size: 22px;
+            font-size: 27px;
             overflow-x: clip;
             max-width: 100%;
             scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
             -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 639px) {
+            html, body {
+                font-size: 21px;
+            }
+        }
+        #portalTopHeader {
+            font-size: 15px;
+        }
+        #sidebarNav {
+            font-size: 16px;
         }
         button, a, [role="button"] {
             touch-action: manipulation;
@@ -207,22 +218,22 @@
     <div id="portalMainShell" class="hidden flex-1 flex flex-col lg:flex-row w-full overflow-hidden">
         
         <!-- LEFT SIDEBAR (Responsive Mobile Drawer + Desktop Fixed Sidebar) -->
-        <aside id="sidebarNav" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-[#050913] border-r border-slate-800 flex flex-col shrink-0 custom-scroll overflow-y-auto max-h-screen lg:min-h-screen transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <aside id="sidebarNav" class="fixed lg:static inset-y-0 left-0 z-40 w-[265px] sm:w-[275px] bg-[#050913] border-r border-slate-800 flex flex-col shrink-0 custom-scroll overflow-y-auto max-h-screen lg:min-h-screen transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
             <div class="p-4 border-b border-slate-800 flex items-center justify-between">
                 <div>
-                    <h2 class="text-base font-extrabold text-sky-400 tracking-wide flex items-center gap-2">
-                        <i class="fa-solid fa-robot text-sky-400 text-lg"></i>
+                    <h2 class="text-[17px] font-extrabold text-sky-400 tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-sky-400 text-[18px]"></i>
                         <span>ANWAR AI PORTAL</span>
                     </h2>
-                    <p class="text-[11px] text-slate-400 font-medium">Work Automation Mastery</p>
+                    <p class="text-[12px] text-slate-400 font-medium">Work Automation Mastery</p>
                 </div>
                 <button onclick="closeMobileMenu()" class="lg:hidden text-slate-400 hover:text-white text-lg px-2 py-1">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <!-- Left Sidebar Navigation (All in English & Large Font) -->
-            <nav class="p-3 space-y-2 text-sm font-semibold">
+            <!-- Left Sidebar Navigation (Compact Width for Full-Page View) -->
+            <nav class="p-2.5 space-y-2 text-[15px] font-semibold">
                 
                 <!-- AI AUTOMATION ACCORDION -->
                 <div>
@@ -375,11 +386,11 @@
             </nav>
         </aside>
 
-        <!-- RIGHT MAIN CONTENT (Single smooth scroll on Mobile/Tablet, Independent scroll on Desktop) -->
-        <main id="mainContentArea" class="flex-1 min-w-0 w-full bg-[#f8fafc] p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8 custom-scroll lg:overflow-y-auto lg:max-h-screen">
+        <!-- RIGHT MAIN CONTENT (Full Page Width + Smooth Scroll) -->
+        <main id="mainContentArea" class="flex-1 min-w-0 w-full bg-[#f8fafc] p-3 sm:p-4 lg:p-5 pb-24 lg:pb-8 custom-scroll lg:overflow-y-auto lg:max-h-screen">
             
             <!-- DUE REMINDER POPUP BANNER -->
-            <div id="dueReminderBanner" class="hidden max-w-6xl mx-auto mb-5 bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="dueReminderBanner" class="hidden w-full max-w-full mb-5 bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-base shadow">
                         <i class="fa-solid fa-bell"></i>
@@ -396,11 +407,11 @@
             </div>
 
             <!-- TAB 1: HOME PAGE -->
-            <div id="tab-home" class="space-y-6 max-w-6xl mx-auto">
+            <div id="tab-home" class="space-y-6 w-full max-w-full">
                 
-                <!-- Hero Section with Enlarged Body Text -->
-                <div id="homeHeroCard" class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-                    <div class="text-center max-w-3xl mx-auto">
+                <!-- Hero Section with Enlarged Body Text (Full Page Width) -->
+                <div id="homeHeroCard" class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 border border-slate-700/80 rounded-2xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+                    <div class="text-center w-full max-w-full">
                         <div class="home-brand-pill inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/60 text-amber-300 px-4 py-1 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest mb-2.5 shadow">
                             <i class="fa-solid fa-robot"></i>
                             <span>ANWAR AI PORTAL</span>
@@ -493,7 +504,7 @@
                             <span>YouTube-এ দেখুন</span>
                         </a>
                     </div>
-                    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
+                    <div class="w-full max-w-full rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
                         <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
                             <iframe
                                 src="https://www.youtube.com/embed/JYaCotlBsYw?rel=0"
@@ -683,7 +694,7 @@
             </div>
 
             <!-- DYNAMIC NEW PAGE FOR EVERY BLANK BUTTON (COMING SOON) -->
-            <div id="tab-dynamic-page" class="hidden space-y-6 max-w-6xl mx-auto">
+            <div id="tab-dynamic-page" class="hidden space-y-6 w-full max-w-full">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm">
                     <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
                         <span class="text-sky-700"><i class="fa-solid fa-layer-group"></i> PROGRAM PORTAL</span>
@@ -780,7 +791,7 @@
             </div>
 
             <!-- TAB 2: AI FOR BANKERS - COMPLETE BANGLA CURRICULUM -->
-            <div id="tab-bankers-course" class="hidden space-y-6 max-w-6xl mx-auto">
+            <div id="tab-bankers-course" class="hidden space-y-6 w-full max-w-full">
                 <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400 rounded-2xl p-6 sm:p-8 text-center shadow-xl text-white">
                     <span class="inline-block bg-amber-400/10 border border-amber-400 text-amber-300 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">
                         MASSBD এক্সক্লুসিভ প্রফেশনাল প্রোগ্রাম
@@ -929,7 +940,7 @@
             </div>
 
             <!-- DESK AUTOMATION PAGE -->
-            <div id="tab-desk-automation" class="hidden space-y-6 max-w-6xl mx-auto">
+            <div id="tab-desk-automation" class="hidden space-y-6 w-full max-w-full">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm">
                     <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
                         <span class="text-amber-600"><i class="fa-solid fa-building-columns"></i> AI FOR BANKERS</span>
@@ -1077,7 +1088,7 @@
             </div>
 
             <!-- TAB 3: FEES -->
-            <div id="tab-fees" class="hidden space-y-6 max-w-5xl mx-auto">
+            <div id="tab-fees" class="hidden space-y-6 w-full max-w-full">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white">
                     <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-calendar-days text-sky-400"></i> ব্যাচ শিডিউল ও কোর্স ফি
@@ -1109,7 +1120,7 @@
             </div>
 
             <!-- TAB 4: FAQ & BANGLA AI QUESTION-ANSWER ASSISTANT (100 Q&As + DAILY SCAN) -->
-            <div id="tab-faq" class="hidden space-y-5 max-w-5xl mx-auto">
+            <div id="tab-faq" class="hidden space-y-5 w-full max-w-full">
                 <!-- AI Q&A Hero & Daily Knowledge Scan Bar -->
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-4">
@@ -1356,7 +1367,7 @@
             </div>
 
             <!-- TAB 5: VIDEO LECTURE (LECTURE 1 & 2 + OTHERS VIDEO PAGE LINK, LOGIN + ADMIN APPROVAL REQUIRED) -->
-            <div id="tab-video" class="hidden space-y-5 max-w-6xl mx-auto">
+            <div id="tab-video" class="hidden space-y-5 w-full max-w-full">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-film text-4xl text-rose-500 mb-3"></i>
                     <h2 class="text-xl sm:text-2xl font-black text-white mb-2">ভিডিও লেকচার লাইব্রেরি (Video Lectures)</h2>
@@ -1422,7 +1433,7 @@
             </div>
 
             <!-- TAB 5B: OTHERS VIDEO PAGE (ALL NEXT UPLOADED VIDEOS ONE BY ONE VERTICALLY, HIDDEN LINK) -->
-            <div id="tab-others-video" class="hidden space-y-5 max-w-6xl mx-auto">
+            <div id="tab-others-video" class="hidden space-y-5 w-full max-w-full">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <button type="button" onclick="switchTab('video')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg border border-slate-700 inline-flex items-center gap-1.5 transition">
@@ -1459,7 +1470,7 @@
             </div>
 
             <!-- TAB 6: PDF BOOK & CUSTOM RESOURCES -->
-            <div id="tab-pdf" class="hidden space-y-4 max-w-5xl mx-auto">
+            <div id="tab-pdf" class="hidden space-y-4 w-full max-w-full">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white">
                     <i class="fa-solid fa-book-bookmark text-4xl text-cyan-400 mb-3"></i>
                     <h2 class="text-xl font-bold text-white mb-2">এআই ই-বুক ও রিসোর্স সেন্টার</h2>
@@ -1470,7 +1481,7 @@
             </div>
 
             <!-- TAB 7: DASHBOARD (WITH EXTERNAL HARD DISK STORAGE + MOBILE SYNC) -->
-            <div id="tab-dashboard" class="hidden space-y-6 max-w-6xl mx-auto">
+            <div id="tab-dashboard" class="hidden space-y-6 w-full max-w-full">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4 text-white">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -1957,7 +1968,7 @@
             </div>
 
             <!-- PERSISTENT BOTTOM LINE FOOTER ON EVERY PAGE -->
-            <footer id="portalChannelFooterBar" class="max-w-6xl mx-auto mt-8 pt-4 pb-2 border-t border-slate-300/70">
+            <footer id="portalChannelFooterBar" class="w-full max-w-full mt-8 pt-4 pb-2 border-t border-slate-300/70">
                 <div class="bg-slate-900 text-white border border-slate-700 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-sm text-xs sm:text-sm">
                     <div class="flex items-center gap-2 font-bold flex-wrap justify-center sm:justify-start text-center sm:text-left">
                         <i class="fa-brands fa-youtube text-red-500 text-lg shrink-0"></i>
@@ -3860,10 +3871,10 @@
     <link rel="stylesheet" href="./assets/fontawesome.min.css">
 </head>
 <body class="bg-[#f8fafc] text-slate-900 font-sans p-4 sm:p-8">
-    <div id="standaloneContainer" class="max-w-6xl mx-auto space-y-6">
+    <div id="standaloneContainer" class="w-full max-w-full space-y-6">
         ${innerHtml}
     </div>
-    <footer class="max-w-6xl mx-auto mt-8 pt-4 border-t border-slate-300">
+    <footer class="w-full max-w-full mt-8 pt-4 border-t border-slate-300">
         <div class="bg-slate-900 text-white border border-slate-700 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
             <div class="flex items-center gap-2 font-bold">
                 <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
